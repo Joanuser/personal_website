@@ -69,7 +69,14 @@ html{scroll-padding-top:70px}
 .stage-dog{transition:opacity .35s ease}
 @media (prefers-reduced-motion: reduce){.pup{animation:none}.leash{transition:none}}
 
-.dotmenu{position:relative;z-index:40}
+.dotmenu{z-index:40}
+.dotslot{width:48px;height:48px;flex:0 0 48px}
+.dotmenu{position:fixed;top:24px;left:max(24px,calc((100vw - 1160px) / 2 + 32px));z-index:45;transition:top .3s,left .3s}
+html.lane-on .dotmenu{top:15px;left:20px}
+html.lane-on .dotbtn{width:44px;height:44px}
+html.lane-on .lane .progress{left:64px;width:calc(var(--p,0) * (100% - 94.8px - 64px))}
+@media (max-width: 640px){.dotmenu{top:20px;left:20px}html.lane-on .dotmenu{top:15px;left:14px}html.lane-on .lane .progress{left:56px;width:calc(var(--p,0) * (100% - 77.5px - 56px))}}
+
 @media (max-width: 640px){.hdr-resume{display:none !important}}
 .dotbtn{width:48px;height:48px;display:grid;place-items:center;border-radius:16px 20px 14px 18px;border:2px solid #2E2A3B;background:#FFFDF8;cursor:pointer;padding:0;transition:background .2s,transform .2s}
 .dotmenu:hover .dotbtn,.dotmenu:focus-within .dotbtn{background:#2E2A3B}
@@ -118,9 +125,6 @@ html{scroll-padding-top:70px}
 <svg aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none"><rect width="100%" height="100%" filter="url(#paper)"></rect></svg>
 
 <div class="frame" aria-hidden="true"></div>
-<div style="position: relative; min-height: 100vh; display: flex; flex-direction: column">
-<header style="position: relative; z-index: 30; width: 100%; box-sizing: border-box; max-width: 1160px; margin: 0 auto; padding: 24px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
-<div style="display: flex; align-items: center; gap: 14px; min-width: 0">
 <div class="dotmenu">
 <button type="button" class="dotbtn" aria-label="Open menu" aria-haspopup="true"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="4" cy="11" r="2.4" fill="#2E2A3B"></circle><circle cx="11" cy="11" r="2.4" fill="#2E2A3B"></circle><circle cx="18" cy="11" r="2.4" fill="#2E2A3B"></circle></svg></button>
 <nav class="dotpop" aria-label="Main">
@@ -131,6 +135,10 @@ html{scroll-padding-top:70px}
 <a href="assets/Chihchi_Huang_Resume.pdf" target="_blank" rel="noopener"><span class="dn">&#x2197;</span>Résumé (PDF)</a>
 </nav>
 </div>
+<div style="position: relative; min-height: 100vh; display: flex; flex-direction: column">
+<header style="position: relative; z-index: 30; width: 100%; box-sizing: border-box; max-width: 1160px; margin: 0 auto; padding: 24px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<div style="display: flex; align-items: center; gap: 14px; min-width: 0">
+<span class="dotslot" aria-hidden="true"></span>
 <a href="#top" style="text-decoration: none; display: flex; align-items: center; gap: 12px">
 <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18" fill="#E9B949" filter="url(#wc)" style="opacity: 0.85"></circle><path d="M12 24 C 16 14, 22 30, 26 18 S 32 20, 34 16" fill="none" stroke="#2E2A3B" filter="url(#pc)" style="stroke-width: 2.4; stroke-linecap: round"></path></svg>
 <span style="font-family: 'Fraunces', serif; font-weight: 700; font-size: 21px">Chih-Chi (Joan) Huang</span></a>
