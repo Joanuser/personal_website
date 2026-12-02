@@ -89,6 +89,35 @@ html.lane-on .lane .progress{left:64px;width:calc(var(--p,0) * (100% - 94.8px - 
 .dotpop a:hover,.dotpop a:focus-visible{background:#F3EBDA;outline:none}
 .dotpop .dn{font-family:'Caveat',cursive;font-size:20px;font-weight:700;color:#B0573F;min-width:22px}
 @media (prefers-reduced-motion: reduce){.dotpop{transition:none}}
+
+.wsec{position:relative;max-width:1240px;margin:0 auto;padding:88px 0 72px}
+.whead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;padding:0 40px 22px}
+.warrows{display:flex;gap:10px}
+.warr{width:52px;height:52px;border-radius:18px 22px 16px 24px;border:2px solid #2E2A3B;background:#FFFDF8;font:700 22px 'DM Sans',system-ui,sans-serif;color:#2E2A3B;cursor:pointer}
+.warr:hover{background:#2E2A3B;color:#FBF7EF}.warr:focus-visible{outline:3px solid #7A5BA8;outline-offset:3px}
+.wtrack{display:flex;gap:26px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 40px;padding:14px 40px 30px;scrollbar-width:thin;scrollbar-color:#C9BBA0 transparent;overscroll-behavior-x:contain}
+.wtrack:focus-visible{outline:3px solid #7A5BA8;outline-offset:-3px}
+.wend{flex:0 0 14px}
+.wcard{flex:0 0 min(370px,80vw);scroll-snap-align:start;display:flex;flex-direction:column;background:#FFFDF8;border:1.5px solid #E6DCCB;border-radius:30px 24px 34px 26px;overflow:hidden;text-decoration:none;color:#2E2A3B;box-shadow:0 14px 30px rgba(46,42,59,.10)}
+.wtop{position:relative;background:var(--tint);padding:18px 18px 0;height:190px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.wtop::before{content:'';position:absolute;left:-10%;right:-10%;top:38%;height:34%;background:var(--acc);opacity:.45;filter:url(#wc);border-radius:50%}
+.wart{position:relative;width:100%;max-width:300px;height:auto;display:block;margin-bottom:-8px}
+.wbody{display:flex;flex-direction:column;gap:10px;padding:22px 24px 24px;flex:1 1 auto;text-align:left}
+.wk{margin:0;font-size:13px;font-weight:700;letter-spacing:.04em;color:#5A4790}
+.wt{margin:0;font-family:'Fraunces',serif;font-size:25px;line-height:1.15}
+.wm{margin:2px 0 0;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.wm b{font-family:'Fraunces',serif;font-size:32px;line-height:1;color:#2F6B45}
+.wm span{font-size:14px;color:#5A5468}
+.ws{margin:0;font-size:15px;line-height:1.5;color:#4A4458;font-style:italic;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.wtags{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.wtags span{background:#F2CF7A;border-radius:12px 9px 14px 8px;padding:3px 10px;font-weight:700;font-size:12.5px}
+.wgo{margin-top:auto;padding-top:8px;align-self:flex-start;background:#2E2A3B;color:#FBF7EF;font-weight:700;border-radius:22px 18px 24px 20px;padding:10px 18px;display:inline-flex;gap:8px}
+@media (max-width: 640px){.whead{padding:0 20px 18px}.wtrack{padding:12px 20px 26px;scroll-padding:0 20px;gap:16px}.warrows{display:none}}
+
+.wskills{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:10px 0 4px;border-top:1.5px dashed rgba(46,42,59,.15)}
+.wskills .wsl{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#7A5BA8;margin-right:2px}
+.wskills span:not(.wsl){background:#2E2A3B;color:#FBF7EF;border-radius:12px 9px 14px 8px;padding:5px 11px;font-weight:700;font-size:13px}
+.wm b{font-size:24px !important}
 </style>
 <style>#app{min-height:100vh}</style>
 </head>
@@ -184,24 +213,17 @@ html.lane-on .lane .progress{left:64px;width:calc(var(--p,0) * (100% - 94.8px - 
 
 <sc-if value="{{entered}}" hint-placeholder-val="{{ true }}">
 <div class="lane" aria-hidden="true"><div class="progress"></div></div>
-<section id="work" style="position: relative; max-width: 1160px; margin: 0 auto; padding: 80px 32px 24px; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; scroll-margin-top: 0px">
+<section id="work" class="wsec" style="scroll-margin-top: 0px">
+<div class="whead">
+<div>
 <h2 style="margin: 0; font-family: 'Fraunces', serif; font-weight: 700; font-size: 44px">Selected work</h2>
-<p style="margin: 0; font-family: 'Caveat', cursive; font-size: 26px; color: #5A5468">five messes, five flows</p>
-</section>
-<section style="position: relative; padding: 96px 24px 100px; overflow-x: clip">
-<svg viewBox="0 0 1440 600" preserveAspectRatio="none" style="position: absolute; inset: 0; width: 100%; height: 100%" aria-hidden="true">
-<rect x="-40" y="0" width="1520" height="600" fill="#EFEAF7"></rect>
-<path class="drift-b" d="M-40 230 C 300 200, 700 250, 1060 215 S 1400 230, 1480 220 L 1480 330 C 1100 350, 700 315, 300 345 S 0 330, -40 335 Z" fill="#B7A6DB" filter="url(#wc)" style="opacity: 0.75"></path>
-<ellipse cx="1250" cy="110" rx="200" ry="90" fill="#FFFDF8" filter="url(#wc)" style="opacity: 0.7" class="drift-a"></ellipse>
-<ellipse cx="170" cy="500" rx="240" ry="80" fill="#FFFDF8" filter="url(#wc)" style="opacity: 0.6" class="drift-c"></ellipse>
-</svg>
-<a href="orvp.html" class="card" style="position: relative; z-index: 1; max-width: 640px; margin: 0 auto; background: #FFFDF8; border: 1.5px solid #E6DCCB; border-radius: 34px 26px 38px 30px; padding: 40px 36px 0; text-decoration: none; color: #2E2A3B; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; box-shadow: 0 18px 40px rgba(46,42,59,0.12)">
-<p style="margin: 0; font-size: 15px; font-weight: 700; letter-spacing: 0.04em; color: #5A4790">U-M Office of the VP for Research</p>
-<h3 style="margin: 0; font-family: 'Fraunces', serif; font-size: 34px; line-height: 1.15">AI Workflow for Funding Calls</h3>
-<p style="margin: 0; max-width: 500px; color: #4A4458; font-style: italic">Turned 30-page funding calls into setup-ready data with a human-in-the-loop AI tool, at 97.4% field accuracy.</p>
-<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 8px"><span style="background: #F2CF7A; border-radius: 14px 10px 16px 8px; padding: 4px 12px; font-weight: 700; font-size: 14px">Product Management</span><span style="background: #F2CF7A; border-radius: 14px 10px 16px 8px; padding: 4px 12px; font-weight: 700; font-size: 14px">AI workflow</span><span style="background: #F2CF7A; border-radius: 14px 10px 16px 8px; padding: 4px 12px; font-weight: 700; font-size: 14px">PRD &amp; Roadmap</span></div>
-<span style="margin-top: 6px; background: #2E2A3B; color: #FBF7EF; font-weight: 700; border-radius: 26px 20px 28px 22px; padding: 12px 24px; display: inline-flex; align-items: center; gap: 10px">Open case study <span aria-hidden="true">→</span></span>
-<svg viewBox="0 0 400 210" style="position: relative; width: 100%; max-width: 460px; height: auto; margin: 6px auto -64px; display: block" role="img" aria-label="Watercolor illustration of stacked documents under a magnifying glass">
+<p style="margin: 0; font-family: 'Caveat', cursive; font-size: 26px; color: #5A5468">five messes, five flows · swipe or use the arrows</p>
+</div>
+<div class="warrows"><button type="button" class="warr" aria-label="Previous projects" onClick="{{wkPrev}}">&#x2190;</button><button type="button" class="warr" aria-label="More projects" onClick="{{wkNext}}">&#x2192;</button></div>
+</div>
+<div id="wtrack" class="wtrack" role="list" tabindex="0" aria-label="Selected work, scroll sideways">
+<a href="orvp.html" class="card wcard" style="--tint: #EFEAF7; --acc: #B7A6DB">
+<div class="wtop"><svg viewBox="0 0 400 210" class="wart" role="img" aria-label="Watercolor illustration of stacked documents under a magnifying glass">
 <ellipse cx="200" cy="108" rx="170" ry="90" fill="#B7A6DB" filter="url(#wc)" style="opacity: 0.5"></ellipse>
 <g filter="url(#pc)" style="stroke: #2E2A3B; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round">
 <rect x="118" y="46" width="120" height="140" rx="6" fill="#FFFDF8" transform="rotate(-6 178 116)"></rect>
@@ -212,23 +234,18 @@ html.lane-on .lane .progress{left:64px;width:calc(var(--p,0) * (100% - 94.8px - 
 </g>
 <path class="hl" d="M154 92 H 230" stroke="#E9B949" filter="url(#wc)" style="stroke-width: 12; opacity: 0.7"></path>
 <path class="hl" d="M154 136 H 216" stroke="#E9B949" filter="url(#wc)" style="stroke-width: 12; opacity: 0.7"></path>
-</svg>
+</svg></div>
+<div class="wbody">
+<p class="wk">U-M Office of the VP for Research</p>
+<h3 class="wt">AI Workflow for Funding Calls</h3>
+<div class="wskills"><span class="wsl">Skills</span><span>Stakeholder interviews</span><span>PRD writing</span><span>Roadmapping</span><span>AI workflow design</span><span>Accuracy testing</span></div>
+<p class="wm"><b>97.4%</b><span>field accuracy on 7 real calls</span></p>
+<p class="ws">Turned 30-page funding calls into setup-ready data with a human-in-the-loop AI tool, at 97.4% field accuracy.</p>
+<span class="wgo">Open case study <span aria-hidden="true">&#x2192;</span></span>
+</div>
 </a>
-</section>
-<section style="position: relative; padding: 96px 24px 100px; overflow-x: clip">
-<svg viewBox="0 0 1440 600" preserveAspectRatio="none" style="position: absolute; inset: 0; width: 100%; height: 100%" aria-hidden="true">
-<rect x="-40" y="0" width="1520" height="600" fill="#E9F3EB"></rect>
-<path class="drift-b" d="M-40 230 C 300 200, 700 250, 1060 215 S 1400 230, 1480 220 L 1480 330 C 1100 350, 700 315, 300 345 S 0 330, -40 335 Z" fill="#9CC3A5" filter="url(#wc)" style="opacity: 0.75"></path>
-<ellipse cx="190" cy="110" rx="200" ry="90" fill="#FFFDF8" filter="url(#wc)" style="opacity: 0.7" class="drift-a"></ellipse>
-<ellipse cx="1270" cy="500" rx="240" ry="80" fill="#FFFDF8" filter="url(#wc)" style="opacity: 0.6" class="drift-c"></ellipse>
-</svg>
-<a href="campusbite.html" class="card" style="position: relative; z-index: 1; max-width: 640px; margin: 0 auto; background: #FFFDF8; border: 1.5px solid #E6DCCB; border-radius: 34px 26px 38px 30px; padding: 40px 36px 0; text-decoration: none; color: #2E2A3B; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; box-shadow: 0 18px 40px rgba(46,42,59,0.12)">
-<p style="margin: 0; font-size: 15px; font-weight: 700; letter-spacing: 0.04em; color: #2F6B45">MHacks 2026</p>
-<h3 style="margin: 0; font-family: 'Fraunces', serif; font-size: 34px; line-height: 1.15">Free-Food Map for Campus</h3>
-<p style="margin: 0; max-width: 500px; color: #4A4458; font-style: italic">Found that only 3 of 80 catered events said "free food," then designed a live map to rescue leftovers in one weekend.</p>
-<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 8px"><span style="background: #F2CF7A; border-radius: 14px 10px 16px 8px; padding: 4px 12px; font-weight: 700; font-size: 14px">0 → 1</span><span style="background: #F2CF7A; border-radius: 14px 10px 16px 8px; padding: 4px 12px; font-weight: 700; font-size: 14px">User research</span><span style="background: #F2CF7A; border-radius: 14px 10px 16px 8px; padding: 4px 12px; font-weight: 700; font-size: 14px">Figma</span></div>
-<span style="margin-top: 6px; background: #2E2A3B; color: #FBF7EF; font-weight: 700; border-radius: 26px 20px 28px 22px; padding: 12px 24px; display: inline-flex; align-items: center; gap: 10px">Open case study <span aria-hidden="true">→</span></span>
-<svg viewBox="0 0 400 210" style="position: relative; width: 100%; max-width: 460px; height: auto; margin: 6px auto -64px; display: block" role="img" aria-label="Watercolor illustration of a pizza slice next to a map pin">
+<a href="campusbite.html" class="card wcard" style="--tint: #E9F3EB; --acc: #9CC3A5">
+<div class="wtop"><svg viewBox="0 0 400 210" class="wart" role="img" aria-label="Watercolor illustration of a pizza slice next to a map pin">
 <ellipse cx="200" cy="108" rx="170" ry="90" fill="#9CC3A5" filter="url(#wc)" style="opacity: 0.55"></ellipse>
 <path class="wob" d="M120 60 L 220 80 L 150 180 Z" fill="#E9B949" filter="url(#wc)" style="opacity: 0.85"></path>
 <circle class="wob" cx="160" cy="95" r="10" fill="#D9705E" filter="url(#wc)"></circle>
@@ -241,23 +258,18 @@ html.lane-on .lane .progress{left:64px;width:calc(var(--p,0) * (100% - 94.8px - 
 <path class="pin" d="M276 70 C 248 70, 236 96, 248 118 L 276 162 L 304 118 C 316 96, 304 70, 276 70 Z"></path>
 <circle class="pin" cx="276" cy="100" r="11"></circle>
 </g>
-</svg>
+</svg></div>
+<div class="wbody">
+<p class="wk">MHacks 2026</p>
+<h3 class="wt">Free-Food Map for Campus</h3>
+<div class="wskills"><span class="wsl">Skills</span><span>User research</span><span>Problem framing</span><span>0 → 1 product</span><span>Figma prototyping</span></div>
+<p class="wm"><b>3 → 79</b><span>food events found, vs. a plain search</span></p>
+<p class="ws">Found that only 3 of 80 catered events said "free food," then designed a live map to rescue leftovers in one weekend.</p>
+<span class="wgo">Open case study <span aria-hidden="true">&#x2192;</span></span>
+</div>
 </a>
-</section>
-<section style="position: relative; padding: 96px 24px 100px; overflow-x: clip">
-<svg viewBox="0 0 1440 600" preserveAspectRatio="none" style="position: absolute; inset: 0; width: 100%; height: 100%" aria-hidden="true">
-<rect x="-40" y="0" width="1520" height="600" fill="#E6EFF8"></rect>
-<path class="drift-b" d="M-40 230 C 300 200, 700 250, 1060 215 S 1400 230, 1480 220 L 1480 330 C 1100 350, 700 315, 300 345 S 0 330, -40 335 Z" fill="#8FB3D9" filter="url(#wc)" style="opacity: 0.75"></path>
-<ellipse cx="1250" cy="110" rx="200" ry="90" fill="#FFFDF8" filter="url(#wc)" style="opacity: 0.7" class="drift-a"></ellipse>
-<ellipse cx="170" cy="500" rx="240" ry="80" fill="#FFFDF8" filter="url(#wc)" style="opacity: 0.6" class="drift-c"></ellipse>
-</svg>
-<a href="carelift.html" class="card" style="position: relative; z-index: 1; max-width: 640px; margin: 0 auto; background: #FFFDF8; border: 1.5px solid #E6DCCB; border-radius: 34px 26px 38px 30px; padding: 40px 36px 0; text-decoration: none; color: #2E2A3B; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; box-shadow: 0 18px 40px rgba(46,42,59,0.12)">
-<p style="margin: 0; font-size: 15px; font-weight: 700; letter-spacing: 0.04em; color: #2A5F8F">Business+Tech · Care Pilots</p>
-<h3 style="margin: 0; font-family: 'Fraunces', serif; font-size: 34px; line-height: 1.15">Drone Medicine Delivery</h3>
-<p style="margin: 0; max-width: 500px; color: #4A4458; font-style: italic">Connected rural patients, pharmacies and drone companies, and shipped a working MVP of three apps in six weeks.</p>
-<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 8px"><span style="background: #F2CF7A; border-radius: 14px 10px 16px 8px; padding: 4px 12px; font-weight: 700; font-size: 14px">Marketplace</span><span style="background: #F2CF7A; border-radius: 14px 10px 16px 8px; padding: 4px 12px; font-weight: 700; font-size: 14px">UX feedback</span><span style="background: #F2CF7A; border-radius: 14px 10px 16px 8px; padding: 4px 12px; font-weight: 700; font-size: 14px">Business model</span></div>
-<span style="margin-top: 6px; background: #2E2A3B; color: #FBF7EF; font-weight: 700; border-radius: 26px 20px 28px 22px; padding: 12px 24px; display: inline-flex; align-items: center; gap: 10px">Open case study <span aria-hidden="true">→</span></span>
-<svg viewBox="0 0 400 210" style="position: relative; width: 100%; max-width: 460px; height: auto; margin: 6px auto -64px; display: block" role="img" aria-label="Watercolor illustration of a drone carrying a medicine package">
+<a href="carelift.html" class="card wcard" style="--tint: #E6EFF8; --acc: #8FB3D9">
+<div class="wtop"><svg viewBox="0 0 400 210" class="wart" role="img" aria-label="Watercolor illustration of a drone carrying a medicine package">
 <ellipse cx="200" cy="108" rx="170" ry="90" fill="#8FB3D9" filter="url(#wc)" style="opacity: 0.5"></ellipse>
 <rect class="hov" x="176" y="128" width="48" height="40" rx="5" fill="#FFFDF8"></rect>
 <path class="hov" d="M200 138 V 158 M190 148 H 210" stroke="#D9705E" filter="url(#wc)" style="stroke-width: 7"></path>
@@ -270,23 +282,18 @@ html.lane-on .lane .progress{left:64px;width:calc(var(--p,0) * (100% - 94.8px - 
 <rect class="hov" x="176" y="128" width="48" height="40" rx="5"></rect>
 <path d="M60 180 C 100 170, 130 186, 170 178 M240 182 C 280 172, 310 186, 350 176" style="stroke-width: 1.8"></path>
 </g>
-</svg>
+</svg></div>
+<div class="wbody">
+<p class="wk">Business+Tech · Care Pilots</p>
+<h3 class="wt">Drone Medicine Delivery</h3>
+<div class="wskills"><span class="wsl">Skills</span><span>Marketplace design</span><span>MVP scoping</span><span>UX feedback</span><span>Business model</span></div>
+<p class="wm"><b>3 apps</b><span>working MVP in six weeks</span></p>
+<p class="ws">Connected rural patients, pharmacies and drone companies, and shipped a working MVP of three apps in six weeks.</p>
+<span class="wgo">Open case study <span aria-hidden="true">&#x2192;</span></span>
+</div>
 </a>
-</section>
-<section style="position: relative; padding: 96px 24px 100px; overflow-x: clip">
-<svg viewBox="0 0 1440 600" preserveAspectRatio="none" style="position: absolute; inset: 0; width: 100%; height: 100%" aria-hidden="true">
-<rect x="-40" y="0" width="1520" height="600" fill="#FBF1DA"></rect>
-<path class="drift-b" d="M-40 230 C 300 200, 700 250, 1060 215 S 1400 230, 1480 220 L 1480 330 C 1100 350, 700 315, 300 345 S 0 330, -40 335 Z" fill="#E9B949" filter="url(#wc)" style="opacity: 0.6"></path>
-<ellipse cx="190" cy="110" rx="200" ry="90" fill="#FFFDF8" filter="url(#wc)" style="opacity: 0.7" class="drift-a"></ellipse>
-<ellipse cx="1270" cy="500" rx="240" ry="80" fill="#FFFDF8" filter="url(#wc)" style="opacity: 0.6" class="drift-c"></ellipse>
-</svg>
-<a href="onroute.html" class="card" style="position: relative; z-index: 1; max-width: 640px; margin: 0 auto; background: #FFFDF8; border: 1.5px solid #E6DCCB; border-radius: 34px 26px 38px 30px; padding: 40px 36px 0; text-decoration: none; color: #2E2A3B; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; box-shadow: 0 18px 40px rgba(46,42,59,0.12)">
-<p style="margin: 0; font-size: 15px; font-weight: 700; letter-spacing: 0.04em; color: #8A5A00">Product course · Team Double AJ</p>
-<h3 style="margin: 0; font-family: 'Fraunces', serif; font-size: 34px; line-height: 1.15">Student Carpooling for Campus</h3>
-<p style="margin: 0; max-width: 500px; color: #4A4458; font-style: italic">Only 2 of 10 riders would pay when the bus failed, but all 10 would when being late had a cost. So we rerouted the product to planned rides.</p>
-<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 8px"><span style="background: #F2CF7A; border-radius: 14px 10px 16px 8px; padding: 4px 12px; font-weight: 700; font-size: 14px">Assumption testing</span><span style="background: #F2CF7A; border-radius: 14px 10px 16px 8px; padding: 4px 12px; font-weight: 700; font-size: 14px">User research</span><span style="background: #F2CF7A; border-radius: 14px 10px 16px 8px; padding: 4px 12px; font-weight: 700; font-size: 14px">Two-sided marketplace</span></div>
-<span style="margin-top: 6px; background: #2E2A3B; color: #FBF7EF; font-weight: 700; border-radius: 26px 20px 28px 22px; padding: 12px 24px; display: inline-flex; align-items: center; gap: 10px">Open case study <span aria-hidden="true">→</span></span>
-<svg viewBox="0 0 400 210" style="position: relative; width: 100%; max-width: 460px; height: auto; margin: 6px auto -64px; display: block" role="img" aria-label="Watercolor illustration of a faded ghost bus and a small car driving toward a map pin">
+<a href="onroute.html" class="card wcard" style="--tint: #FBF1DA; --acc: #E9B949">
+<div class="wtop"><svg viewBox="0 0 400 210" class="wart" role="img" aria-label="Watercolor illustration of a faded ghost bus and a small car driving toward a map pin">
 <ellipse cx="200" cy="108" rx="170" ry="90" fill="#E9B949" filter="url(#wc)" style="opacity: 0.45"></ellipse>
 <g style="stroke: #5A5468; stroke-width: 2.2; fill: none; stroke-dasharray: 7 6; stroke-linecap: round; opacity: 0.55">
 <rect x="44" y="62" width="150" height="78" rx="14"></rect>
@@ -302,23 +309,18 @@ html.lane-on .lane .progress{left:64px;width:calc(var(--p,0) * (100% - 94.8px - 
 <path class="pin" d="M346 52 C 322 52, 312 74, 322 92 L 346 128 L 370 92 C 380 74, 370 52, 346 52 Z"></path>
 <circle class="pin" cx="346" cy="80" r="10"></circle>
 </g>
-</svg>
+</svg></div>
+<div class="wbody">
+<p class="wk">Product course · Team Double AJ</p>
+<h3 class="wt">Student Carpooling for Campus</h3>
+<div class="wskills"><span class="wsl">Skills</span><span>Assumption testing</span><span>User interviews</span><span>Willingness-to-pay</span><span>Pivot decisions</span></div>
+<p class="wm"><b>2 → 10</b><span>of 10 riders would pay, once lateness had a cost</span></p>
+<p class="ws">Only 2 of 10 riders would pay when the bus failed, but all 10 would when being late had a cost. So we rerouted the product to planned rides.</p>
+<span class="wgo">Open case study <span aria-hidden="true">&#x2192;</span></span>
+</div>
 </a>
-</section>
-<section style="position: relative; padding: 96px 24px 100px; overflow-x: clip">
-<svg viewBox="0 0 1440 600" preserveAspectRatio="none" style="position: absolute; inset: 0; width: 100%; height: 100%" aria-hidden="true">
-<rect x="-40" y="0" width="1520" height="600" fill="#FBECE6"></rect>
-<path class="drift-b" d="M-40 230 C 300 200, 700 250, 1060 215 S 1400 230, 1480 220 L 1480 330 C 1100 350, 700 315, 300 345 S 0 330, -40 335 Z" fill="#E59A8C" filter="url(#wc)" style="opacity: 0.75"></path>
-<ellipse cx="1250" cy="110" rx="200" ry="90" fill="#FFFDF8" filter="url(#wc)" style="opacity: 0.7" class="drift-a"></ellipse>
-<ellipse cx="170" cy="500" rx="240" ry="80" fill="#FFFDF8" filter="url(#wc)" style="opacity: 0.6" class="drift-c"></ellipse>
-</svg>
-<a href="catalyst.html" class="card" style="position: relative; z-index: 1; max-width: 640px; margin: 0 auto; background: #FFFDF8; border: 1.5px solid #E6DCCB; border-radius: 34px 26px 38px 30px; padding: 40px 36px 0; text-decoration: none; color: #2E2A3B; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; box-shadow: 0 18px 40px rgba(46,42,59,0.12)">
-<p style="margin: 0; font-size: 15px; font-weight: 700; letter-spacing: 0.04em; color: #A04A1E">Beyond Code Collective · In progress</p>
-<h3 style="margin: 0; font-family: 'Fraunces', serif; font-size: 34px; line-height: 1.15">Learner Attendance Research</h3>
-<p style="margin: 0; max-width: 500px; color: #4A4458; font-style: italic">About 83% of sign-ups never made it to the live workshop. Walking the learner journey to find where they slip away.</p>
-<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 8px"><span style="background: #F2CF7A; border-radius: 14px 10px 16px 8px; padding: 4px 12px; font-weight: 700; font-size: 14px">UX research</span><span style="background: #F2CF7A; border-radius: 14px 10px 16px 8px; padding: 4px 12px; font-weight: 700; font-size: 14px">Journey mapping</span><span style="background: #F2CF7A; border-radius: 14px 10px 16px 8px; padding: 4px 12px; font-weight: 700; font-size: 14px">In progress</span></div>
-<span style="margin-top: 6px; background: #2E2A3B; color: #FBF7EF; font-weight: 700; border-radius: 26px 20px 28px 22px; padding: 12px 24px; display: inline-flex; align-items: center; gap: 10px">Open case study <span aria-hidden="true">→</span></span>
-<svg viewBox="0 0 400 210" style="position: relative; width: 100%; max-width: 460px; height: auto; margin: 6px auto -64px; display: block" role="img" aria-label="Watercolor illustration of three learners walking toward a laptop">
+<a href="catalyst.html" class="card wcard" style="--tint: #FBECE6; --acc: #E59A8C">
+<div class="wtop"><svg viewBox="0 0 400 210" class="wart" role="img" aria-label="Watercolor illustration of three learners walking toward a laptop">
 <ellipse cx="200" cy="108" rx="170" ry="90" fill="#E59A8C" filter="url(#wc)" style="opacity: 0.45"></ellipse>
 <circle class="p1" cx="110" cy="96" r="16" fill="#E9B949" filter="url(#wc)"></circle>
 <circle class="p2" cx="160" cy="90" r="16" fill="#9CC3A5" filter="url(#wc)"></circle>
@@ -332,10 +334,19 @@ html.lane-on .lane .progress{left:64px;width:calc(var(--p,0) * (100% - 94.8px - 
 <path d="M250 152 H 354"></path>
 <path class="check" d="M284 116 L 296 128 L 320 102"></path>
 </g>
-</svg>
+</svg></div>
+<div class="wbody">
+<p class="wk">Beyond Code Collective · In progress</p>
+<h3 class="wt">Learner Attendance Research</h3>
+<div class="wskills"><span class="wsl">Skills</span><span>UX research</span><span>Journey mapping</span><span>Survey design</span><span>Data analysis</span></div>
+<p class="wm"><b>83%</b><span>of sign-ups never showed up</span></p>
+<p class="ws">About 83% of sign-ups never made it to the live workshop. Walking the learner journey to find where they slip away.</p>
+<span class="wgo">Open case study <span aria-hidden="true">&#x2192;</span></span>
+</div>
 </a>
+<span class="wend" aria-hidden="true"></span>
+</div>
 </section>
-
 <section style="position: relative">
 <div style="position: relative; max-width: 1160px; margin: 0 auto; padding: 72px 32px; display: flex; flex-direction: column; gap: 24px">
 <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px">
@@ -566,7 +577,7 @@ bg: i === jSel ? '#FFFDF8' : 'rgba(255,253,248,0.45)',
 border: i === jSel ? '#2E2A3B' : 'transparent',
 pick: () => this.setState({ job: i })
 }));
-return { leashD: leashPaths[active], handleD: leashHandles[active], leashIn: leashW[active][0], leashOut: leashW[active][1], leashShadow: leashW[active][1] + 3, leashC: leashCol[active], dogImg: stages[active].img, dogAlt: stages[active].alt, dogNote: stages[active].note, accent: accent, steps: steps, cur: data[active], jobs: jobs, job: jobData[jSel], entered: !!st0.entered, goWork: go('work'), goAbout: go('about'), goNotes: go('notes'), goContact: go('contact') };
+return { leashD: leashPaths[active], handleD: leashHandles[active], leashIn: leashW[active][0], leashOut: leashW[active][1], leashShadow: leashW[active][1] + 3, leashC: leashCol[active], dogImg: stages[active].img, dogAlt: stages[active].alt, dogNote: stages[active].note, accent: accent, steps: steps, cur: data[active], jobs: jobs, job: jobData[jSel], entered: !!st0.entered, goWork: go('work'), wkPrev: () => { const t = document.getElementById('wtrack'); if (t) t.scrollBy({ left: -(t.querySelector('.wcard').offsetWidth + 26), behavior: 'smooth' }); }, wkNext: () => { const t = document.getElementById('wtrack'); if (t) t.scrollBy({ left: t.querySelector('.wcard').offsetWidth + 26, behavior: 'smooth' }); }, goAbout: go('about'), goNotes: go('notes'), goContact: go('contact') };
 }
 }
 </script>
