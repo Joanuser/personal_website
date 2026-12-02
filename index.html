@@ -68,6 +68,20 @@ html{scroll-padding-top:70px}
 .leash{transition:d .9s cubic-bezier(.5,0,.2,1),stroke-width .9s}
 .stage-dog{transition:opacity .35s ease}
 @media (prefers-reduced-motion: reduce){.pup{animation:none}.leash{transition:none}}
+
+.dotmenu{position:relative;z-index:40}
+@media (max-width: 640px){.hdr-resume{display:none !important}}
+.dotbtn{width:48px;height:48px;display:grid;place-items:center;border-radius:16px 20px 14px 18px;border:2px solid #2E2A3B;background:#FFFDF8;cursor:pointer;padding:0;transition:background .2s,transform .2s}
+.dotmenu:hover .dotbtn,.dotmenu:focus-within .dotbtn{background:#2E2A3B}
+.dotmenu:hover .dotbtn circle,.dotmenu:focus-within .dotbtn circle{fill:#FBF7EF}
+.dotpop{position:absolute;left:0;top:100%;padding-top:10px;display:flex;flex-direction:column;min-width:220px;opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .2s,transform .2s,visibility .2s}
+.dotpop::before{content:'';position:absolute;left:0;right:0;top:10px;bottom:0;background:#FFFDF8;border:2px solid #2E2A3B;border-radius:18px 22px 16px 24px;box-shadow:0 14px 30px rgba(46,42,59,.16);z-index:-1}
+.dotmenu:hover .dotpop,.dotmenu:focus-within .dotpop{opacity:1;visibility:visible;transform:none}
+.dotpop a{display:flex;align-items:center;gap:12px;min-height:48px;padding:0 18px;font-weight:600;font-size:16px;color:#2E2A3B;text-decoration:none;border-radius:12px}
+.dotpop a:first-of-type{margin-top:8px}.dotpop a:last-of-type{margin-bottom:8px}
+.dotpop a:hover,.dotpop a:focus-visible{background:#F3EBDA;outline:none}
+.dotpop .dn{font-family:'Caveat',cursive;font-size:20px;font-weight:700;color:#B0573F;min-width:22px}
+@media (prefers-reduced-motion: reduce){.dotpop{transition:none}}
 </style>
 <style>#app{min-height:100vh}</style>
 </head>
@@ -105,17 +119,23 @@ html{scroll-padding-top:70px}
 
 <div class="frame" aria-hidden="true"></div>
 <div style="position: relative; min-height: 100vh; display: flex; flex-direction: column">
-<header style="position: relative; width: 100%; box-sizing: border-box; max-width: 1160px; margin: 0 auto; padding: 24px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<header style="position: relative; z-index: 30; width: 100%; box-sizing: border-box; max-width: 1160px; margin: 0 auto; padding: 24px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<div style="display: flex; align-items: center; gap: 14px; min-width: 0">
+<div class="dotmenu">
+<button type="button" class="dotbtn" aria-label="Open menu" aria-haspopup="true"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="4" cy="11" r="2.4" fill="#2E2A3B"></circle><circle cx="11" cy="11" r="2.4" fill="#2E2A3B"></circle><circle cx="18" cy="11" r="2.4" fill="#2E2A3B"></circle></svg></button>
+<nav class="dotpop" aria-label="Main">
+<a onClick="{{goWork}}" href="#work"><span class="dn">01</span>Work</a>
+<a onClick="{{goAbout}}" href="#about"><span class="dn">02</span>About</a>
+<a onClick="{{goNotes}}" href="#notes"><span class="dn">03</span>Field notes</a>
+<a onClick="{{goContact}}" href="#contact"><span class="dn">04</span>Work with me</a>
+<a href="assets/Chihchi_Huang_Resume.pdf" target="_blank" rel="noopener"><span class="dn">&#x2197;</span>Résumé (PDF)</a>
+</nav>
+</div>
 <a href="#top" style="text-decoration: none; display: flex; align-items: center; gap: 12px">
 <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18" fill="#E9B949" filter="url(#wc)" style="opacity: 0.85"></circle><path d="M12 24 C 16 14, 22 30, 26 18 S 32 20, 34 16" fill="none" stroke="#2E2A3B" filter="url(#pc)" style="stroke-width: 2.4; stroke-linecap: round"></path></svg>
 <span style="font-family: 'Fraunces', serif; font-weight: 700; font-size: 21px">Chih-Chi (Joan) Huang</span></a>
-<nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px; font-weight: 500; font-size: 16px">
-<a onClick="{{goWork}}" href="#work" style="text-decoration: none">Work</a>
-<a onClick="{{goAbout}}" href="#about" style="text-decoration: none">About</a>
-<a onClick="{{goNotes}}" href="#notes" style="text-decoration: none">Field notes</a>
-<a onClick="{{goContact}}" href="#contact" style="text-decoration: none">Work with me</a>
-<a href="assets/Chihchi_Huang_Resume.pdf" target="_blank" rel="noopener" style="text-decoration: none; border: 2px solid #2E2A3B; border-radius: 22px 18px 24px 16px; padding: 8px 18px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">Résumé</a>
-</nav>
+</div>
+<a class="hdr-resume" href="assets/Chihchi_Huang_Resume.pdf" target="_blank" rel="noopener" style="text-decoration: none; border: 2px solid #2E2A3B; border-radius: 22px 18px 24px 16px; padding: 8px 18px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">Résumé</a>
 </header>
 <section id="top" style="position: relative; width: 100%; box-sizing: border-box; max-width: 1160px; margin: 0 auto; padding: 24px 32px 40px; flex: 1 1 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 48px">
 <div style="flex: 999 1 540px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
