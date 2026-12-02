@@ -123,6 +123,13 @@ html.lane-on .lane .progress{left:64px;width:calc(var(--p,0) * (100% - 94.8px - 
 .wlab{margin:0;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#7A5BA8}
 .wskills{border-top:none !important;padding:0 !important}
 .wm{margin:0 !important}
+
+.pickrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.picklab{font-weight:700;font-size:15px;color:#5A5468;margin-right:4px}
+.pchip{font:inherit;font-weight:700;font-size:15px;color:#2E2A3B;background:#FFFDF8;border:2px solid rgba(46,42,59,.25);border-radius:16px 20px 14px 22px;padding:8px 16px;min-height:44px;cursor:pointer;transition:background .2s,border-color .2s}
+.pchip:hover{border-color:#2E2A3B}
+.pchip[aria-pressed="true"]{background:#2E2A3B;border-color:#2E2A3B;color:#FBF7EF}
+.pchip:focus-visible{outline:3px solid #7A5BA8;outline-offset:2px}
 </style>
 <style>#app{min-height:100vh}</style>
 </head>
@@ -356,7 +363,10 @@ html.lane-on .lane .progress{left:64px;width:calc(var(--p,0) * (100% - 94.8px - 
 <div style="position: relative; max-width: 1160px; margin: 0 auto; padding: 72px 32px; display: flex; flex-direction: column; gap: 24px">
 <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px">
 <h2 style="margin: 0; font-family: 'Fraunces', serif; font-weight: 700; font-size: 40px">How I work</h2>
-<p style="margin: 0; font-family: 'Caveat', cursive; font-size: 24px; color: #5A5468">tap a step to see it in action</p>
+<p style="margin: 0; font-family: 'Caveat', cursive; font-size: 24px; color: #5A5468">pick a project, then walk through its three steps</p>
+</div>
+<div class="pickrow" role="group" aria-label="Pick a project"><span class="picklab">Follow one project:</span>
+<sc-for list="{{projs}}" as="pj" hint-placeholder-count="5"><button type="button" class="pchip" aria-pressed="{{pj.pressed}}" onClick="{{pj.pick}}">{{pj.label}}</button></sc-for>
 </div>
 <div style="display: flex; align-items: flex-end; gap: 0; padding-bottom: 30px">
 <svg viewBox="0 0 1100 120" preserveAspectRatio="none" style="flex: 1 1 auto; min-width: 0; width: 100%; height: 120px; overflow: visible" aria-hidden="true">
@@ -541,6 +551,29 @@ setTimeout(() => { const el = document.getElementById(id); if (el) el.scrollInto
 };
 const accent = this.props.accent ?? '#E9B949';
 const active = (this.state && this.state.step) || 0;
+const projData = [
+{ key: 'ORVP', label: 'ORVP · AI for funding calls', link: 'orvp.html', linkLabel: 'read the full ORVP story →', steps: [
+ { story: 'Staff found each funding call online or by email, downloaded the criteria, then read all 30 pages to map every rule into the right InfoReady field. I interviewed them and logged each field and its limits.', stat: '30 pages', statLabel: 'read by hand for every call' },
+ { story: 'I specified a flow where AI maps the criteria into InfoReady’s fields, in InfoReady’s order, cites the source page for each value, and flags conflicting rules for a person instead of guessing.', stat: '1 click', statLabel: 'to copy each field' },
+ { story: 'We tested it on seven real funding calls and scored it against competitions staff had already built by hand.', stat: '97.4%', statLabel: 'field accuracy, 38 of 39 fields' }] },
+{ key: 'CampusBite', label: 'CampusBite · free-food map', link: 'campusbite.html', linkLabel: 'read the full CampusBite story →', steps: [
+ { story: 'Free food was all over campus, but hosts wrote “lunch provided,” not “free food,” so students never heard about it in time.', stat: '3 of 80', statLabel: 'catered events said “free food”' },
+ { story: 'We designed a live map with distance and a countdown. Posting needs no login, just a photo, and an “All gone!” report takes a stale pin off the map.', stat: '0 logins', statLabel: 'to post leftovers' },
+ { story: 'In 24 hours we shipped the full loop: discover, post, report and close an event, with a scraper pulling food events from U-M listings.', stat: '3 → 79', statLabel: 'food events found' }] },
+{ key: 'CareLift', label: 'CareLift · drone medicine', link: 'carelift.html', linkLabel: 'read the full CareLift story →', steps: [
+ { story: 'Patients, pharmacies and drone operators couldn’t see each other, and after 6 p.m. Margaret had no way to get her medicine.', stat: '3 parties', statLabel: 'and no one in the middle' },
+ { story: 'Our first build asked patients to enter a PIN to open the drone’s box. I pushed back: a 74-year-old in an emergency won’t be hunting for a PIN. We shipped one tap, or a button on the drone.', stat: '1 tap', statLabel: 'instead of hunting for a PIN' },
+ { story: 'We shipped a working MVP of all three apps, and an order goes from tap to door in about 20 minutes in our simulation.', stat: '3 apps', statLabel: 'working MVP in six weeks' }] },
+{ key: 'OnRoute', label: 'OnRoute · student carpooling', link: 'onroute.html', linkLabel: 'read the full OnRoute story →', steps: [
+ { story: 'My bilingual survey asked 46 students what slows them down. Buses were full, late or never came, and most had no car.', stat: '34 of 46', statLabel: 'put transportation in their top three frustrations' },
+ { story: 'I tested whether riders would pay $1.29. Only 2 of 10 would when the bus failed, but all 10 would when being late had a cost. So we rerouted the flow to planned rides with a backup.', stat: '2 → 10', statLabel: 'of 10 riders would pay' },
+ { story: 'We built the app in Lovable: book your class days once, a ±15-minute match window from the test data, and a faster backup when a Host is late. Real payment is not proven yet.', stat: '±15 min', statLabel: 'match window, set by test data' }] },
+{ key: 'Uber', label: 'Uber · Sales Operations', link: '#about', linkLabel: 'see my experience →', steps: [
+ { story: 'After the APAC quotation feature launched, Salesforce tickets piled up. I traced each issue to its root cause instead of patching symptoms.', stat: 'Root cause', statLabel: 'for every ticket, not quick patches' },
+ { story: 'I built a prioritization framework with engineering, ranking fixes by how often they happened and their business impact.', stat: '−80%', statLabel: 'system modification time' },
+ { story: 'Monthly five-minute user reports kept Sales, Ops and APAC Sales aligned while the fixes rolled out.', stat: '−95%', statLabel: 'weekly tickets, within two months' }] }];
+const pSel = (this.state && this.state.proj) || 0;
+const projs = projData.map((pd, i) => ({ label: pd.label, pressed: i === pSel ? 'true' : 'false', pick: () => this.setState({ proj: i }) }));
 const data = [
 { kicker: 'step one', title: 'Untangle the mess', blurb: 'I talk to the people doing the work and map the process as it really runs.', color: '#E59A8C', ink: '#A04A2E',
   where: 'In action · Uber, Sales Operations', story: 'When a new APAC quotation feature launched, Salesforce tickets piled up. I traced each issue to its root cause, then ranked fixes with engineering by frequency and business impact.', stat: '−95%', statLabel: 'weekly tickets, within two months', link: '#about', linkLabel: 'see my experience →' },
@@ -582,7 +615,7 @@ bg: i === jSel ? '#FFFDF8' : 'rgba(255,253,248,0.45)',
 border: i === jSel ? '#2E2A3B' : 'transparent',
 pick: () => this.setState({ job: i })
 }));
-return { leashD: leashPaths[active], handleD: leashHandles[active], leashIn: leashW[active][0], leashOut: leashW[active][1], leashShadow: leashW[active][1] + 3, leashC: leashCol[active], dogImg: stages[active].img, dogAlt: stages[active].alt, dogNote: stages[active].note, accent: accent, steps: steps, cur: data[active], jobs: jobs, job: jobData[jSel], entered: !!st0.entered, goWork: go('work'), wkPrev: () => { const t = document.getElementById('wtrack'); if (t) t.scrollBy({ left: -(t.querySelector('.wcard').offsetWidth + 26), behavior: 'smooth' }); }, wkNext: () => { const t = document.getElementById('wtrack'); if (t) t.scrollBy({ left: t.querySelector('.wcard').offsetWidth + 26, behavior: 'smooth' }); }, goAbout: go('about'), goNotes: go('notes'), goContact: go('contact') };
+return { leashD: leashPaths[active], handleD: leashHandles[active], leashIn: leashW[active][0], leashOut: leashW[active][1], leashShadow: leashW[active][1] + 3, leashC: leashCol[active], dogImg: stages[active].img, dogAlt: stages[active].alt, dogNote: stages[active].note, accent: accent, steps: steps, cur: Object.assign({}, data[active], projData[pSel].steps[active], { where: 'In action · ' + projData[pSel].key + ' · ' + data[active].kicker, link: projData[pSel].link, linkLabel: projData[pSel].linkLabel }), projs: projs, jobs: jobs, job: jobData[jSel], entered: !!st0.entered, goWork: go('work'), wkPrev: () => { const t = document.getElementById('wtrack'); if (t) t.scrollBy({ left: -(t.querySelector('.wcard').offsetWidth + 26), behavior: 'smooth' }); }, wkNext: () => { const t = document.getElementById('wtrack'); if (t) t.scrollBy({ left: t.querySelector('.wcard').offsetWidth + 26, behavior: 'smooth' }); }, goAbout: go('about'), goNotes: go('notes'), goContact: go('contact') };
 }
 }
 </script>
