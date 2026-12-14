@@ -64,7 +64,7 @@ h1{font-size:clamp(38px,5vw,56px);letter-spacing:-.01em}
 
 /* decisions */
 section.block{padding:64px 0 8px;scroll-margin-top:120px}
-.shead{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:26px}
+.shead{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:26px}
 .shead h2{font-size:clamp(30px,3.6vw,40px)}
 .dec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px;align-items:center;padding:30px 0 44px}
 .dec + .dec{border-top:1.5px dashed rgba(46,42,59,.15)}
@@ -194,6 +194,15 @@ a:focus-visible,button:focus-visible{outline:3px solid #7A5BA8;outline-offset:3p
 @media (prefers-reduced-motion: reduce){.docscroll,.docscroll p,.fd{animation:none !important;opacity:1}}
 button,input,select,textarea{font-family:inherit}
 :has(> .dotbtn){font-family:'DM Sans',system-ui,sans-serif}
+
+.win{display:inline-flex;align-items:baseline;gap:10px;margin-top:20px;padding:10px 16px;background:var(--card);border:2px solid var(--ink);border-radius:16px 12px 18px 10px;font-size:15.5px;line-height:1.4;max-width:520px}
+.win b{font-family:'Fraunces',serif;font-size:24px;white-space:nowrap;color:var(--green)}
+.diag{font-family:'Fraunces',serif;font-size:21px;font-weight:700;color:var(--red);margin:4px 0 8px;line-height:1.3}
+.snum{display:block;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--violet);margin-bottom:6px;font-family:'DM Sans',system-ui,sans-serif}
+.secbar{max-width:1120px;margin:30px auto 0;padding:14px 24px;display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;border-top:1px dashed var(--line);font-size:14.5px;font-weight:700}
+.secbar a{color:var(--mute);text-decoration:none}.secbar a:hover{color:var(--ink)}
+.secbar span{color:var(--mute);font-weight:500}
+html,body{overflow-x:clip}
 </style>
 </head>
 <body>
@@ -240,6 +249,7 @@ button,input,select,textarea{font-family:inherit}
 </div>
 <h1 style="font-size:clamp(34px,4.2vw,48px)">From a 30&#x2011;page funding call to ready&#x2011;to&#x2011;paste fields</h1>
 <p class="problem">Research staff read every funding call by hand to fill in InfoReady, and <b>one missed rule goes out to the whole campus.</b></p>
+<p class="win"><b>97.4%</b> of fields correct on 7 real calls, against a 90% goal</p>
 </div>
 <div class="hook">
 <svg class="blob" viewBox="0 0 600 400" preserveAspectRatio="none" aria-hidden="true"><path d="M30 60 C 160 10, 420 30, 570 50 C 590 170, 585 300, 560 370 C 400 395, 180 390, 40 372 C 10 260, 12 150, 30 60 Z" fill="#DCD3F0" filter="url(#wc)" style="opacity:.9"></path></svg>
@@ -295,12 +305,13 @@ button,input,select,textarea{font-family:inherit}
 </section>
 
 <section id="decisions" class="block">
-<div class="shead"><h2>Three calls I made</h2><span class="meta">Drag each slider to compare before and after.</span></div>
+<div class="shead"><h2><span class="snum">01 · Decisions</span>Three calls I made</h2><span class="meta">Drag each slider to compare before and after.</span></div>
 
 <article class="dec rv">
 <div>
 <p class="num">DECISION 01</p>
 <h3>Built beside InfoReady, not inside it</h3>
+<p class="diag">No API. No student builds.</p>
 <p class="why">We planned to build into InfoReady so staff never leave it. IT policy doesn&#x2019;t let students build into university systems, and there&#x2019;s no API. So I asked for hands-on access, logged every field and its limits, and we laid out our output in InfoReady&#x2019;s exact order with one-click copy.</p>
 <p class="trade"><b>Trade-off:</b> staff still copy between two windows, and there may be problems a real integration would show.</p>
 </div>
@@ -337,6 +348,7 @@ button,input,select,textarea{font-family:inherit}
 <div>
 <p class="num">DECISION 02</p>
 <h3>Tied every value to its source</h3>
+<p class="diag">No source, no trust.</p>
 <p class="why">In interviews, staff said they&#x2019;d only trust an answer they could check against the original text in seconds. So every value shows the page it came from and highlights the sentence.</p>
 <p class="trade"><b>Trade-off:</b> more work per field for the AI and for us, in exchange for answers staff will actually use.</p>
 </div>
@@ -368,6 +380,7 @@ button,input,select,textarea{font-family:inherit}
 <div>
 <p class="num">DECISION 03</p>
 <h3>Flagged conflicts instead of guessing</h3>
+<p class="diag">Two pages. Two rules.</p>
 <p class="why">Funding calls often state a rule one way in the overview and another in the FAQ. One wrong limit goes out to the whole campus, so when two pages disagree, the tool shows both and asks a person to decide.</p>
 <p class="trade"><b>Trade-off:</b> some fields stay blank until a person decides, instead of looking finished.</p>
 </div>
@@ -399,7 +412,7 @@ button,input,select,textarea{font-family:inherit}
 </section>
 
 <section id="outcome" class="block">
-<div class="shead"><h2>What happened</h2></div>
+<div class="shead"><h2><span class="snum">02 · Outcome</span>What happened</h2></div>
 <div class="stats rv">
 <div class="stat"><b>97.4%</b><span>of fields correct, 38 of 39 on 7 real calls, against a 90% goal</span></div>
 <div class="stat"><b>~$0.02</b><span>in AI cost per funding call</span></div>
@@ -409,7 +422,7 @@ button,input,select,textarea{font-family:inherit}
 </section>
 
 <section id="learned" class="block">
-<div class="shead"><h2>What I learned</h2></div>
+<div class="shead"><h2><span class="snum">03 · Takeaways</span>What I learned</h2></div>
 <div class="refl rv">
 <div><h3>Ask for access instead of guessing</h3><p>Logging every real InfoReady field let the AI fill answers that actually fit, not answers that only looked right.</p></div>
 <div><h3>A workaround still needs its users</h3><p>Next time, I&#x2019;d bring in IT from day one and put the tool in front of daily users early.</p></div>
@@ -418,6 +431,7 @@ button,input,select,textarea{font-family:inherit}
 </section>
 </main>
 
+<nav class="secbar" aria-label="Sections"><span>On this page:</span><a href="#problem">Problem</a><a href="#summary">Summary</a><a href="#decisions">01 · Decisions</a><a href="#outcome">02 · Outcome</a><a href="#learned">03 · Takeaways</a></nav>
 <nav class="endnav" aria-label="Case studies">
 <a href="onroute.html"><span aria-hidden="true">&#x2190;</span><span><small>Previous</small>OnRoute</span></a>
 <a class="home" href="index.html"><span aria-hidden="true">&#x2302;</span> Homepage</a>

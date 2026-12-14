@@ -65,7 +65,7 @@ h1{font-size:clamp(38px,5vw,56px);letter-spacing:-.01em}
 
 /* decisions */
 section.block{padding:64px 0 8px;scroll-margin-top:120px}
-.shead{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:26px}
+.shead{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:26px}
 .shead h2{font-size:clamp(30px,3.6vw,40px)}
 .dec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px;align-items:center;padding:30px 0 44px}
 .dec + .dec{border-top:1.5px dashed rgba(46,42,59,.15)}
@@ -154,6 +154,15 @@ a:focus-visible,button:focus-visible{outline:3px solid #7A5BA8;outline-offset:3p
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}}
 button,input,select,textarea{font-family:inherit}
 :has(> .dotbtn){font-family:'DM Sans',system-ui,sans-serif}
+
+.win{display:inline-flex;align-items:baseline;gap:10px;margin-top:20px;padding:10px 16px;background:var(--card);border:2px solid var(--ink);border-radius:16px 12px 18px 10px;font-size:15.5px;line-height:1.4;max-width:520px}
+.win b{font-family:'Fraunces',serif;font-size:24px;white-space:nowrap;color:var(--green)}
+.diag{font-family:'Fraunces',serif;font-size:21px;font-weight:700;color:var(--red);margin:4px 0 8px;line-height:1.3}
+.snum{display:block;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--violet);margin-bottom:6px;font-family:'DM Sans',system-ui,sans-serif}
+.secbar{max-width:1120px;margin:30px auto 0;padding:14px 24px;display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;border-top:1px dashed var(--line);font-size:14.5px;font-weight:700}
+.secbar a{color:var(--mute);text-decoration:none}.secbar a:hover{color:var(--ink)}
+.secbar span{color:var(--mute);font-weight:500}
+html,body{overflow-x:clip}
 </style>
 </head>
 <body>
@@ -200,6 +209,7 @@ button,input,select,textarea{font-family:inherit}
 </div>
 <h1>Medicine in minutes, not hours</h1>
 <p class="problem">When the pharmacy closes at 6, an older patient in rural Michigan has <b>no fast way to get a medicine she can&#x2019;t skip.</b></p>
+<p class="win"><b>3 apps</b> shipped in 6 weeks: patient, pharmacy, and drone operator</p>
 </div>
 <div class="hook">
 <svg class="blob" viewBox="0 0 600 400" preserveAspectRatio="none" aria-hidden="true"><path d="M30 60 C 160 10, 420 30, 570 50 C 590 170, 585 300, 560 370 C 400 395, 180 390, 40 372 C 10 260, 12 150, 30 60 Z" fill="#CFE0F2" filter="url(#wc)" style="opacity:.85"></path></svg>
@@ -237,12 +247,13 @@ button,input,select,textarea{font-family:inherit}
 </section>
 
 <section id="decisions" class="block">
-<div class="shead"><h2>Three calls I made</h2><span class="meta">Drag each slider to compare before and after.</span></div>
+<div class="shead"><h2><span class="snum">01 · Decisions</span>Three calls I made</h2><span class="meta">Drag each slider to compare before and after.</span></div>
 
 <article class="dec rv">
 <div>
 <p class="num">DECISION 01</p>
 <h3>Narrowed who it&#x2019;s for</h3>
+<p class="diag">Too broad. Every choice pulled a different way.</p>
 <p class="why">&#x201C;Anyone who needs medicine urgently&#x201D; pulled every choice in a different direction, from the app to the price. I pulled five teammates&#x2019; ideas into one direction: the user with the longest drive and the earliest-closing pharmacy.</p>
 <p class="trade"><b>Trade-off:</b> a smaller starting market, but one we could actually design every screen for.</p>
 </div>
@@ -276,6 +287,7 @@ button,input,select,textarea{font-family:inherit}
 <div>
 <p class="num">DECISION 02</p>
 <h3>Cut the PIN to one tap</h3>
+<p class="diag">Six digits. One shaky hand.</p>
 <p class="why">Our first build asked patients to type a 6-digit PIN from their order email to open the drone&#x2019;s box. A 74-year-old having trouble breathing won&#x2019;t be searching her inbox. I pushed back, and we shipped one tap or a button on the drone.</p>
 <p class="trade"><b>Trade-off:</b> less security at the door, in exchange for a step Margaret can&#x2019;t get wrong while she&#x2019;s unwell.</p>
 </div>
@@ -309,6 +321,7 @@ button,input,select,textarea{font-family:inherit}
 <div>
 <p class="num">DECISION 03</p>
 <h3>Made large text a switch, not a rule</h3>
+<p class="diag">Big text for her. But her daughter orders.</p>
 <p class="why">Our engineer suggested a large-text app for older users. Good instinct, but our interviews showed it&#x2019;s often a daughter or son placing the order, not Margaret. So large text became a switch that anyone can turn on, instead of a rule for every user.</p>
 <p class="trade"><b>Trade-off:</b> one more setting to build and test, instead of one simple rule.</p>
 </div>
@@ -346,7 +359,7 @@ button,input,select,textarea{font-family:inherit}
 </section>
 
 <section id="outcome" class="block">
-<div class="shead"><h2>What happened</h2></div>
+<div class="shead"><h2><span class="snum">02 · Outcome</span>What happened</h2></div>
 <div class="stats rv">
 <div class="stat"><b>3 apps</b><span>working MVP for patients, pharmacies and drone operators</span></div>
 <div class="stat"><b>~20 min</b><span>order to door in our end-to-end run, with drones simulated</span></div>
@@ -360,7 +373,7 @@ button,input,select,textarea{font-family:inherit}
 </section>
 
 <section id="learned" class="block">
-<div class="shead"><h2>What I learned</h2></div>
+<div class="shead"><h2><span class="snum">03 · Takeaways</span>What I learned</h2></div>
 <div class="refl rv">
 <div><h3>Judge a flow by the user&#x2019;s worst moment</h3><p>The PIN made sense on a spec. It failed the moment we pictured Margaret short of breath at her door.</p></div>
 <div><h3>Test with the user, not about them</h3><p>We designed for older patients without testing with one. Next time, I&#x2019;d put the MVP in front of rural seniors in week two.</p></div>
@@ -369,6 +382,7 @@ button,input,select,textarea{font-family:inherit}
 </section>
 </main>
 
+<nav class="secbar" aria-label="Sections"><span>On this page:</span><a href="#problem">Problem</a><a href="#summary">Summary</a><a href="#decisions">01 · Decisions</a><a href="#outcome">02 · Outcome</a><a href="#learned">03 · Takeaways</a></nav>
 <nav class="endnav" aria-label="Case studies">
 <a href="campusbite.html"><span aria-hidden="true">&#x2190;</span><span><small>Previous</small>CampusBite</span></a>
 <a class="home" href="index.html"><span aria-hidden="true">&#x2302;</span> Homepage</a>

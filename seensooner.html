@@ -65,7 +65,7 @@ h1{font-size:clamp(38px,5vw,56px);letter-spacing:-.01em}
 
 /* decisions */
 section.block{padding:64px 0 8px;scroll-margin-top:120px}
-.shead{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:26px}
+.shead{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:26px}
 .shead h2{font-size:clamp(30px,3.6vw,40px)}
 .dec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px;align-items:center;padding:30px 0 44px}
 .dec + .dec{border-top:1.5px dashed rgba(46,42,59,.15)}
@@ -168,6 +168,15 @@ a:focus-visible,button:focus-visible{outline:3px solid #7A5BA8;outline-offset:3p
 .bars i{position:absolute;inset:0 auto 0 0;background:#E4DDF3;z-index:-1;border-radius:6px}.bars .hi i{background:#F4C1B6}
 button,input,select,textarea{font-family:inherit}
 :has(> .dotbtn){font-family:'DM Sans',system-ui,sans-serif}
+
+.win{display:inline-flex;align-items:baseline;gap:10px;margin-top:20px;padding:10px 16px;background:var(--card);border:2px solid var(--ink);border-radius:16px 12px 18px 10px;font-size:15.5px;line-height:1.4;max-width:520px}
+.win b{font-family:'Fraunces',serif;font-size:24px;white-space:nowrap;color:var(--green)}
+.diag{font-family:'Fraunces',serif;font-size:21px;font-weight:700;color:var(--red);margin:4px 0 8px;line-height:1.3}
+.snum{display:block;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--violet);margin-bottom:6px;font-family:'DM Sans',system-ui,sans-serif}
+.secbar{max-width:1120px;margin:30px auto 0;padding:14px 24px;display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;border-top:1px dashed var(--line);font-size:14.5px;font-weight:700}
+.secbar a{color:var(--mute);text-decoration:none}.secbar a:hover{color:var(--ink)}
+.secbar span{color:var(--mute);font-weight:500}
+html,body{overflow-x:clip}
 </style>
 </head>
 <body>
@@ -214,6 +223,7 @@ button,input,select,textarea{font-family:inherit}
 </div>
 <h1>Seen sooner, not lost</h1>
 <p class="problem">In a busy emergency room, 4% of patients give up and leave before a doctor sees them, and <b>uninsured patients leave nearly twice as often as insured ones.</b></p>
+<p class="win"><b>Finalist</b> at AI Forum&#x2019;s Healthcare AI Hack the Case, with a live MVP</p>
 </div>
 <div class="hook">
 <svg class="blob" viewBox="0 0 600 400" preserveAspectRatio="none" aria-hidden="true"><path d="M30 60 C 160 10, 420 30, 570 50 C 590 170, 585 300, 560 370 C 400 395, 180 390, 40 372 C 10 260, 12 150, 30 60 Z" fill="#DCD3F0" filter="url(#wc)" style="opacity:.85"></path></svg>
@@ -250,12 +260,13 @@ button,input,select,textarea{font-family:inherit}
 </section>
 
 <section id="decisions" class="block">
-<div class="shead"><h2>Three calls I made</h2><span class="meta">Drag each slider to compare before and after.</span></div>
+<div class="shead"><h2><span class="snum">01 · Decisions</span>Three calls I made</h2><span class="meta">Drag each slider to compare before and after.</span></div>
 
 <article class="dec rv">
 <div>
 <p class="num">DECISION 01</p>
 <h3>Kept the QR code off the tablet</h3>
+<p class="diag">A shortcut that makes a line.</p>
 <p class="why">The tablet at the entrance is for patients without a smartphone. If it also showed a QR code, people with phones would line up at the tablet to scan it, and the patients who need it most would wait behind them. So the QR code went on the sign behind the counter, and the tablet just checks people in and prints a slip with their number.</p>
 <p class="trade"><b>Trade-off:</b> one more sign to place well, in exchange for no line at the one device some patients can&#x2019;t skip.</p>
 </div>
@@ -288,6 +299,7 @@ button,input,select,textarea{font-family:inherit}
 <div>
 <p class="num">DECISION 02</p>
 <h3>Used GPS to catch patients before they&#x2019;re lost</h3>
+<p class="diag">Gone, and no one knows why.</p>
 <p class="why">When someone walks out, the ED usually finds out only when their name gets called and no one answers. I proposed using the phone&#x2019;s location: once a patient is more than 150 meters away, SeenSooner asks if they&#x2019;ve left and why. Their answer puts them on the front desk&#x2019;s call-back list.</p>
 <p class="trade"><b>Trade-off:</b> it only works for patients who checked in by phone and allowed location, so the front desk still checks on everyone else in person.</p>
 </div>
@@ -320,6 +332,7 @@ button,input,select,textarea{font-family:inherit}
 <div>
 <p class="num">DECISION 03</p>
 <h3>Insisted on a dashboard for oversight</h3>
+<p class="diag">An average hides who leaves.</p>
 <p class="why">The case asked us to narrow gaps between patient groups, never widen them, and to keep a person accountable for the AI. A tool for the front desk alone can&#x2019;t show either. So I pushed for one more screen: an oversight committee dashboard that tracks walk-outs by insurance against a goal and shows how the wait-time model is doing.</p>
 <p class="trade"><b>Trade-off:</b> time spent on a screen patients never see, in exchange for an answer to &#x201C;who watches the AI?&#x201D;</p>
 </div>
@@ -355,7 +368,7 @@ button,input,select,textarea{font-family:inherit}
 </section>
 
 <section id="outcome" class="block">
-<div class="shead"><h2>What happened</h2></div>
+<div class="shead"><h2><span class="snum">02 · Outcome</span>What happened</h2></div>
 <div class="stats rv">
 <div class="stat"><b>Finalist</b><span>at AI Forum&#x2019;s Healthcare AI Hack the Case</span></div>
 <div class="stat"><b>5 screens</b><span>patient phone, tablet, front desk, waiting-room display, oversight, all live on one API</span></div>
@@ -368,7 +381,7 @@ button,input,select,textarea{font-family:inherit}
 </section>
 
 <section id="learned" class="block">
-<div class="shead"><h2>What I learned</h2></div>
+<div class="shead"><h2><span class="snum">03 · Takeaways</span>What I learned</h2></div>
 <div class="refl rv">
 <div><h3>Design for the person at the back of the line</h3><p>A QR code looks like pure convenience until you picture who ends up waiting behind it.</p></div>
 <div><h3>Being PM and developer saves turns</h3><p>When I proposed an idea like the GPS check, I could show it working in the build instead of describing it.</p></div>
@@ -377,6 +390,7 @@ button,input,select,textarea{font-family:inherit}
 </section>
 </main>
 
+<nav class="secbar" aria-label="Sections"><span>On this page:</span><a href="#problem">Problem</a><a href="#summary">Summary</a><a href="#decisions">01 · Decisions</a><a href="#outcome">02 · Outcome</a><a href="#learned">03 · Takeaways</a></nav>
 <nav class="endnav" aria-label="Case studies">
 <a href="orvp.html"><span aria-hidden="true">&#x2190;</span><span><small>Previous</small>ORVP</span></a>
 <a class="home" href="index.html"><span aria-hidden="true">&#x2302;</span> Homepage</a>

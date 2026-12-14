@@ -65,7 +65,7 @@ h1{font-size:clamp(38px,5vw,56px);letter-spacing:-.01em}
 
 /* decisions */
 section.block{padding:64px 0 8px;scroll-margin-top:120px}
-.shead{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:26px}
+.shead{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:26px}
 .shead h2{font-size:clamp(30px,3.6vw,40px)}
 .dec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px;align-items:center;padding:30px 0 44px}
 .dec + .dec{border-top:1.5px dashed rgba(46,42,59,.15)}
@@ -192,6 +192,15 @@ a:focus-visible,button:focus-visible{outline:3px solid #7A5BA8;outline-offset:3p
 @media (prefers-reduced-motion: reduce){.q1,.c1,.l1,.p3{animation:none;opacity:0}.q2,.pm,.c2,.l2{animation:none !important;opacity:1 !important;width:auto}}
 button,input,select,textarea{font-family:inherit}
 :has(> .dotbtn){font-family:'DM Sans',system-ui,sans-serif}
+
+.win{display:inline-flex;align-items:baseline;gap:10px;margin-top:20px;padding:10px 16px;background:var(--card);border:2px solid var(--ink);border-radius:16px 12px 18px 10px;font-size:15.5px;line-height:1.4;max-width:520px}
+.win b{font-family:'Fraunces',serif;font-size:24px;white-space:nowrap;color:var(--green)}
+.diag{font-family:'Fraunces',serif;font-size:21px;font-weight:700;color:var(--red);margin:4px 0 8px;line-height:1.3}
+.snum{display:block;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--violet);margin-bottom:6px;font-family:'DM Sans',system-ui,sans-serif}
+.secbar{max-width:1120px;margin:30px auto 0;padding:14px 24px;display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;border-top:1px dashed var(--line);font-size:14.5px;font-weight:700}
+.secbar a{color:var(--mute);text-decoration:none}.secbar a:hover{color:var(--ink)}
+.secbar span{color:var(--mute);font-weight:500}
+html,body{overflow-x:clip}
 </style>
 </head>
 <body>
@@ -238,6 +247,7 @@ button,input,select,textarea{font-family:inherit}
 </div>
 <h1>80 catered events. Only 3 said &#x201C;free food.&#x201D;</h1>
 <p class="problem">Students who&#x2019;d happily take leftover event food rarely hear about it in time, <b>so hosts throw it away.</b></p>
+<p class="win"><b>3 &#x2192; 79</b> food events found in one week, shipped in 2 days at MHacks</p>
 </div>
 <div class="hook">
 <svg class="blob" viewBox="0 0 600 400" preserveAspectRatio="none" aria-hidden="true"><path d="M30 60 C 160 10, 420 30, 570 50 C 590 170, 585 300, 560 370 C 400 395, 180 390, 40 372 C 10 260, 12 150, 30 60 Z" fill="#CFE6D4" filter="url(#wc)" style="opacity:.9"></path></svg>
@@ -279,12 +289,13 @@ button,input,select,textarea{font-family:inherit}
 </section>
 
 <section id="decisions" class="block">
-<div class="shead"><h2>Three calls I made</h2><span class="meta">Drag each slider to compare before and after.</span></div>
+<div class="shead"><h2><span class="snum">01 · Decisions</span>Three calls I made</h2><span class="meta">Drag each slider to compare before and after.</span></div>
 
 <article class="dec rv">
 <div>
 <p class="num">DECISION 01</p>
 <h3>Searched the way hosts write</h3>
+<p class="diag">Nobody writes &#x201C;free food.&#x201D;</p>
 <p class="why">I audited the U-M events calendar. Hosts almost never write &#x201C;free food.&#x201D; They write &#x201C;lunch provided&#x201D; or &#x201C;pizza.&#x201D; So our scraper reads public listings for the words hosts actually use, and the map starts full instead of empty.</p>
 <p class="trade"><b>Trade-off:</b> some false hits, like a paid dinner, so students can report a pin as wrong or gone.</p>
 </div>
@@ -316,6 +327,7 @@ button,input,select,textarea{font-family:inherit}
 <div>
 <p class="num">DECISION 02</p>
 <h3>Required a photo of the food</h3>
+<p class="diag">No login. Easy pranks.</p>
 <p class="why">Posting stays open with no login, since many hosts are outside groups without a U-M email. That makes pranks easy, and one fake pin would make students stop trusting the map. So I insisted every post includes a photo of the food.</p>
 <p class="trade"><b>Trade-off:</b> one more step for hosts, in exchange for a map students believe.</p>
 </div>
@@ -347,6 +359,7 @@ button,input,select,textarea{font-family:inherit}
 <div>
 <p class="num">DECISION 03</p>
 <h3>Grew a tree instead of a leaderboard</h3>
+<p class="diag">A number you read once.</p>
 <p class="why">The team planned to show impact with charts of meals rescued and CO&#x2082; avoided. Numbers like that feel abstract. I pushed for a personal tree that grows with every pickup, so your own impact feels like progress, not a competition.</p>
 <p class="trade"><b>Trade-off:</b> we haven&#x2019;t tested whether the tree makes students report more often.</p>
 </div>
@@ -377,7 +390,7 @@ button,input,select,textarea{font-family:inherit}
 </section>
 
 <section id="outcome" class="block">
-<div class="shead"><h2>What happened</h2></div>
+<div class="shead"><h2><span class="snum">02 · Outcome</span>What happened</h2></div>
 <div class="stats rv">
 <div class="stat"><b>26&#xD7;</b><span>more food events found, about 79 vs 3</span></div>
 <div class="stat"><b>~380</b><span>meals that could be rescued, a conservative estimate</span></div>
@@ -390,7 +403,7 @@ button,input,select,textarea{font-family:inherit}
 </section>
 
 <section id="learned" class="block">
-<div class="shead"><h2>What I learned</h2></div>
+<div class="shead"><h2><span class="snum">03 · Takeaways</span>What I learned</h2></div>
 <div class="refl rv">
 <div><h3>A number aligns a team fast</h3><p>&#x201C;80 vs 3&#x201D; got everyone on the same problem in a two-day sprint.</p></div>
 <div><h3>Talk to both sides on day one</h3><p>We only heard from students. CampusBite is two-sided, and hosts make or break it. Next time I&#x2019;d interview 2&#x2013;3 frequent hosts first.</p></div>
@@ -399,6 +412,7 @@ button,input,select,textarea{font-family:inherit}
 </section>
 </main>
 
+<nav class="secbar" aria-label="Sections"><span>On this page:</span><a href="#problem">Problem</a><a href="#summary">Summary</a><a href="#decisions">01 · Decisions</a><a href="#outcome">02 · Outcome</a><a href="#learned">03 · Takeaways</a></nav>
 <nav class="endnav" aria-label="Case studies">
 <a href="seensooner.html"><span aria-hidden="true">&#x2190;</span><span><small>Previous</small>SeenSooner</span></a>
 <a class="home" href="index.html"><span aria-hidden="true">&#x2302;</span> Homepage</a>
