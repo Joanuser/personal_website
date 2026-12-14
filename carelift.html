@@ -172,6 +172,13 @@ html,body{overflow-x:clip}
 .cmp input,.cmp .handle{display:none !important}
 .cmp .side{min-height:380px}
 @media (max-width:700px){.cmp{grid-template-columns:1fr}.cmp .after{border-left:none;border-top:3px solid var(--ink)}.cmp .side{min-height:0}}
+
+.clhook{display:grid;grid-template-columns:230px minmax(0,1fr);gap:22px;align-items:center}
+.clhook .blob{grid-column:1/3}
+.clhook video.phonevid{width:230px;border-radius:30px;border:none;box-shadow:0 22px 44px rgba(46,42,59,.22)}
+.clhook .persona{position:relative;left:auto;bottom:auto;margin:0;max-width:none}
+.clhook .hookcap{grid-column:1/3}
+@media (max-width:560px){.clhook{grid-template-columns:1fr;justify-items:center}.clhook .blob,.clhook .hookcap{grid-column:1}.clhook video.phonevid{width:210px}}
 </style>
 </head>
 <body>
@@ -220,11 +227,11 @@ html,body{overflow-x:clip}
 <p class="problem">When the pharmacy closes at 6, an older patient in rural Michigan has <b>no fast way to get a medicine she can&#x2019;t skip.</b></p>
 <p class="win"><b>3 apps</b> shipped in 6 weeks: patient, pharmacy, and drone operator</p>
 </div>
-<div class="hook">
+<div class="hook clhook">
 <svg class="blob" viewBox="0 0 600 400" preserveAspectRatio="none" aria-hidden="true"><path d="M30 60 C 160 10, 420 30, 570 50 C 590 170, 585 300, 560 370 C 400 395, 180 390, 40 372 C 10 260, 12 150, 30 60 Z" fill="#CFE0F2" filter="url(#wc)" style="opacity:.85"></path></svg>
-<video src="assets/carelift-hook.mp4" poster="assets/carelift-hook.jpg" autoplay muted loop playsinline preload="metadata" aria-label="18-second clip of the CareLift MVP: Margaret taps Order now, a drone is dispatched, and the package arrives at her door."></video>
+<video class="phonevid" src="assets/carelift-phone.mp4" poster="assets/carelift-phone.jpg" autoplay muted loop playsinline preload="metadata" aria-label="18-second clip of the CareLift MVP: Margaret taps Order now, a drone is dispatched, and the package arrives at her door."></video>
 <div class="persona"><img class="pface" src="assets/persona-margaret.jpg" alt="Representative photo for the Margaret persona" width="64" height="64"><div><b>Margaret, 74</b>Lives alone, stopped driving. Her heart pill runs out at 7 p.m., and the pharmacy is 25 minutes away.<small class="pcred">Representative persona · photo: Raymond Petrik / Unsplash</small></div></div>
-<p class="hookcap">Our MVP, order to door · <a href="#demo">watch the full demo with voiceover</a></p>
+<p class="hookcap">Margaret&#x2019;s view in our MVP, order to door · <a href="#demo">watch the full demo with voiceover</a></p>
 </div>
 </section>
 
