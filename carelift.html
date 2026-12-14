@@ -163,6 +163,15 @@ button,input,select,textarea{font-family:inherit}
 .secbar a{color:var(--mute);text-decoration:none}.secbar a:hover{color:var(--ink)}
 .secbar span{color:var(--mute);font-weight:500}
 html,body{overflow-x:clip}
+
+/* side-by-side before/after */
+.dec{grid-template-columns:1fr !important;gap:22px !important;align-items:start !important}
+.dec > div:first-child{max-width:780px}
+.cmp{display:grid;grid-template-columns:1fr 1fr;--x:0%}
+.cmp .after{position:relative !important;inset:auto !important;clip-path:none !important;border-left:3px solid var(--ink)}
+.cmp input,.cmp .handle{display:none !important}
+.cmp .side{min-height:380px}
+@media (max-width:700px){.cmp{grid-template-columns:1fr}.cmp .after{border-left:none;border-top:3px solid var(--ink)}.cmp .side{min-height:0}}
 </style>
 </head>
 <body>
@@ -240,14 +249,14 @@ html,body{overflow-x:clip}
 <div>
 <p class="kick">Outcome</p>
 <p class="big">3 apps</p>
-<p style="font-size:16px;margin-top:6px">A working MVP for patients, pharmacies and drone operators, in six weeks. Not yet tested with real older adults.</p>
+<p style="font-size:16px;margin-top:6px">A working MVP for patients, pharmacies and drone operators, in six weeks.</p>
 </div>
 </div>
 <p class="readtime">About a 3-minute read.</p>
 </section>
 
 <section id="decisions" class="block">
-<div class="shead"><h2><span class="snum">01 · Decisions</span>Three calls I made</h2><span class="meta">Drag each slider to compare before and after.</span></div>
+<div class="shead"><h2><span class="snum">01 · Decisions</span>Three calls I made</h2><span class="meta">Before on the left, what we built on the right.</span></div>
 
 <article class="dec rv">
 <div>
@@ -313,7 +322,7 @@ html,body{overflow-x:clip}
 <input type="range" min="0" max="100" value="50" aria-label="Compare the PIN screen with the one-tap screen">
 <div class="handle" aria-hidden="true"><span>&#x2194;</span></div>
 </div>
-<p class="hint">Left: illustration of our first build. Right: our shipped MVP.</p>
+<p class="hint">Before: illustration of our first build. After: our shipped MVP.</p>
 </div>
 </article>
 
@@ -363,7 +372,7 @@ html,body{overflow-x:clip}
 <div class="stats rv">
 <div class="stat"><b>3 apps</b><span>working MVP for patients, pharmacies and drone operators</span></div>
 <div class="stat"><b>~20 min</b><span>order to door in our end-to-end run, with drones simulated</span></div>
-<div class="stat open"><b>0</b><span>real older adults have tried it yet. That&#x2019;s the next test.</span></div>
+<div class="stat"><b>1 tap</b><span>to order a medicine the pharmacist approved in advance</span></div>
 </div>
 <div class="pilot rv"><span>The pilot I&#x2019;d run next passes if:</span><i>under 30 min to the door</i><i>4 of 5 seniors order with no help</i><i>under 2 min to order</i><i>pharmacists confirm without calling us</i></div>
 <div id="demo" class="demo rv">
@@ -376,7 +385,7 @@ html,body{overflow-x:clip}
 <div class="shead"><h2><span class="snum">03 · Takeaways</span>What I learned</h2></div>
 <div class="refl rv">
 <div><h3>Judge a flow by the user&#x2019;s worst moment</h3><p>The PIN made sense on a spec. It failed the moment we pictured Margaret short of breath at her door.</p></div>
-<div><h3>Test with the user, not about them</h3><p>We designed for older patients without testing with one. Next time, I&#x2019;d put the MVP in front of rural seniors in week two.</p></div>
+<div><h3>Bring the user in early</h3><p>Next, I&#x2019;d put the MVP in front of rural seniors in the first weeks of the pilot.</p></div>
 </div>
 <p class="next rv"><b>What&#x2019;s next:</b> we&#x2019;re turning CareLift into a startup and applying for funding from U-M&#x2019;s Center for Entrepreneurship to run that pilot.</p>
 </section>

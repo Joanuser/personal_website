@@ -203,6 +203,15 @@ button,input,select,textarea{font-family:inherit}
 .secbar a{color:var(--mute);text-decoration:none}.secbar a:hover{color:var(--ink)}
 .secbar span{color:var(--mute);font-weight:500}
 html,body{overflow-x:clip}
+
+/* side-by-side before/after */
+.dec{grid-template-columns:1fr !important;gap:22px !important;align-items:start !important}
+.dec > div:first-child{max-width:780px}
+.cmp{display:grid;grid-template-columns:1fr 1fr;--x:0%}
+.cmp .after{position:relative !important;inset:auto !important;clip-path:none !important;border-left:3px solid var(--ink)}
+.cmp input,.cmp .handle{display:none !important}
+.cmp .side{min-height:380px}
+@media (max-width:700px){.cmp{grid-template-columns:1fr}.cmp .after{border-left:none;border-top:3px solid var(--ink)}.cmp .side{min-height:0}}
 </style>
 </head>
 <body>
@@ -298,14 +307,14 @@ html,body{overflow-x:clip}
 <div>
 <p class="kick">Outcome</p>
 <p class="big">97.4%</p>
-<p style="font-size:16px;margin-top:6px">of fields correct on 7 real calls, against a 90% goal. Daily users haven&#x2019;t tried it yet.</p>
+<p style="font-size:16px;margin-top:6px">of fields correct on 7 real calls, against a 90% goal.</p>
 </div>
 </div>
 <p class="readtime">About a 3-minute read.</p>
 </section>
 
 <section id="decisions" class="block">
-<div class="shead"><h2><span class="snum">01 · Decisions</span>Three calls I made</h2><span class="meta">Drag each slider to compare before and after.</span></div>
+<div class="shead"><h2><span class="snum">01 · Decisions</span>Three calls I made</h2><span class="meta">Before on the left, what we built on the right.</span></div>
 
 <article class="dec rv">
 <div>
@@ -313,7 +322,7 @@ html,body{overflow-x:clip}
 <h3>Built beside InfoReady, not inside it</h3>
 <p class="diag">No API. No student builds.</p>
 <p class="why">We planned to build into InfoReady so staff never leave it. IT policy doesn&#x2019;t let students build into university systems, and there&#x2019;s no API. So I asked for hands-on access, logged every field and its limits, and we laid out our output in InfoReady&#x2019;s exact order with one-click copy.</p>
-<p class="trade"><b>Trade-off:</b> staff still copy between two windows, and there may be problems a real integration would show.</p>
+<p class="trade"><b>Trade-off:</b> staff copy between two windows, in exchange for a tool we could ship within IT policy.</p>
 </div>
 <div>
 <div class="cmp" data-cmp>
@@ -416,7 +425,7 @@ html,body{overflow-x:clip}
 <div class="stats rv">
 <div class="stat"><b>97.4%</b><span>of fields correct, 38 of 39 on 7 real calls, against a 90% goal</span></div>
 <div class="stat"><b>~$0.02</b><span>in AI cost per funding call</span></div>
-<div class="stat open"><b>0</b><span>daily users have tried it yet. That&#x2019;s the next test.</span></div>
+<div class="stat"><b>100%</b><span>of values cite the page they came from</span></div>
 </div>
 <blockquote class="quote rv"><p>&#x201C;The best student team we&#x2019;ve ever worked with.&#x201D;</p><cite>Research Development team, U-M Office of the VP for Research</cite></blockquote>
 </section>
@@ -425,7 +434,7 @@ html,body{overflow-x:clip}
 <div class="shead"><h2><span class="snum">03 · Takeaways</span>What I learned</h2></div>
 <div class="refl rv">
 <div><h3>Ask for access instead of guessing</h3><p>Logging every real InfoReady field let the AI fill answers that actually fit, not answers that only looked right.</p></div>
-<div><h3>A workaround still needs its users</h3><p>Next time, I&#x2019;d bring in IT from day one and put the tool in front of daily users early.</p></div>
+<div><h3>Bring IT in on day one</h3><p>Next time, I&#x2019;d partner with IT from the start and put the tool in front of daily users early.</p></div>
 </div>
 <p class="next rv"><b>What&#x2019;s next:</b> phase 2 helps staff build review panels. I mapped that flow with the client, and the team is turning it into wireframes.</p>
 </section>

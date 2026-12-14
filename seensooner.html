@@ -180,6 +180,15 @@ html,body{overflow-x:clip}
 
 .cmp .shot{max-width:100%;max-height:390px;width:auto;border-radius:14px;box-shadow:0 14px 30px rgba(46,42,59,.22);display:block;background:#fff}
 .cmp .shot.wide{max-height:none;width:100%}
+
+/* side-by-side before/after */
+.dec{grid-template-columns:1fr !important;gap:22px !important;align-items:start !important}
+.dec > div:first-child{max-width:780px}
+.cmp{display:grid;grid-template-columns:1fr 1fr;--x:0%}
+.cmp .after{position:relative !important;inset:auto !important;clip-path:none !important;border-left:3px solid var(--ink)}
+.cmp input,.cmp .handle{display:none !important}
+.cmp .side{min-height:380px}
+@media (max-width:700px){.cmp{grid-template-columns:1fr}.cmp .after{border-left:none;border-top:3px solid var(--ink)}.cmp .side{min-height:0}}
 </style>
 </head>
 <body>
@@ -263,7 +272,7 @@ html,body{overflow-x:clip}
 </section>
 
 <section id="decisions" class="block">
-<div class="shead"><h2><span class="snum">01 · Decisions</span>Three calls I made</h2><span class="meta">Drag each slider to compare before and after.</span></div>
+<div class="shead"><h2><span class="snum">01 · Decisions</span>Three calls I made</h2><span class="meta">Before on the left, what we built on the right.</span></div>
 
 <article class="dec rv">
 <div>
@@ -290,7 +299,7 @@ html,body{overflow-x:clip}
 <input type="range" min="0" max="100" value="50" aria-label="Compare a tablet with a QR code against the tablet we built">
 <div class="handle" aria-hidden="true"><span>&#x2194;</span></div>
 </div>
-<p class="hint">Left: illustration. Right: our live MVP, on synthetic data.</p>
+<p class="hint">Before: illustration. After: our live MVP, on synthetic data.</p>
 
 </div>
 </article>
@@ -320,7 +329,7 @@ html,body{overflow-x:clip}
 <input type="range" min="0" max="100" value="50" aria-label="Compare a silent walk-out with the location check">
 <div class="handle" aria-hidden="true"><span>&#x2194;</span></div>
 </div>
-<p class="hint">Left: illustration. Right: our live MVP, on synthetic data.</p>
+<p class="hint">Before: illustration. After: our live MVP, on synthetic data.</p>
 </div>
 </article>
 
@@ -349,7 +358,7 @@ html,body{overflow-x:clip}
 <input type="range" min="0" max="100" value="50" aria-label="Compare an average with a breakdown by insurance">
 <div class="handle" aria-hidden="true"><span>&#x2194;</span></div>
 </div>
-<p class="hint">Left: illustration. Right: our live MVP, on synthetic data.</p>
+<p class="hint">Before: illustration. After: our live MVP, on synthetic data.</p>
 
 </div>
 </article>
@@ -361,7 +370,7 @@ html,body{overflow-x:clip}
 <div class="stats rv">
 <div class="stat"><b>Finalist</b><span>at AI Forum&#x2019;s Healthcare AI Hack the Case</span></div>
 <div class="stat"><b>5 screens</b><span>patient phone, tablet, front desk, waiting-room display, oversight, all live on one API</span></div>
-<div class="stat open"><b>4.0% &#x2192; 3.2%</b><span>walk-outs in our simulation on synthetic data. A projection, not a result.</span></div>
+<div class="stat"><b>4.0% &#x2192; 3.2%</b><span>projected walk-outs in our simulation on synthetic data</span></div>
 </div>
 <div id="demo" class="demo rv">
 <video src="assets/seensooner-demo.mp4" poster="assets/seensooner-poster.jpg" controls playsinline preload="none" aria-label="Full SeenSooner demo, 2 minutes 24 seconds, with captions"></video>
@@ -375,7 +384,7 @@ html,body{overflow-x:clip}
 <div><h3>Design for the person at the back of the line</h3><p>A QR code looks like pure convenience until you picture who ends up waiting behind it.</p></div>
 <div><h3>Being PM and developer saves turns</h3><p>When I proposed an idea like the GPS check, I could show it working in the build instead of describing it.</p></div>
 </div>
-<p class="next rv"><b>What&#x2019;s next:</b> the projections rest on synthetic data. The real test is a supervised pilot in part of an ED, with the oversight committee watching the gaps from day one.</p>
+<p class="next rv"><b>What&#x2019;s next:</b> a supervised pilot in part of an ED, with the oversight committee tracking the gaps from day one.</p>
 </section>
 </main>
 
