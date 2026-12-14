@@ -3,263 +3,174 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Case study: OnRoute student carpooling</title>
-<meta name="description" content="Case study: OnRoute, a carpool marketplace for University of Michigan students without a car, and the assumption tests that changed it.">
-<meta property="og:title" content="Case study: OnRoute student carpooling">
-<meta property="og:description" content="Case study: OnRoute, a carpool marketplace for University of Michigan students without a car, and the assumption tests that changed it.">
-<meta property="og:image" content="assets/joan.jpg">
+<title>OnRoute · Chih-Chi (Joan) Huang</title>
+<meta name="description" content="How pricing and supply tests moved OnRoute, a student carpool app, from rescue rides to planned rides.">
+<meta property="og:title" content="OnRoute · student carpooling">
+<meta property="og:description" content="Three product calls my tests made, by Chih-Chi (Joan) Huang.">
+<meta property="og:image" content="assets/onroute-hook.jpg?v=2">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%23E9B949'/%3E%3Cpath d='M16 36c6-14 14 8 20-8s10 2 14-6' fill='none' stroke='%232E2A3B' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500,100;9..144,700,100&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&amp;family=Caveat:wght@500;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500,100;9..144,700,100&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&amp;display=swap" rel="stylesheet">
 <style>
-.hfacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;width:100%;max-width:860px;margin:8px auto 0;padding:0}
-.hfacts div{background:rgba(255,253,248,.85);border:1.5px solid #E6DCCB;border-radius:18px 14px 20px 12px;padding:12px 14px;text-align:left}
-.hfacts dt{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#5A5468}
-.hfacts dd{margin:2px 0 0;font-weight:500}
-.hwatch.alt{background:#F5B700;color:#16213E !important}
-.hwatch{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:10px 22px;box-sizing:border-box;background:#2E2A3B;color:#FBF7EF !important;text-decoration:none;font-weight:700;border-radius:26px 20px 28px 22px}
-.team{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:4px}
-.team li{display:flex;flex-wrap:wrap;gap:0 8px;align-items:baseline}.team b{font-weight:500}.team a{font-weight:700}
-.team span{font-size:14px;color:#5A5468}
-body{margin:0;background:#FBF7EF}
-a{color:#2E2A3B}a:hover{color:#7A5BA8}
-.flip{transition:transform .2s ease}
-.flip:hover{transform:translateY(-4px) rotate(-0.4deg)}
-.opt{transition:transform .15s ease}
-.opt:hover{transform:translateX(4px)}
-.chap{transition:transform .15s ease}
-.chap:hover{transform:translateY(-3px)}
-.draw{stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 2.4s ease forwards}
-.pop{animation:pop .35s ease}
-@keyframes draw{to{stroke-dashoffset:0}}
-@keyframes pop{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion: reduce){.draw{animation:none;stroke-dashoffset:0}.pop{animation:none}.flip:hover,.opt:hover,.chap:hover{transform:none}}
-@media (max-width: 640px){h1{font-size:38px !important}h2{font-size:30px !important}}
-.lane{position:relative;height:46px;border-top:1px dashed rgba(46,42,59,0.12)}.progress{position:absolute;left:0;bottom:7px;height:2.34px;width:calc(var(--p,0) * (100% - 94.8px));background:#E42E2D;border-radius:2px 0 0 2px;box-shadow:0 .4px 0 rgba(74,13,16,.6),0 -.4px 0 rgba(74,13,16,.4);pointer-events:none}.progress::after{content:'';position:absolute;left:calc(100% - 1px);bottom:-4.92px;width:94.8px;height:44px;background:url(assets/dog-walk-thick.png) left bottom/contain no-repeat}@media (max-width: 640px){.progress{height:1.91px;width:calc(var(--p,0) * (100% - 77.5px))}.progress::after{width:77.5px;height:36px;bottom:-4.03px}}
-.spine{position:absolute;top:0;height:100%;left:calc(50% - 604px);width:48px;pointer-events:none;z-index:0}
-.spine path{stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--d,0))}
-@media (max-width: 1200px){.spine{display:none}}
-@supports (animation-timeline: view()){.rv{animation:rv linear both;animation-timeline:view();animation-range:entry 0% entry 35%}@keyframes rv{from{opacity:0;translate:0 28px}to{opacity:1;translate:0 0}}}
-@media (prefers-reduced-motion: reduce){.rv{animation:none !important}.spine path{stroke-dashoffset:0}.progress{display:none}}
-.chapter{background:var(--tint);border-radius:40px 30px 44px 34px;margin:48px auto !important;box-shadow:0 18px 44px rgba(46,42,59,0.10);border:1.5px solid rgba(46,42,59,0.06)}
-.chap-open{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:8px 26px;padding:0 0 18px;border-bottom:2px dashed rgba(46,42,59,0.25);scroll-margin-top:140px}
-.chap-num{position:relative;font-family:'Fraunces',serif;font-weight:700;font-size:84px;line-height:.85;letter-spacing:-0.03em}
-.bloom{position:absolute;left:-26px;top:45%;width:170px;height:140px;translate:0 -50%;pointer-events:none}
-@supports (animation-timeline: view()){
-.chapter{animation:panelIn linear both;animation-timeline:view();animation-range:entry 0% entry 25%}
-.chap-num{animation:numIn linear both;animation-timeline:view();animation-range:entry 5% cover 25%}
-.bloom{animation:bloom linear both;animation-timeline:view();animation-range:entry 5% cover 30%}
-@keyframes panelIn{from{opacity:0;translate:0 70px;scale:.96}to{opacity:1;translate:0 0;scale:1}}
-@keyframes numIn{from{opacity:0;translate:-60px 0}to{opacity:1;translate:0 0}}
-@keyframes bloom{from{opacity:0;scale:.3}to{opacity:1;scale:1}}
+:root{--ink:#2E2A3B;--mute:#5A5468;--paper:#FBF7EF;--card:#FFFDF8;--line:#E6DCCB;--red:#B0333A;--green:#2F6B45;--violet:#5A4790}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans',system-ui,sans-serif;font-size:18px;line-height:1.6}
+h1,h2,h3,.serif{font-family:'Fraunces',Georgia,serif;font-weight:700;line-height:1.15;margin:0}
+p{margin:0}
+a{color:inherit}
+.paper{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 32px}
+.kick{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--violet)}
+
+/* top bar + case menu + leash progress */
+.bar{position:sticky;top:0;z-index:20;background:rgba(251,247,239,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(46,42,59,.08)}
+.bar-row{max-width:1080px;margin:0 auto;padding:10px 32px 0;display:flex;align-items:center;gap:18px}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:700;text-decoration:none;white-space:nowrap}
+.cmenu{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1 1 auto}
+.cmenu::-webkit-scrollbar{display:none}
+.cmenu a{flex:0 0 auto;display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border-radius:14px 18px 12px 16px;font-size:15px;font-weight:700;text-decoration:none;color:var(--mute);transition:background .2s,color .2s}
+.cmenu a:hover{color:var(--ink)}
+.cmenu a.on{background:var(--ink);color:var(--paper)}
+.cres{white-space:nowrap;font-weight:700;font-size:15px;text-decoration:none;border:2px solid var(--ink);border-radius:18px 14px 20px 12px;padding:6px 14px;min-height:40px;display:inline-flex;align-items:center}
+.lane{position:relative;max-width:1080px;margin:0 auto;height:40px}
+.progress{position:absolute;left:32px;bottom:6px;height:2.34px;width:calc(var(--p,0) * (100% - 64px - 95px));background:#E42E2D;border-radius:2px 0 0 2px;box-shadow:0 .4px 0 rgba(74,13,16,.6),0 -.4px 0 rgba(74,13,16,.4)}
+.progress::after{content:'';position:absolute;left:calc(100% - 1px);bottom:-4.9px;width:95px;height:44px;background:url(assets/dog-walk-thick.png) left bottom/contain no-repeat}
+
+/* hero */
+.hero{padding:44px 0 28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:44px;align-items:center}
+.org{display:flex;align-items:center;gap:10px;margin-bottom:18px;flex-wrap:wrap}
+.orglogo{display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 8px;background:var(--card);border:1.5px solid var(--line);border-radius:14px 18px 12px 16px;font-weight:700;font-size:14px}
+.orglogo i{width:26px;height:26px;border-radius:8px;background:#00274C;color:#FFCB05;display:grid;place-items:center;font-style:normal;font-family:'Fraunces',serif;font-size:15px}
+.meta{font-size:14px;color:var(--mute);font-weight:500}
+h1{font-size:clamp(38px,5vw,56px);letter-spacing:-.01em}
+.problem{margin-top:22px;font-family:'Fraunces',serif;font-size:24px;line-height:1.4;font-weight:500}
+.problem b{font-weight:700;background:linear-gradient(transparent 62%,rgba(233,185,73,.55) 62%)}
+.hook{position:relative}
+.hook .blob{position:absolute;inset:-26px -22px -30px -22px;z-index:-1}
+.hook video{display:block;width:100%;border-radius:18px;border:1.5px solid rgba(46,42,59,.15);box-shadow:0 22px 44px rgba(46,42,59,.18);background:#fff}
+.persona{position:absolute;left:-26px;bottom:-30px;max-width:350px;background:var(--card);border:2px solid var(--ink);border-radius:20px 16px 22px 14px;padding:12px 16px;font-size:15px;line-height:1.45;box-shadow:0 10px 22px rgba(46,42,59,.14)}
+.persona{display:flex;gap:12px;align-items:flex-start}.pface{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid var(--ink);flex:none}.pcred{display:block;margin-top:6px;font-size:11.5px;color:var(--mute)}
+.persona b{display:block;font-family:'Fraunces',serif;font-size:17px}
+.hookcap{margin:14px 0 0 auto;max-width:48%;text-align:right;font-size:14px;line-height:1.4;color:var(--mute)}
+
+/* summary */
+.sum{margin:34px 0 8px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;background:var(--card);border:1.5px solid var(--line);border-radius:26px 20px 30px 22px;overflow:hidden}
+.sum > div{padding:22px 24px}
+.sum > div + div{border-left:1.5px dashed rgba(46,42,59,.15)}
+.sum ul{margin:8px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;font-size:16px;line-height:1.45}
+.sum li b{font-weight:700}
+.sum .big{font-family:'Fraunces',serif;font-weight:700;font-size:34px;line-height:1;color:var(--green);margin-top:10px}
+.readtime{font-size:13px;color:var(--mute);margin-top:12px}
+
+/* decisions */
+section.block{padding:64px 0 8px;scroll-margin-top:120px}
+.shead{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:26px}
+.shead h2{font-size:clamp(30px,3.6vw,40px)}
+.dec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px;align-items:center;padding:30px 0 44px}
+.dec + .dec{border-top:1.5px dashed rgba(46,42,59,.15)}
+.dec .num{font-family:'Fraunces',serif;font-size:15px;font-weight:700;color:var(--red);letter-spacing:.06em}
+.dec h3{font-size:30px;margin-top:6px}
+.dec .why{margin-top:14px;font-size:18px}
+.dec .trade{margin-top:14px;font-size:15.5px;color:var(--mute);padding-left:14px;border-left:3px solid #E9B949}
+.dec .trade b{color:var(--ink)}
+
+/* drag to reveal */
+.cmp{position:relative;user-select:none;-webkit-user-select:none;touch-action:pan-y;border-radius:24px 20px 28px 22px;overflow:hidden;border:1.5px solid var(--line);background:#EFE8DA;--x:50%}
+.cmp .side{position:relative;display:flex;justify-content:center;align-items:center;padding:42px 16px 26px;min-height:440px}
+.cmp .after{position:absolute;inset:0;clip-path:inset(0 0 0 var(--x));background:#E3EFE6}
+.cmp .before{background:#F6E1DC}
+.cmp .tag{position:absolute;top:12px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:10px;background:rgba(255,253,248,.9)}
+.cmp .before .tag{left:12px;color:var(--red)}
+.cmp .after .tag{right:12px;color:var(--green)}
+.cmp .handle{position:absolute;top:0;bottom:0;left:var(--x);width:0;pointer-events:none}
+.cmp .handle::before{content:'';position:absolute;top:0;bottom:0;left:-1.5px;width:3px;background:var(--ink)}
+.cmp .handle span{position:absolute;top:50%;left:-24px;width:48px;height:48px;margin-top:-24px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-size:18px;font-weight:700;box-shadow:0 6px 16px rgba(46,42,59,.3)}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.cmp input:focus-visible + .handle span{outline:3px solid #7A5BA8;outline-offset:3px}
+.hint{margin-top:10px;font-size:14px;color:var(--mute);text-align:center}
+.cmp.nudge{animation:nudge 1.6s ease-in-out 1}
+@keyframes nudge{0%,100%{--x:50%}}
+
+/* mock phones */
+.ph{width:230px;height:420px;border:7px solid #1E1B26;border-radius:34px;background:#fff;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 14px 28px rgba(46,42,59,.18);font-family:'DM Sans',system-ui,sans-serif}
+.ph .pin{display:flex;gap:6px;justify-content:center;margin:10px 0}
+.ph .pin i{width:24px;height:32px;border:1.5px solid #B9B4C2;border-radius:6px}
+.phimg{width:230px;height:auto;display:block;border-radius:30px;box-shadow:0 14px 28px rgba(46,42,59,.18)}
+.target{width:min(330px,100%);background:var(--card);border:2px solid var(--ink);border-radius:22px 18px 24px 16px;padding:22px 22px 20px;display:flex;flex-direction:column;gap:10px}
+.target .who{font-family:'Fraunces',serif;font-size:24px;font-weight:700;line-height:1.2}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:13px;font-weight:700;padding:4px 10px;border-radius:10px;background:#F1EADD}
+.target.wide .chips span{background:#F3DCD6}
+
+/* outcome */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.stat{background:var(--card);border:1.5px solid var(--line);border-radius:22px 18px 24px 16px;padding:20px 22px}
+.stat b{display:block;font-family:'Fraunces',serif;font-size:40px;line-height:1.05;color:var(--green)}
+.stat.open b{color:var(--red)}
+.stat span{font-size:15.5px;color:var(--mute)}
+.pilot{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:15.5px}
+.pilot > span{font-weight:700}
+.pilot i{font-style:normal;background:#F1EADD;border-radius:12px;padding:6px 12px}
+.demo{margin-top:30px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:center}
+.demo video{width:100%;border-radius:16px;border:1.5px solid rgba(46,42,59,.15);background:#000}
+
+/* reflection */
+.refl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.refl div{padding:22px 24px;border-radius:24px 18px 26px 20px;background:var(--card);border:1.5px solid var(--line)}
+.refl h3{font-size:21px;margin-bottom:8px}
+.next{margin-top:18px;font-size:17px}
+
+/* reveal on scroll */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+
+/* end nav */
+.endnav{max-width:1080px;margin:56px auto 0;padding:28px 32px 40px;display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center;border-top:1.5px dashed rgba(46,42,59,.18)}
+.endnav a{min-height:52px;display:inline-flex;align-items:center;gap:8px;font-weight:700;text-decoration:none}
+.endnav small{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.endnav .home{justify-self:center;background:var(--card);border:2px solid var(--ink);border-radius:22px 28px 20px 26px;padding:12px 22px}
+.endnav .nx{justify-self:end;text-align:right;background:var(--ink);color:var(--paper);border-radius:26px 20px 28px 22px;padding:12px 22px}
+.endnav .nx small{color:#CFC8DA}
+footer{text-align:center;font-size:13px;color:var(--mute);padding:0 32px 40px}
+a:focus-visible,button:focus-visible{outline:3px solid #7A5BA8;outline-offset:3px}
+
+@media (max-width: 860px){
+.hero,.dec,.demo{grid-template-columns:1fr;gap:28px}
+.sum,.stats,.refl{grid-template-columns:1fr}
+.sum > div + div{border-left:none;border-top:1.5px dashed rgba(46,42,59,.15)}
+.persona{position:relative;left:auto;bottom:auto;margin:-18px 12px 0;max-width:none}
+.hookcap{margin-top:12px;max-width:none;text-align:left}
+.endnav{grid-template-columns:1fr}.endnav a{justify-content:center}.endnav .nx{text-align:center}
+.cres{display:none}
 }
-.toc a{border-radius:999px;padding:0 12px;transition:background .3s ease,color .3s ease}
-html[data-part="basics"] .toc a[href="#basics"],html[data-part="research"] .toc a[href="#research"],html[data-part="decisions"] .toc a[href="#decisions"],html[data-part="results"] .toc a[href="#results"]{background:#2E2A3B;color:#FBF7EF}
-@media (max-width: 640px){.chap-num{font-size:64px}.chapter{border-radius:28px;margin:28px 12px !important}}
-@media (prefers-reduced-motion: reduce){.chapter,.chap-num,.bloom{animation:none !important}}
-.tile{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:150px;padding:20px;text-align:center;background:#FFFDF8;border:1.5px solid #E6DCCB;border-radius:24px 18px 26px 20px;text-decoration:none;color:#2E2A3B;box-shadow:0 10px 24px rgba(46,42,59,0.08);transition:transform .2s ease,box-shadow .2s ease}
-.tile:hover{transform:translateY(-6px) rotate(-0.6deg);box-shadow:0 18px 34px rgba(46,42,59,0.14)}
-.tile-num{position:absolute;left:50%;top:50%;translate:-50% -50%;font-family:'Fraunces',serif;font-weight:700;font-size:120px;line-height:1;opacity:.12;pointer-events:none}
-.chap-open{justify-content:center !important;text-align:center;background:#FFFDF8;border:1.5px solid #E6DCCB !important;border-radius:28px 22px 30px 24px;padding:30px 24px !important;max-width:600px;width:100%;margin:0 auto 10px;box-shadow:0 10px 24px rgba(46,42,59,0.08);overflow:hidden}
-.chap-open > div{align-items:center}
-.chap-num{position:absolute !important;left:50%;top:50%;translate:-50% -50%;font-size:150px !important;opacity:.13;pointer-events:none}
-.chap-open .bloom{display:none}
-@supports (animation-timeline: view()){.chap-num{animation:none !important}}
-.stars{display:flex;justify-content:center;gap:18px;margin:8px 0}
-@media (max-width: 640px){.tile-num{font-size:90px}.chap-num{font-size:110px !important}}
-@media (prefers-reduced-motion: reduce){.tile:hover{transform:none}}
-.drift-a{animation:drift 14s ease-in-out infinite alternate}
-.drift-b{animation:drift 19s ease-in-out infinite alternate-reverse}
-.drift-c{animation:drift 24s ease-in-out infinite alternate}
-@keyframes drift{from{translate:-28px 0}to{translate:28px 0}}
-.float{animation:float 6s ease-in-out infinite}
-@keyframes float{0%,100%{translate:0 0}50%{translate:0 -10px}}
-.breathe{transform-box:fill-box;transform-origin:center;animation:breathe 7s ease-in-out infinite}
-@keyframes breathe{0%,100%{scale:1}50%{scale:1.06}}
-.mag{animation:mag 5s ease-in-out infinite}
-@keyframes mag{0%,100%{translate:0 0}30%{translate:-70px -40px}60%{translate:-40px 10px}}
-.hl{stroke-dasharray:90;animation:hl 5s ease-in-out infinite}
-@keyframes hl{0%{stroke-dashoffset:90}35%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:-90}}
-.pin{animation:pin 2.4s ease-in-out infinite}
-@keyframes pin{0%,100%{translate:0 0}40%{translate:0 -14px}55%{translate:0 0}65%{translate:0 -4px}}
-.wob{animation:wob 3.6s ease-in-out infinite}
-@keyframes wob{0%,100%{translate:0 0}50%{translate:-4px 5px}}
-.hov{animation:hov 3s ease-in-out infinite}
-@keyframes hov{0%,100%{translate:0 0}50%{translate:6px -12px}}
-.rotor{transform-box:fill-box;transform-origin:center;animation:rotor .25s linear infinite}
-@keyframes rotor{0%,100%{scale:1 1}50%{scale:.55 1}}
-.p1{animation:walk 1.6s ease-in-out infinite}
-.p2{animation:walk 1.6s ease-in-out -.5s infinite}
-.p3{animation:walk 1.6s ease-in-out -1s infinite}
-@keyframes walk{0%,100%{translate:0 0}50%{translate:0 -6px}}
-.check{stroke-dasharray:60;animation:hl2 3.2s ease-in-out infinite}
-@keyframes hl2{0%{stroke-dashoffset:60}40%,90%{stroke-dashoffset:0}100%{stroke-dashoffset:60}}
-.card:hover .hov,.card:hover .pin,.card:hover .mag,.card:hover .p1,.card:hover .p2,.card:hover .p3{animation-duration:1s}
-@media (prefers-reduced-motion: reduce){.drift-a,.drift-b,.drift-c,.float,.breathe,.mag,.hl,.pin,.wob,.hov,.rotor,.p1,.p2,.p3,.check{animation:none !important}}
-.chap-open h2{font-size:30px !important}
-.chap-num{font-size:110px !important}
-@media (max-width: 640px){.chap-open{position:relative !important;top:auto}}
-.clue{transition:transform .2s ease, box-shadow .2s ease}
-.clue:hover{transform:rotate(0deg) translateY(-6px) scale(1.04) !important;box-shadow:0 18px 30px rgba(46,42,59,0.25) !important}
-.tocbar::after{content:"";position:absolute;left:0;right:0;top:100%;height:36px;pointer-events:none;background:linear-gradient(rgba(251,247,239,0.85),rgba(251,247,239,0))}
+@media (max-width: 560px){
+.wrap,.bar-row{padding-left:18px;padding-right:18px}
+.progress{left:18px;width:calc(var(--p,0) * (100% - 36px - 78px))}.progress::after{width:78px;height:36px;bottom:-4px}
+.problem{font-size:21px}
+.cmp .side{min-height:400px}
+.ph,.phimg{width:200px}.ph{height:370px}
+}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}}
 
-.cbp{--g:#3F7D57;--gd:#1F4D36;--gl:#EAF3EC;--ink:#1F2328;--mute:#6B7280;font-family:Inter,'DM Sans',system-ui,sans-serif;color:var(--ink)}
-.cbp button{font:inherit;cursor:pointer}
-.cb-phone{position:relative;width:300px;height:620px;border-radius:46px;border:10px solid #2A2833;background:#F4F5F7;box-shadow:0 20px 40px rgba(46,42,59,.18),inset 0 0 0 2px #6E6A7A;overflow:hidden;flex:0 0 auto}
-.cb-notch{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:96px;height:26px;border-radius:14px;background:#111;z-index:3}
-.cb-screen{position:absolute;inset:0;overflow-y:auto;padding:44px 12px 18px;box-sizing:border-box;scrollbar-width:none}
-.cb-screen::-webkit-scrollbar{display:none}
-.cb-card{background:#fff;border-radius:16px;box-shadow:0 1px 3px rgba(0,0,0,.08);overflow:hidden}
-.cb-btn{display:block;width:100%;border:none;border-radius:10px;background:var(--g);color:#fff;font-weight:700;font-size:14px;padding:11px 8px;min-height:44px}
-.cb-btn.soft{background:#8DB49A}
-.cb-btn.out{background:#fff;color:var(--ink);border:1px solid #D9DCE1}
-.cb-tab{border:1px solid #D9DCE1;background:#fff;color:#4B5563;border-radius:10px;padding:8px 12px;font-weight:700;font-size:13px;min-height:40px}
-.cb-tab[aria-pressed="true"]{background:var(--g);border-color:var(--g);color:#fff}
-.cb-toast{position:absolute;left:12px;right:12px;top:44px;z-index:4;background:#EAF3EC;border-left:4px solid var(--g);border-radius:10px;padding:10px 12px;font-size:12.5px;box-shadow:0 6px 16px rgba(0,0,0,.12);animation:cbToast 2.4s ease forwards}
-@keyframes cbToast{0%{opacity:0;transform:translateY(-8px)}10%,80%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-8px)}}
-.cb-tree{display:block;margin:0 auto}
-.cb-tree.s0{animation:cbGrow0 .7s cubic-bezier(.3,1.6,.5,1)}.cb-tree.s1{animation:cbGrow1 .7s cubic-bezier(.3,1.6,.5,1)}.cb-tree.s2{animation:cbGrow2 .7s cubic-bezier(.3,1.6,.5,1)}.cb-tree.s3{animation:cbGrow3 .7s cubic-bezier(.3,1.6,.5,1)}
-@keyframes cbGrow0{from{transform:scale(.7)}to{transform:none}}@keyframes cbGrow1{from{transform:scale(.7)}to{transform:none}}@keyframes cbGrow2{from{transform:scale(.7)}to{transform:none}}@keyframes cbGrow3{from{transform:scale(.7)}to{transform:none}}
-.cb-bar{height:8px;border-radius:5px;background:#E5E7EB;overflow:hidden}.cb-bar>i{display:block;height:100%;background:var(--g);border-radius:5px;transition:width .8s ease}
-.cb-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
-.cb-step{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:16px 12px 18px 10px;border:1.5px dashed rgba(46,42,59,.2);transition:background .3s,border-color .3s,opacity .3s}
-.cb-step[data-on="true"]{background:#FFFDF8;border:1.5px solid #2F6B45;box-shadow:0 4px 0 rgba(47,107,69,.18)}
-.cb-step[data-done="true"]{opacity:.6}
-.cb-step b.n{flex:0 0 28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#E6DCCB;font-size:14px}
-.cb-step[data-on="true"] b.n{background:#2F6B45;color:#fff}
-.cb-step[data-done="true"] b.n{background:#9CC3A5;color:#fff}
-@media (prefers-reduced-motion: reduce){.cb-tree,.cb-toast{animation:none}.cb-bar>i{transition:none}}
-
-.cstrip{position:relative;max-width:1040px;margin:0 auto;padding:30px 32px 26px;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center}
-.cstrip .tease{margin:0;max-width:640px;font-family:'Fraunces',serif;font-size:24px;font-weight:700;line-height:1.3;color:#2E2A3B}
-.cstrip .tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
-.cstrip .st{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 14px;border-radius:14px 18px 12px 16px;font-weight:700;font-size:14px;text-decoration:none;color:#5A5468;background:#FFFDF8;border:1.5px dashed rgba(46,42,59,.22)}
-.cstrip .st.done{color:#2F6B45;border-style:solid;border-color:#B9D6C1;background:#F1F7F2}
-.cstrip .st.next{color:#2E2A3B;background:#FFFDF8;border:2px solid #2E2A3B;font-size:16px;padding:8px 16px;flex-direction:column;align-items:flex-start;gap:0;line-height:1.25}.cstrip .st.next .up{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#7A5BA8}
-@media (prefers-reduced-motion: reduce){.cstrip .st.next,.cstrip .st.next .arr{animation:none}}
-@supports (animation-timeline: view()){section.chapter{animation:chin linear both;animation-timeline:view();animation-range:entry 0% entry 60%}}
-@keyframes chin{from{opacity:0;translate:0 60px}to{opacity:1;translate:0 0}}
-@media (prefers-reduced-motion: reduce){section.chapter{animation:none}}
-
-.endnav{position:relative;max-width:1040px;margin:0 auto;padding:16px 32px 72px;display:flex;flex-direction:column;align-items:center;gap:18px}
-.endnav .thanks{margin:0;text-align:center;font-family:'Caveat',cursive;font-size:30px;font-weight:700;color:#5A5468}
-.endnav .row{width:100%;display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center}
-.endnav a{min-height:52px;box-sizing:border-box;display:inline-flex;align-items:center;gap:8px;font-weight:700;text-decoration:none;color:#2E2A3B}
-.endnav .prev{justify-self:start;font-size:16px;padding:12px 4px}
-.endnav .prev small,.endnav .next small{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;opacity:.7;font-weight:700}
-.endnav .home{justify-self:center;background:#FFFDF8;border:2px solid #2E2A3B;border-radius:22px 28px 20px 26px;padding:12px 22px;font-size:16px}
-.endnav .next{justify-self:end;text-align:right;background:#2E2A3B;color:#FBF7EF;border-radius:26px 20px 28px 22px;padding:12px 22px;font-size:16px}
-.endnav a:hover{transform:translateY(-2px)}.endnav a:focus-visible{outline:3px solid #7A5BA8;outline-offset:3px}
-@media (max-width: 640px){.endnav .row{grid-template-columns:1fr;justify-items:stretch}.endnav .prev,.endnav .home,.endnav .next{justify-self:stretch;justify-content:center;text-align:center}.endnav .home{order:3}}
-
-.orp{--g:#185CBE}
-.orp .cb-btn.out{color:#17354A}
-.orp .fld{display:flex;flex-direction:column;background:#F4F7F9;border-radius:10px;padding:7px 10px;font-size:13px}
-.orp .fld span{font-size:11px;color:#6B7280;font-weight:700}
-.orp .back{border:none;background:none;color:#185CBE;font-weight:700;font-size:13px;padding:4px 0 8px;min-height:32px}
-.orp .host{width:100%;display:flex;gap:10px;align-items:center;background:#fff;border:1.5px solid #DFE8EC;border-radius:14px;padding:10px;margin-bottom:8px;font-size:13px;color:#17354A;text-align:left}
-.orp button.host{border-color:#185CBE;box-shadow:0 0 0 3px #E8F0FB}
-.orp div.host{opacity:.7}
-.orp .host span span{font-size:11.5px;color:#6B7280}
-.orp .av{flex:0 0 38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#E8F0FB;color:#145BB5;font-weight:800;font-size:13px}
-.orp .av.b{background:#E2F7ED;color:#0C8D73}
-.orp .badge{align-self:flex-start;background:#E2F7ED;color:#0B6E5A;border-radius:8px;padding:3px 9px;font-size:12px;font-weight:700}
-.orp .badge.gray{background:#F1F4F6;color:#364F60}
-.orp .fare{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px dashed #DFE8EC}
-.orp .fare.tot{border-bottom:none;font-size:14px}
-.orp .rep{display:flex;align-items:center;gap:8px;width:100%;margin:10px 0;background:#fff;border:1.5px solid #DFE8EC;border-radius:12px;padding:10px;font-weight:700;font-size:13px;color:#17354A;min-height:44px}
-.orp .rep .box{width:20px;height:20px;border-radius:6px;border:2px solid #185CBE;display:grid;place-items:center;font-size:13px;color:#fff}
-.orp .rep[aria-pressed="true"] .box{background:#185CBE}
-.orp .alert{background:#FDECE8;border-left:4px solid #BC5846;border-radius:10px;padding:10px 12px;font-size:12.5px;color:#5C2A20}
-.demo-row{scroll-margin-top:120px;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:24px;align-items:center}
-.demo-side{display:flex;flex-direction:column;gap:12px}.demo-side ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
-@media (max-width: 760px){.demo-row{grid-template-columns:1fr}}
-.concl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-.concl div{display:flex;gap:12px;align-items:flex-start;background:#FFFDF8;border:2px solid #2E2A3B;border-radius:18px 14px 20px 12px;padding:16px 18px}
-.concl b{flex:0 0 30px;height:30px;border-radius:50%;background:#2E2A3B;color:#FBF7EF;display:grid;place-items:center;font-size:15px}
-.concl span{font-family:'Fraunces',serif;font-weight:700;font-size:19px;line-height:1.3}
-.refl{background:#FFFDF8;border:1.5px solid #E6DCCB;border-radius:22px 18px 24px 16px;padding:20px 22px}.refl .rk{margin:0;font-family:'Caveat',cursive;font-size:24px;font-weight:700}.refl ul{margin:6px 0 0;padding-left:20px}
-.take{margin:0;font-family:'Fraunces',serif;font-size:22px;font-weight:700;line-height:1.35;max-width:860px}
-.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;width:100%;max-width:860px}
-.keys div{background:#2E2A3B;color:#FBF7EF;border-radius:18px 14px 20px 12px;padding:14px 16px;text-align:left;display:flex;flex-direction:column;gap:2px}
-.keys b{font-family:'Fraunces',serif;font-size:28px;line-height:1.1;color:#F2CF7A}.keys span{font-size:14px;line-height:1.4}
-.more-btn{align-self:flex-start;font:inherit;font-weight:700;font-size:15px;color:#2E2A3B;background:#FFFDF8;border:1.5px dashed rgba(46,42,59,.4);border-radius:999px;padding:8px 16px;min-height:44px;cursor:pointer}
-.more-btn[aria-expanded="true"]{border-style:solid}
-.more{display:flex;flex-direction:column;gap:18px}
-.sl{margin:0;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#5A5468}
-.cardx{background:#FFFDF8;border:1.5px solid #E6DCCB;border-radius:22px 18px 24px 16px;padding:20px 22px}
-.cardx .t{margin:6px 0 0}.cardx .ck{margin:0;font-family:'Caveat',cursive;font-size:24px;font-weight:700;color:#2A5F8F}
-.cardx ul{margin:6px 0 0;padding-left:20px}.cardx .big{margin:0;font-family:'Fraunces',serif;font-weight:700;font-size:26px}
-.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
-.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;align-items:center}
-.g22{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}@media (max-width: 640px){.g22{grid-template-columns:1fr}}
-.g4{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
-.quotes{display:flex;flex-wrap:wrap;justify-content:center;gap:22px;padding:6px 0}
-.quotes .clue{flex:1 1 260px;max-width:380px;padding:20px 18px;box-shadow:0 10px 18px rgba(46,42,59,.15)}
-.quotes .clue p{margin:0;font-family:'Caveat',cursive;font-size:24px;font-weight:700;line-height:1.2}
-.pivot{display:flex;flex-wrap:wrap;gap:14px;align-items:stretch}.pivot .cardx{flex:1 1 240px}.pivot .arr{display:flex;align-items:center;font-family:'Caveat',cursive;font-size:26px;font-weight:700}
-.mypart{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px 28px;width:100%;max-width:860px;text-align:left;background:rgba(255,253,248,.9);border:1.5px solid #E6DCCB;border-radius:20px 16px 22px 14px;padding:16px 22px}
-.mypart ul{margin:4px 0 0;padding-left:20px;font-size:16px}.mypart .team{font-size:16px}
-.placeholder{border:2px dashed rgba(46,42,59,.3);border-radius:20px;padding:60px 20px;text-align:center;font-family:'Caveat',cursive;font-size:26px;font-weight:700;color:#5A5468}
-.tldr{background:#2E2A3B;color:#FBF7EF;border-radius:26px 20px 28px 22px;padding:22px 26px;box-shadow:0 14px 30px rgba(46,42,59,.16)}
-.tl-k{margin:0 0 12px;font-family:'Caveat',cursive;font-size:26px;font-weight:700;color:#F2CF7A}
-.tl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px 24px}
-.tl-grid div{display:flex;flex-direction:column;gap:2px}.tl-grid b{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#C9B8EC}.tl-grid span{font-size:16px;line-height:1.5}
-.hmw{display:flex;flex-wrap:wrap;gap:8px}
-.hmw span{background:#FFFDF8;border:1.5px dashed rgba(46,42,59,.25);border-radius:14px 18px 12px 16px;padding:8px 12px;font-size:15px}
-.hmw span:first-child{border:2px solid #2E2A3B;font-weight:700}
-.ideas{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-.idea{display:flex;flex-direction:column;gap:4px;background:#FFFDF8;border:1.5px solid #E6DCCB;border-radius:20px 16px 22px 14px;padding:16px 18px;opacity:.75}
-.idea.pick{opacity:1;border:2px solid #2E2A3B;box-shadow:0 6px 0 rgba(46,42,59,.12)}
-.idea .ik{margin:0;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#5A5468}.idea.pick .ik{color:#2F6B45}
-.idea span{font-size:15px;color:#4A4458}
-.arts.one{grid-template-columns:1fr}
-.otable{display:flex;flex-direction:column;background:#FFFDF8;border:1.5px solid #E6DCCB;border-radius:20px 16px 22px 14px;overflow:hidden}
-.orow{display:grid;grid-template-columns:1.1fr 1.4fr 130px;gap:14px;align-items:center;padding:12px 18px;border-top:1px dashed #E6DCCB;font-size:15px}
-.orow.ohead{border-top:none;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#5A5468;background:#F6F1E6}
-.orow i{font-style:normal}
-@media (max-width: 640px){.orow{grid-template-columns:1fr}.orow.ohead{display:none}}
-.zoomable{position:relative;display:block;width:100%;padding:0;border:none;background:none;cursor:zoom-in;border-radius:10px}
-.zoomable img{display:block;width:100%;height:auto;border-radius:10px}
-.zhint{position:absolute;right:10px;bottom:10px;background:#2E2A3B;color:#FBF7EF;font-size:13px;font-weight:700;border-radius:999px;padding:6px 12px}
-.zoomable:hover .zhint,.zoomable:focus-visible .zhint{background:#7A5BA8}
-.lb{position:fixed;inset:0;z-index:100;background:rgba(30,27,40,.96);display:flex;flex-direction:column}
-.lb-bar{display:flex;align-items:center;gap:10px;padding:12px 16px;color:#FBF7EF;font-size:16px}
-.lb-btn{font:inherit;font-weight:700;color:#2E2A3B;background:#FBF7EF;border:none;border-radius:999px;padding:8px 16px;min-height:44px;min-width:44px;cursor:pointer}
-.lb-scroll{flex:1;overflow:auto;display:flex;padding:0 16px 16px}
-.lb-img{display:block;margin:auto;max-width:100%;max-height:100%;background:#fff;border-radius:8px;cursor:zoom-in}
-.lb-img[data-zoom="true"]{max-width:none;max-height:none;width:var(--zw,2000px);cursor:zoom-out;margin:0 auto}
-.arts{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
-.arts figure{margin:0;background:#FFFDF8;border:1.5px solid #E6DCCB;border-radius:18px 14px 20px 12px;padding:10px}
-.arts img{display:block;width:100%;height:auto;border-radius:10px}.arts figcaption{font-size:14px;color:#4A4458;margin-top:6px}
-.board{background:#1F2733;color:#F3F4F6;border-radius:22px 18px 24px 16px;padding:16px 20px;box-shadow:0 12px 26px rgba(46,42,59,.16)}
-.brow{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:10px 0;border-bottom:1px dashed rgba(255,255,255,.16)}
-.brow .bt{font-family:'Fraunces',serif;font-weight:700;font-size:20px;min-width:56px}
-.brow .bn{flex:1 1 160px}
-.chip{font-size:12.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border-radius:8px;padding:4px 10px}
-.chip.full{background:#F6C9BE;color:#5C2A20}.chip.late{background:#F7E3A8;color:#5A3D00}.chip.due{background:#BFE3CB;color:#163D27}
-.ghost{animation:ghost 2.6s ease-in-out infinite}
-@keyframes ghost{0%,60%{opacity:1}80%{opacity:.15}100%{opacity:1}}
-.ghostbus{animation:ghostbus 4s ease-in-out infinite}
-@keyframes ghostbus{0%,100%{opacity:.85}50%{opacity:.2}}
-.tests{display:flex;flex-direction:column;gap:10px}
-.trow{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;background:#FFFDF8;border:1.5px solid #E6DCCB;border-radius:18px 14px 20px 12px;padding:14px 18px}
-.trow .tn{font-family:'Fraunces',serif;font-weight:700;font-size:28px;color:#2A5F8F;width:28px;text-align:center}
-.lbl{font-size:13px;font-weight:700;border-radius:10px;padding:5px 12px;white-space:nowrap}
-.lbl.sup{background:#E2F0E4;color:#1F5A36}.lbl.inc{background:#FBEBC4;color:#6B4700}.lbl.not{background:#FADBD2;color:#8A2E1E}
-.mine{display:inline-block;margin-left:6px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:#2E2A3B;color:#FBF7EF;border-radius:8px;padding:2px 8px;vertical-align:2px}
-@media (max-width: 640px){.trow{grid-template-columns:auto 1fr}.trow .lbl{grid-column:2;justify-self:start}}
-@media (prefers-reduced-motion: reduce){.ghost,.ghostbus{animation:none}}
+.kiosk,.ans{width:min(340px,100%);background:var(--card);border:2px solid var(--ink);border-radius:20px 16px 22px 14px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.tab{border:2px solid #4B3F8F;border-radius:14px;background:#5B4BB0;color:#fff;padding:14px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:700}
+.tab b{background:#fff;color:#4B3F8F;border-radius:20px;padding:4px 12px;font-size:13px}
+.sign{display:flex;align-items:center;gap:10px;border:1.5px dashed var(--line);border-radius:10px;padding:8px 10px;font-size:14px;font-weight:700;color:#4B3F8F}
+.qr{width:44px;height:44px;flex:none;background:repeating-conic-gradient(#2E2A3B 0 25%,#fff 0 50%) 0 0/11px 11px;border:3px solid #fff;outline:2px solid #2E2A3B}
+.qr.sm{width:30px;height:30px;background-size:7.5px 7.5px}
+.line{display:flex;gap:8px;align-items:flex-end}.line i{width:20px;height:34px;border-radius:10px 10px 4px 4px;background:#B9AEE0}.line i.old{background:#E59A8C;height:30px}
+.ans .val{font-family:'Fraunces',serif;font-size:28px;font-weight:700}
+.ans .q,.kiosk .q{font-size:15px;color:var(--red);font-weight:500}
+.ok{font-size:15px;color:var(--green);font-weight:700}
+.ans .src{font-size:15px;color:#4A4458}
+.bars{display:flex;flex-direction:column;gap:6px}.bars span{position:relative;font-size:13.5px;font-weight:700;padding:4px 8px;border-radius:6px;overflow:hidden;z-index:0}
+.bars i{position:absolute;inset:0 auto 0 0;background:#E4DDF3;z-index:-1;border-radius:6px}.bars .hi i{background:#F4C1B6}
+.umchip{width:34px;height:34px;border-radius:9px;background:#00274C;color:#FFCB05;display:grid;place-items:center;font-family:'Fraunces',serif;font-weight:700;font-size:19px}
 </style>
-<style>#app{min-height:100vh}</style>
 </head>
 <body>
-<div id="app"></div>
-<template id="dc-template">
-
-<div style="position: relative; background: #FBF7EF; color: #2E2A3B; font-family: 'DM Sans', system-ui, sans-serif; font-size: 18px; line-height: 1.65; overflow-x: clip">
-
-<svg aria-hidden="true" style="position: absolute; width: 0; height: 0">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <defs>
 <filter id="wc" x="-25%" y="-25%" width="150%" height="150%">
 <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="3" seed="4" result="n"></feTurbulence>
@@ -269,489 +180,236 @@ html[data-part="basics"] .toc a[href="#basics"],html[data-part="research"] .toc 
 <feColorMatrix in="m" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -0.9 1.25" result="ma"></feColorMatrix>
 <feComposite in="b" in2="ma" operator="in"></feComposite>
 </filter>
-<filter id="pc" x="-10%" y="-10%" width="120%" height="120%">
-<feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="2" result="n"></feTurbulence>
-<feDisplacementMap in="SourceGraphic" in2="n" scale="2.5" xChannelSelector="R" yChannelSelector="G" result="d"></feDisplacementMap>
-<feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="1" seed="5" result="g"></feTurbulence>
-<feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2 1.6" result="ga"></feColorMatrix>
-<feComposite in="d" in2="ga" operator="in"></feComposite>
-</filter>
 <filter id="paper" x="0" y="0" width="100%" height="100%">
 <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="3" seed="11" result="n"></feTurbulence>
 <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.45  0 0 0 0 0.38  0 0 0 0 0.28  0 0 0 0.10 0"></feColorMatrix>
 </filter>
 </defs>
 </svg>
-<svg aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none"><rect width="100%" height="100%" filter="url(#paper)"></rect></svg>
+<svg class="paper" aria-hidden="true"><rect width="100%" height="100%" filter="url(#paper)"></rect></svg>
 
-<header style="position: relative; max-width: 1040px; margin: 0 auto; padding: 24px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
-<a href="index.html" style="text-decoration: none; font-family: 'Fraunces', serif; font-weight: 700; font-size: 20px">Chih-Chi (Joan) Huang</a>
-<a href="index.html#work" style="font-family: 'Caveat', cursive; font-size: 24px; font-weight: 700; min-height: 44px; display: inline-flex; align-items: center">← back to all work</a>
-</header>
-
-<nav class="tocbar" aria-label="On this page" style="position: sticky; top: 0; z-index: 5; background: rgba(251,247,239,0.72); backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2); border-bottom: 1.5px solid rgba(230,220,203,0.8)">
-<div class="toc" style="max-width: 1040px; margin: 0 auto; padding: 8px 32px; display: flex; flex-wrap: wrap; gap: 6px 10px; font-weight: 700; font-size: 15px">
-<a href="#basics" style="text-decoration: none; min-height: 44px; display: inline-flex; align-items: center">1 · Due in 2 min</a>
-<a href="#research" style="text-decoration: none; min-height: 44px; display: inline-flex; align-items: center">2 · Ghost bus</a>
-<a href="#decisions" style="text-decoration: none; min-height: 44px; display: inline-flex; align-items: center">3 · Rerouting</a>
-<a href="#results" style="text-decoration: none; min-height: 44px; display: inline-flex; align-items: center">4 · Arrived</a>
+<header class="bar">
+<div class="bar-row">
+<a class="back" href="index.html#work"><span aria-hidden="true">&#x2190;</span> All work</a>
+<nav class="cmenu" aria-label="In this case study">
+<a href="#problem">Problem</a>
+<a href="#summary">Summary</a>
+<a href="#decisions">Decisions</a>
+<a href="#outcome">Outcome</a>
+<a href="#learned">What I learned</a>
+</nav>
+<a class="cres" href="assets/Chihchi_Huang_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
 </div>
 <div class="lane" aria-hidden="true"><div class="progress"></div></div>
-</nav>
+</header>
 
-<section style="position: relative; padding: 40px 32px 56px; overflow-x: clip">
-<svg viewBox="0 0 1440 600" preserveAspectRatio="none" style="position: absolute; inset: 0; width: 100%; height: 100%" aria-hidden="true">
-<rect x="-40" y="0" width="1520" height="600" fill="#FBF1DA"></rect>
-<path class="drift-b" d="M-40 380 C 300 350, 700 400, 1060 365 S 1400 380, 1480 370 L 1480 470 C 1100 490, 700 455, 300 485 S 0 470, -40 475 Z" fill="#E9B949" filter="url(#wc)" style="opacity: 0.5"></path>
-</svg>
-<div style="position: relative; max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center">
-<svg viewBox="0 0 400 210" style="position: relative; width: 100%; max-width: 520px; height: auto; display: block; margin: 0 auto" role="img" aria-label="Watercolor illustration of a faded ghost bus and a small car driving toward a map pin">
-<ellipse cx="200" cy="108" rx="170" ry="90" fill="#E9B949" filter="url(#wc)" style="opacity: 0.45"></ellipse>
-<g class="ghostbus" style="stroke: #5A5468; stroke-width: 2.2; fill: none; stroke-dasharray: 7 6; stroke-linecap: round">
-<rect x="44" y="62" width="150" height="78" rx="14"></rect>
-<path d="M58 80 H 180 M58 104 H 180"></path>
-<circle cx="78" cy="146" r="11"></circle><circle cx="160" cy="146" r="11"></circle>
-</g>
-<rect x="104" y="28" width="112" height="28" rx="10" fill="#FFFDF8" stroke="#2E2A3B" filter="url(#pc)" style="stroke-width: 2"></rect>
-<text x="160" y="48" text-anchor="middle" style="font-family: 'Caveat', cursive; font-size: 20px; font-weight: 700; fill: #B0302A">Due 2 min?</text>
-<path class="wob" d="M222 150 C 236 128, 250 126, 262 126 L 300 126 C 314 126, 324 136, 330 150 Z" fill="#8FB3D9" filter="url(#wc)" style="opacity: 0.9"></path>
-<path class="pin" d="M346 52 C 322 52, 312 74, 322 92 L 346 128 L 370 92 C 380 74, 370 52, 346 52 Z" fill="#E59A8C" filter="url(#wc)" style="opacity: 0.85"></path>
-<g filter="url(#pc)" style="stroke: #2E2A3B; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; fill: none">
-<path class="wob" d="M214 150 H 338 C 338 140, 334 132, 326 130 L 312 126 C 304 112, 292 108, 272 108 C 252 108, 240 116, 232 128 L 218 132 C 214 136, 212 142, 214 150 Z"></path>
-<path class="wob" d="M240 128 C 246 118, 258 114, 270 114 L 270 128 Z M280 114 C 292 114, 300 118, 304 128 L 280 128 Z"></path>
-<circle class="wob" cx="244" cy="152" r="11" fill="#FFFDF8"></circle><circle class="wob" cx="310" cy="152" r="11" fill="#FFFDF8"></circle>
-<path class="pin" d="M346 52 C 322 52, 312 74, 322 92 L 346 128 L 370 92 C 380 74, 370 52, 346 52 Z"></path>
-<circle class="pin" cx="346" cy="80" r="10"></circle>
-<path d="M40 182 C 120 172, 200 190, 280 178 S 360 176, 380 180" style="stroke-width: 1.8; stroke-dasharray: 2 8"></path>
-</g>
-</svg>
+<main class="wrap">
 
-<p style="position: relative; margin: 0 auto; font-size: 14px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #8A5A00">Case study · OnRoute · Product course</p>
-<h1 style="position: relative; margin: 0 auto; font-family: 'Fraunces', serif; font-weight: 700; font-size: 56px; line-height: 1.08; letter-spacing: -0.015em; max-width: 860px">A late bus wasn't enough. Being late was.</h1>
-<p style="position: relative; margin: 0 auto; font-size: 21px; color: #4A4458; max-width: 760px">OnRoute lets U-M students without a car book a seat with a classmate already driving to campus. Testing showed riders pay to protect trips that matter, so we built the app around planned rides.</p>
-<dl class="hfacts">
-<div><dt>My role</dt><dd>Product Manager</dd></div>
-<div><dt>Team</dt><dd>4 PMs · <a href="#basics">see who</a></dd></div>
-<div><dt>Timeline</dt><dd>Product course · fall 2026</dd></div>
-<div><dt>Tools</dt><dd>Google Forms · Sheets · Figma · Lovable</dd></div>
-</dl>
-<a href="#demo" class="hwatch"><span aria-hidden="true">&#9654;</span> Watch the demo</a>
+<section id="problem" class="hero">
+<div>
+<div class="org">
+<span class="umchip">M</span>
+<span class="meta">U-M product course · Product Manager · team&#xA0;of&#xA0;4&#xA0;PMs · fall&#xA0;2026</span>
+</div>
+<h1>A late bus wasn&#x2019;t enough. Being late was.</h1>
+<p class="problem">Students without a car choose between a free bus that may be full or never come and an Uber too pricey for every day, <b>while classmates drive the same way with empty seats.</b></p>
+</div>
+<div class="hook">
+<svg class="blob" viewBox="0 0 600 400" preserveAspectRatio="none" aria-hidden="true"><path d="M30 60 C 160 10, 420 30, 570 50 C 590 170, 585 300, 560 370 C 400 395, 180 390, 40 372 C 10 260, 12 150, 30 60 Z" fill="#F7E3A8" filter="url(#wc)" style="opacity:.85"></path></svg>
+<video src="assets/onroute-hook.mp4?v=2" poster="assets/onroute-hook.jpg?v=2" autoplay muted loop playsinline preload="metadata" aria-label="19-second clip of the OnRoute prototype: a student books a ride to North Campus within a 15-minute window, then gets a faster backup when the Host is running 25 minutes late."></video>
+<p class="hookcap">Our Lovable prototype · <a href="#demo">watch the full demo with my voiceover</a></p>
 </div>
 </section>
 
-<section style="position: relative; max-width: 1040px; margin: 0 auto; padding: 56px 32px 8px; display: flex; flex-direction: column; align-items: center; gap: 20px; text-align: center">
-<div class="stars" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 40 40"><path d="M20 4 C 10 4, 6 12, 10 20 L 20 36 L 30 20 C 34 12, 30 4, 20 4 Z" fill="#E59A8C" stroke="#2E2A3B" filter="url(#pc)" style="stroke-width: 2"></path><circle cx="20" cy="15" r="4" fill="#FFFDF8" stroke="#2E2A3B" style="stroke-width: 1.6"></circle></svg><svg width="40" height="40" viewBox="0 0 40 40" style="margin-top: -8px"><path d="M20 4 C 10 4, 6 12, 10 20 L 20 36 L 30 20 C 34 12, 30 4, 20 4 Z" fill="#E9B949" stroke="#2E2A3B" filter="url(#pc)" style="stroke-width: 2"></path><circle cx="20" cy="15" r="4" fill="#FFFDF8" stroke="#2E2A3B" style="stroke-width: 1.6"></circle></svg><svg width="30" height="30" viewBox="0 0 40 40"><path d="M20 4 C 10 4, 6 12, 10 20 L 20 36 L 30 20 C 34 12, 30 4, 20 4 Z" fill="#8FB3D9" stroke="#2E2A3B" filter="url(#pc)" style="stroke-width: 2"></path><circle cx="20" cy="15" r="4" fill="#FFFDF8" stroke="#2E2A3B" style="stroke-width: 1.6"></circle></svg></div>
-<h2 style="margin: 0; font-family: 'Fraunces', serif; font-weight: 700; font-size: 36px">Let's break my process down:</h2>
-<div style="width: 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 18px">
-<a href="#basics" class="tile"><span class="tile-num" style="color: #8A5A00" aria-hidden="true">01</span><span style="position: relative; font-family: 'Fraunces', serif; font-weight: 700; font-size: 22px">due in 2 min:</span><span style="position: relative; color: #4A4458">the project · role, team, timeline, tools</span></a>
-<a href="#research" class="tile"><span class="tile-num" style="color: #8A5A00" aria-hidden="true">02</span><span style="position: relative; font-family: 'Fraunces', serif; font-weight: 700; font-size: 22px">ghost bus:</span><span style="position: relative; color: #4A4458">problem &amp; research · users, problem, methods, insights</span></a>
-<a href="#decisions" class="tile"><span class="tile-num" style="color: #8A5A00" aria-hidden="true">03</span><span style="position: relative; font-family: 'Fraunces', serif; font-weight: 700; font-size: 22px">rerouting:</span><span style="position: relative; color: #4A4458">tests &amp; pivot · what changed, and why</span></a>
-<a href="#results" class="tile"><span class="tile-num" style="color: #8A5A00" aria-hidden="true">04</span><span style="position: relative; font-family: 'Fraunces', serif; font-weight: 700; font-size: 22px">arrived:</span><span style="position: relative; color: #4A4458">solution &amp; results · what we built, what's next</span></a>
-</div>
-</section>
-
-<!-- ===== PART 1 ===== -->
-<section class="chapter" style="--tint: #FBEFE6; position: relative; max-width: 1040px; margin: 0 auto; padding: 48px 32px; display: flex; flex-direction: column; gap: 22px">
-<div id="basics" class="chap-open">
-<span class="chap-num" style="color: #A04A2E">01</span>
-<div style="position: relative; display: flex; flex-direction: column; gap: 6px">
-<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #A04A2E">Part 1 of 4 · The project</p>
-<h2 style="margin: 0; font-family: 'Fraunces', serif; font-weight: 700; font-size: 38px; line-height: 1.1">Due in 2 min</h2>
-<p style="margin: 0; font-family: 'Caveat', cursive; font-size: 26px; font-weight: 700; color: #4A4458">Who, when, and what I owned</p>
-</div>
-</div>
-<div style="display: flex; flex-wrap: wrap; gap: 28px">
-<div style="flex: 999 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
-<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5A5468">My role · Product Manager</p>
-<p style="margin: 0">A team project in a PM course, with four PMs. I:</p>
-<ul style="margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 6px">
-<li>Designed the bilingual campus survey</li>
-<li>Built the value proposition canvas and ecosystem map</li>
-<li>Ran the rider pricing and Host supply tests</li>
-<li>Logged results against pass bars set in advance</li>
-</ul>
-</div>
-<div style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
-<div class="rv" style="background: #FFFDF8; border: 1.5px solid #E6DCCB; border-radius: 22px 18px 24px 16px; padding: 22px 24px"><p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5A5468">Team · Double AJ</p><ul class="team"><sc-for list="{{team}}" as="m" hint-placeholder-count="4"><li><sc-if value="{{m.linked}}" hint-placeholder-val="{{ false }}"><a href="{{m.url}}" target="_blank" rel="noopener">{{m.name}}</a></sc-if><sc-if value="{{m.plain}}" hint-placeholder-val="{{ true }}"><b>{{m.name}}</b></sc-if><span>{{m.role}}</span></li></sc-for></ul></div>
-<div class="rv" style="background: #FFFDF8; border: 1.5px solid #E6DCCB; border-radius: 22px 18px 24px 16px; padding: 22px 24px"><p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5A5468">Timeline</p><p style="margin: 4px 0 0">Product course · fall 2026 · survey in October, tests in November</p></div>
-<div class="rv" style="background: #FFFDF8; border: 1.5px solid #E6DCCB; border-radius: 22px 18px 24px 16px; padding: 22px 24px"><p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5A5468">Tools</p><p style="margin: 4px 0 0">Google Forms · Google Sheets · Figma · Lovable for the app prototype</p></div>
-</div>
-</div>
-</section>
-
-<nav class="cstrip" aria-label="Story progress">
-<p class="tease">Four PMs and one crowded bus stop. How bad was it, really?</p>
-<div class="tiles"><a href="#basics" class="st done"><span aria-hidden="true">&#x2713;</span> 1 · Due in 2 min</a><a href="#research" class="st next"><span class="up">Up next</span> 2 · Ghost bus</a><span class="st">3 · Rerouting</span><span class="st">4 · Arrived</span></div>
-</nav>
-
-<!-- ===== PART 2 ===== -->
-<section class="chapter" style="--tint: #F1ECF8; position: relative; max-width: 1040px; margin: 0 auto; padding: 48px 32px; display: flex; flex-direction: column; gap: 22px">
-<div id="research" class="chap-open">
-<span class="chap-num" style="color: #5A4790">02</span>
-<div style="position: relative; display: flex; flex-direction: column; gap: 6px">
-<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #5A4790">Part 2 of 4 · Problem &amp; research</p>
-<h2 style="margin: 0; font-family: 'Fraunces', serif; font-weight: 700; font-size: 38px; line-height: 1.1">Ghost bus</h2>
-<p style="margin: 0; font-family: 'Caveat', cursive; font-size: 26px; font-weight: 700; color: #4A4458">What was really broken?</p>
-</div>
-</div>
-<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5A5468">A normal morning in Ann Arbor · what the bus app promises</p>
-<div class="board" role="img" aria-label="Illustration of a bus arrivals board: one bus full, one delayed 15 minutes, one marked due that never arrives">
-<div class="brow"><span class="bt">8:20</span><span class="bn">Bus to Central Campus</span><span class="chip full">Full · can't board</span></div>
-<div class="brow"><span class="bt">8:32</span><span class="bn">Next bus</span><span class="chip late">Delayed 15 min</span></div>
-<div class="brow"><span class="bt">8:40</span><span class="bn">Bus to Central Campus</span><span class="chip due ghost">Due 2 min</span></div>
-<p style="margin: 10px 0 0; font-size: 13px; color: #C9CED6">That last one never shows up. Students call it a ghost bus. Illustration built from the incidents students described.</p>
-</div>
-<div class="rv" style="background: #FFFDF8; border: 1.5px solid #E6DCCB; border-radius: 22px 18px 24px 16px; padding: 22px 24px"><p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5A5468">Problem statement</p><p style="margin: 6px 0 0">Students without a car choose between a free bus that may be full, late or never come, and an Uber too expensive to use every day, while classmates drive the same way with empty seats.</p></div>
-<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5A5468">What the survey showed</p>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 22px">
-<div style="position: relative; padding: 28px 24px"><svg viewBox="0 0 300 200" preserveAspectRatio="none" style="position: absolute; inset: 0; width: 100%; height: 100%" aria-hidden="true"><ellipse cx="150" cy="100" rx="140" ry="90" fill="#E9B949" filter="url(#wc)" style="opacity: 0.45"></ellipse></svg><p style="position: relative; margin: 0; font-family: 'Fraunces', serif; font-weight: 700; font-size: 52px; line-height: 1">74%</p><p style="position: relative; margin: 8px 0 0">put transportation in their top three campus frustrations (34 of 46)</p></div>
-<div style="position: relative; padding: 28px 24px"><svg viewBox="0 0 300 200" preserveAspectRatio="none" style="position: absolute; inset: 0; width: 100%; height: 100%" aria-hidden="true"><ellipse cx="150" cy="100" rx="140" ry="90" fill="#B7A6DB" filter="url(#wc)" style="opacity: 0.5"></ellipse></svg><p style="position: relative; margin: 0; font-family: 'Fraunces', serif; font-weight: 700; font-size: 52px; line-height: 1">76%</p><p style="position: relative; margin: 8px 0 0">have no regular access to a car (35 of 46)</p></div>
-<div style="position: relative; padding: 28px 24px"><svg viewBox="0 0 300 200" preserveAspectRatio="none" style="position: absolute; inset: 0; width: 100%; height: 100%" aria-hidden="true"><ellipse cx="150" cy="100" rx="140" ry="90" fill="#8FB3D9" filter="url(#wc)" style="opacity: 0.5"></ellipse></svg><p style="position: relative; margin: 0; font-family: 'Fraunces', serif; font-weight: 700; font-size: 52px; line-height: 1">68%</p><p style="position: relative; margin: 8px 0 0">of those hit by it have no fix and just put up with it (23 of 34)</p></div>
-</div>
-<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5A5468">From my desk · the two maps I built</p>
-<div class="arts">
-<figure><button type="button" class="zoomable" onClick="{{openVpc}}" aria-label="Enlarge the Value Proposition Canvas"><img src="assets/onroute-vpc.jpg" alt="OnRoute Value Proposition Canvas: rider jobs, pains and gains matched to OnRoute's products, pain relievers and gain creators" loading="lazy"><span class="zhint" aria-hidden="true">&#x2922; Enlarge</span></button><figcaption><strong>Value Proposition Canvas.</strong> Every fix maps to a real pain.</figcaption></figure>
-<figure><button type="button" class="zoomable" onClick="{{openEco}}" aria-label="Enlarge the ecosystem map"><img src="assets/onroute-ecosystem.jpg" alt="OnRoute ecosystem map: riders, Hosts, partners, competitors, the regulator and phase-two partners around the platform" loading="lazy"><span class="zhint" aria-hidden="true">&#x2922; Enlarge</span></button><figcaption><strong>Ecosystem map.</strong> Partners, rivals and rules.</figcaption></figure>
-</div>
-<div style="max-width: 640px; margin: 6px auto 0; background: #FFFDF8; border: 2px solid #2E2A3B; border-radius: 18px 14px 20px 12px; padding: 14px 20px; text-align: center">
-<p style="margin: 0; font-family: 'Fraunces', serif; font-size: 20px; line-height: 1.4"><strong>Key insight:</strong> a free bus isn't free if you can't get on it.</p>
-</div>
-<button type="button" class="more-btn" onClick="{{t_p2}}" aria-expanded="{{o_p2}}">{{l_p2}}</button>
-<sc-if value="{{s_p2}}" hint-placeholder-val="{{ false }}"><div class="more pop">
-<div class="g2">
-<div class="rv" style="background: #FFFDF8; border: 1.5px solid #E6DCCB; border-radius: 22px 18px 24px 16px; padding: 22px 24px"><p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5A5468">Target users</p><p style="margin: 6px 0 0"><strong>Riders:</strong> U-M students without a car who need to reach class, exams and errands on time. <strong>Carpool Hosts:</strong> students who already drive to campus with an empty seat.</p></div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px">
-<div class="rv" style="background: #FFFDF8; border: 1.5px solid #E6DCCB; border-radius: 22px 18px 24px 16px; padding: 22px 24px"><p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5A5468">Product outcome we aimed for</p><p style="margin: 6px 0 0">Students without a car reach class, exams and errands on time, at a fraction of ride-hailing prices.</p></div>
-<div class="rv" style="background: #FFFDF8; border: 1.5px solid #E6DCCB; border-radius: 22px 18px 24px 16px; padding: 22px 24px"><p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5A5468">Business outcome we aimed for</p><p style="margin: 6px 0 0">A two-sided carpool marketplace that covers its costs from a small booking fee, while Hosts only get their gas money back.</p></div>
-<div class="rv" style="display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: baseline; background: #FFFDF8; border: 1.5px solid #E6DCCB; border-radius: 22px 18px 24px 16px; padding: 22px 24px"><span style="font-family: 'Fraunces', serif; font-weight: 700; font-size: 34px">≈ 40,650</span><span style="flex: 1 1 320px">U-M students with no car, using fall 2025 enrollment and our 76% no-car share. Our year-one goal was 5% of them: about 2,030 riders.</span></div>
-<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5A5468">How we researched</p>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px">
-<div class="rv" style="background: #FFFDF8; border: 1.5px solid #E6DCCB; border-radius: 22px 18px 24px 16px; padding: 22px 24px"><p style="margin: 0; font-family: 'Fraunces', serif; font-weight: 700; font-size: 34px">46</p><p style="margin: 0">students in my bilingual survey; 27 chose Chinese</p></div>
-<div class="rv" style="background: #FFFDF8; border: 1.5px solid #E6DCCB; border-radius: 22px 18px 24px 16px; padding: 22px 24px"><p style="margin: 0; font-family: 'Fraunces', serif; font-weight: 700; font-size: 34px">32</p><p style="margin: 0">assumptions mapped by importance and evidence</p></div>
-<div class="rv" style="background: #FFFDF8; border: 1.5px solid #E6DCCB; border-radius: 22px 18px 24px 16px; padding: 22px 24px"><p style="margin: 0; font-family: 'Fraunces', serif; font-weight: 700; font-size: 34px">5</p><p style="margin: 0">riskiest assumptions tested with riders and drivers</p></div>
-<div class="rv" style="background: #FFFDF8; border: 1.5px solid #E6DCCB; border-radius: 22px 18px 24px 16px; padding: 22px 24px"><p style="margin: 0; font-family: 'Fraunces', serif; font-weight: 700; font-size: 34px">9</p><p style="margin: 0">alternatives compared, from Magic Bus to Zipcar and Instacart+</p></div>
-</div>
-<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5A5468">In their words · 17 of 46 stories were about full or late buses</p>
-<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 24px 26px; padding: 10px 0">
-<div class="clue" style="position: relative; flex: 1 1 220px; max-width: 290px; background: #FFF6C8; padding: 22px 18px 16px; transform: rotate(-2deg); box-shadow: 0 10px 18px rgba(46,42,59,0.15)"><p style="margin: 0; font-family: 'Caveat', cursive; font-size: 24px; font-weight: 700; line-height: 1.2">"The bus was so full I couldn't get on, and I missed my pre-exam review session."</p></div>
-<div class="clue" style="position: relative; flex: 1 1 220px; max-width: 290px; background: #E4ECF8; padding: 22px 18px 16px; transform: rotate(1.5deg); box-shadow: 0 10px 18px rgba(46,42,59,0.15)"><p style="margin: 0; font-family: 'Caveat', cursive; font-size: 24px; font-weight: 700; line-height: 1.2">"I waited a full hour. Every bus came too early or too late, then the driver skipped four stops."</p></div>
-</div>
-<p style="margin: 0; font-size: 14px; color: #5A5468">Survey answers; quotes from the Chinese version are translated.</p>
-<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5A5468">From 6 opportunities to 1 idea · team brainstorm</p>
-<div class="ideas">
-<div class="idea pick"><p class="ik">Idea 1 · picked</p><b>Scheduled campus carpool</b><span>Reserve a seat with a Host already driving to campus.</span></div>
-<div class="idea"><p class="ik">Idea 2 · later phase</p><b>Group grocery runs</b><span>Weekly trips to Meijer or H Mart, fare split.</span></div>
-<div class="idea"><p class="ik">Idea 3 · later phase</p><b>Break-time airport pools</b><span>Students matched by flight time to DTW.</span></div>
-</div>
-<p style="margin: 0">We scored ideas on <strong>customer value</strong> and <strong>feasibility</strong>. The commute to class was the most common and most frequent pain, and ideas 2 and 3 reuse the same matching, verification and payments, so they became later phases. Safety and Host incentives were built into all three.</p>
-</div></sc-if>
-</section>
-
-<nav class="cstrip" aria-label="Story progress">
-<p class="tease">Students were stuck while classmates drove past with empty seats. But would anyone pay $1.29 when the bus is free?</p>
-<div class="tiles"><a href="#basics" class="st done"><span aria-hidden="true">&#x2713;</span> 1 · Due in 2 min</a><a href="#research" class="st done"><span aria-hidden="true">&#x2713;</span> 2 · Ghost bus</a><a href="#decisions" class="st next"><span class="up">Up next</span> 3 · Rerouting</a><span class="st">4 · Arrived</span></div>
-</nav>
-
-<!-- ===== PART 3 ===== -->
-<section class="chapter" style="--tint: #EAF1F8; position: relative; max-width: 1040px; margin: 0 auto; padding: 48px 32px; display: flex; flex-direction: column; gap: 22px">
-<div id="decisions" class="chap-open">
-<span class="chap-num" style="color: #2A5F8F">03</span>
-<div style="position: relative; display: flex; flex-direction: column; gap: 6px">
-<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #2A5F8F">Part 3 of 4 · Tests &amp; pivot</p>
-<h2 style="margin: 0; font-family: 'Fraunces', serif; font-weight: 700; font-size: 38px; line-height: 1.1">Rerouting</h2>
-<p style="margin: 0; font-family: 'Caveat', cursive; font-size: 26px; font-weight: 700; color: #4A4458">What changed our plan?</p>
-</div>
-</div>
-<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5A5468">My test 1 · would riders pay $1.29?</p>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px">
-<sc-for list="{{scenarios}}" as="q" hint-placeholder-count="2">
-<div style="position: relative; padding: 26px 24px; display: flex; flex-direction: column; gap: 12px">
-<svg viewBox="0 0 300 360" preserveAspectRatio="none" style="position: absolute; inset: 0; width: 100%; height: 100%" aria-hidden="true"><path d="M12 20 C 100 8, 200 14, 288 10 C 296 120, 294 240, 286 350 C 200 356, 100 354, 14 352 C 6 240, 8 120, 12 20 Z" fill="{{q.fill}}" filter="url(#wc)" style="opacity: 0.55"></path></svg>
-<p style="position: relative; margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5A5468">{{q.tag}}</p>
-<p style="position: relative; margin: 0; font-family: 'Fraunces', serif; font-size: 21px; font-weight: 700; line-height: 1.35">{{q.question}}</p>
-<div style="position: relative; display: flex; flex-wrap: wrap; gap: 8px">
-<button type="button" onClick="{{q.pickA}}" aria-pressed="{{q.aPressed}}" style="font: inherit; font-weight: 700; font-size: 15px; color: {{q.aInk}}; background: {{q.aBg}}; border: 2px solid #2E2A3B; border-radius: 14px 10px 16px 8px; padding: 8px 14px; min-height: 44px; cursor: pointer">Wait for the next bus</button>
-<button type="button" onClick="{{q.pickB}}" aria-pressed="{{q.bPressed}}" style="font: inherit; font-weight: 700; font-size: 15px; color: {{q.bInk}}; background: {{q.bBg}}; border: 2px solid #2E2A3B; border-radius: 10px 16px 8px 14px; padding: 8px 14px; min-height: 44px; cursor: pointer">Book a seat · $1.29</button>
-</div>
-<sc-if value="{{q.answered}}" hint-placeholder-val="{{ false }}">
-<div class="pop" style="position: relative; display: flex; align-items: baseline; gap: 12px"><span style="font-family: 'Fraunces', serif; font-weight: 700; font-size: 52px; line-height: 1; color: {{q.statInk}}">{{q.stat}}</span><span style="font-weight: 700">{{q.statLabel}}</span></div>
-<p class="pop" style="position: relative; margin: 0">{{q.why}}</p>
-</sc-if>
-</div>
-</sc-for>
-</div>
-<sc-if value="{{payBoth}}" hint-placeholder-val="{{ false }}">
-<div class="pop" style="max-width: 760px; margin: 0 auto; background: #FFFDF8; border: 2px solid #2E2A3B; border-radius: 18px 14px 20px 12px; padding: 16px 20px; text-align: center">
-<p style="margin: 0; font-family: 'Fraunces', serif; font-size: 20px; line-height: 1.4"><strong>What I learned:</strong> riders pay to protect a trip that matters, not to escape a bad bus.</p>
-</div>
-</sc-if>
-<sc-if value="{{payWaiting}}" hint-placeholder-val="{{ true }}"><p style="margin: 0; font-family: 'Caveat', cursive; font-size: 24px; font-weight: 700; color: #5A5468; text-align: center">Answer both to see what I learned.</p></sc-if>
-<p style="margin: 0; font-size: 14px; color: #5A5468">Stated answers only, so I labeled it inconclusive.</p>
-<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5A5468">My test 2 · would drivers host?</p>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px">
-<div class="rv" style="background: #FFFDF8; border: 1.5px solid #E6DCCB; border-radius: 22px 18px 24px 16px; padding: 18px 20px"><p style="margin: 0; font-family: 'Fraunces', serif; font-weight: 700; font-size: 34px">2 of 4</p><p style="margin: 0">picked a real hosting slot</p></div>
-<div class="rv" style="background: #FFFDF8; border: 1.5px solid #E6DCCB; border-radius: 22px 18px 24px 16px; padding: 18px 20px"><p style="margin: 0; font-family: 'Fraunces', serif; font-weight: 700; font-size: 34px">Fixed times</p><p style="margin: 0">only, not last-minute requests</p></div>
-</div>
-<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5A5468">The pivot</p>
-<div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: stretch">
-<div class="rv" style="flex: 1 1 220px; background: #FFFDF8; border: 1.5px solid #E6DCCB; border-radius: 22px 18px 24px 16px; padding: 18px 20px"><p style="margin: 0; font-family: 'Caveat', cursive; font-size: 24px; font-weight: 700; color: #A04A2E">first plan</p><p style="margin: 4px 0 0">Rescue rides when the bus fails.</p></div>
-<div style="flex: 0 0 auto; display: flex; align-items: center; font-family: 'Caveat', cursive; font-size: 26px; font-weight: 700">→</div>
-<div class="rv" style="flex: 1 1 220px; background: #FFFDF8; border: 1.5px solid #E6DCCB; border-radius: 22px 18px 24px 16px; padding: 18px 20px"><p style="margin: 0; font-family: 'Caveat', cursive; font-size: 24px; font-weight: 700; color: #2F6B45">new focus</p><p style="margin: 4px 0 0">Planned rides for class and exams.</p></div>
-</div>
-<button type="button" class="more-btn" onClick="{{t_p3}}" aria-expanded="{{o_p3}}">{{l_p3}}</button>
-<sc-if value="{{s_p3}}" hint-placeholder-val="{{ false }}"><div class="more pop">
-<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5A5468">The team board · 32 assumptions</p>
-<div class="arts one">
-<figure><button type="button" class="zoomable" onClick="{{openMap}}" aria-label="Enlarge the assumption map"><img src="assets/onroute-assumptions.jpg" alt="Assumption map: 32 sticky notes sorted into desirability, viability, feasibility, usability and ethical columns, then placed on a 2 by 2 of importance and evidence" loading="lazy"><span class="zhint" aria-hidden="true">&#x2922; Enlarge</span></button><figcaption><strong>32 assumptions</strong>, sorted by importance and evidence. Top right means test first.</figcaption></figure>
-</div>
-<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5A5468">All five team tests</p>
-<div class="tests">
-<sc-for list="{{tests}}" as="t" hint-placeholder-count="5">
-<div class="trow rv">
-<span class="tn">{{t.n}}</span>
-<div style="min-width: 0"><p style="margin: 0; font-weight: 700">{{t.title}} <sc-if value="{{t.mine}}" hint-placeholder-val="{{ false }}"><span class="mine">my test</span></sc-if></p><p style="margin: 2px 0 0; font-size: 15px; color: #4A4458">{{t.result}}</p></div>
-<span class="lbl {{t.cls}}">{{t.label}}</span>
-</div>
-</sc-for>
-</div>
-</div></sc-if>
-</section>
-
-<nav class="cstrip" aria-label="Story progress">
-<p class="tease">Planned rides, a time window and a backup. Did the new flow hold together?</p>
-<div class="tiles"><a href="#basics" class="st done"><span aria-hidden="true">&#x2713;</span> 1 · Due in 2 min</a><a href="#research" class="st done"><span aria-hidden="true">&#x2713;</span> 2 · Ghost bus</a><a href="#decisions" class="st done"><span aria-hidden="true">&#x2713;</span> 3 · Rerouting</a><a href="#results" class="st next"><span class="up">Up next</span> 4 · Arrived</a></div>
-</nav>
-
-<!-- ===== PART 4 ===== -->
-<section class="chapter" style="--tint: #EAF4EC; position: relative; max-width: 1040px; margin: 0 auto; padding: 48px 32px; display: flex; flex-direction: column; gap: 22px">
-<div id="results" class="chap-open">
-<span class="chap-num" style="color: #2F6B45">04</span>
-<div style="position: relative; display: flex; flex-direction: column; gap: 6px">
-<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #2F6B45">Part 4 of 4 · Solution &amp; results</p>
-<h2 style="margin: 0; font-family: 'Fraunces', serif; font-weight: 700; font-size: 38px; line-height: 1.1">Arrived</h2>
-<p style="margin: 0; font-family: 'Caveat', cursive; font-size: 26px; font-weight: 700; color: #4A4458">What did we build?</p>
-</div>
-</div>
-<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5A5468">The app · built in Lovable</p>
-<div id="demo" class="demo-row">
-<div class="demo-vid">
-<sc-if value="{{hasVideo}}" hint-placeholder-val="{{ false }}">
-<div style="position: relative; padding: 10px; background: #2E2A3B; border-radius: 18px 14px 20px 12px">
-<video src="{{videoSrc}}" poster="{{videoPoster}}" controls="controls" playsinline="playsinline" preload="none" style="display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; border-radius: 10px; background: #F6F5F2"></video>
-</div>
-</sc-if>
-</div>
-<div class="demo-side">
-<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5A5468">In this 1:44 demo</p>
+<section id="summary" class="block" style="padding-top:20px" aria-label="Summary">
+<div class="sum rv">
+<div>
+<p class="kick">My role</p>
 <ul>
-<li>Book a weekly seat for class</li>
-<li>See the Host's checks and the full $1.29 fare</li>
-<li>Get a faster backup when the Host is late</li>
-<li>Switch to the Host's view</li>
+<li><b>Surveyed</b> 46 students in English and Chinese</li>
+<li><b>Ran</b> the rider pricing test and the Host supply test</li>
+<li><b>Set</b> pass bars before each test and logged results against them</li>
 </ul>
-<a href="{{appUrl}}" target="_blank" rel="noopener" style="align-self: flex-start; text-decoration: none; background: #2E2A3B; color: #FBF7EF; font-weight: 700; border-radius: 26px 20px 28px 22px; padding: 12px 22px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">Try the app →</a>
+</div>
+<div>
+<p class="kick">What my tests changed</p>
+<ul>
+<li><b>Moved</b> from rescue rides to planned rides</li>
+<li><b>Built</b> booking around fixed weekly times</li>
+<li><b>Handed</b> document checks to a partner</li>
+</ul>
+</div>
+<div>
+<p class="kick">Outcome</p>
+<p class="big">2 &#x2192; 10</p>
+<p style="font-size:16px;margin-top:6px">of 10 riders would pay $1.29, once being late had a real cost. Stated intent, not yet a deposit.</p>
 </div>
 </div>
-<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5A5468">What I concluded</p>
-<div class="concl">
-<div><b>1</b><span>Riders pay to protect trips that matter.</span></div>
-<div><b>2</b><span>Hosts will come from longer commutes.</span></div>
-<div><b>3</b><span>Not proven yet: real payment and on-time Hosts.</span></div>
-</div>
-<button type="button" class="more-btn" onClick="{{t_p4}}" aria-expanded="{{o_p4}}">{{l_p4}}</button>
-<sc-if value="{{s_p4}}" hint-placeholder-val="{{ false }}"><div class="more pop">
-<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5A5468">How each feature answers a test</p>
-<div class="g22">
-<div class="rv" style="background: #FFFDF8; border: 1.5px solid #E6DCCB; border-radius: 22px 18px 24px 16px; padding: 20px"><p style="margin: 0; font-family: 'Caveat', cursive; font-size: 24px; font-weight: 700; color: #2A5F8F">time window</p><p style="margin: 4px 0 0">Riders who missed a match missed on time, not route, so search widens to ±15 minutes.</p></div>
-<div class="rv" style="background: #FFFDF8; border: 1.5px solid #E6DCCB; border-radius: 22px 18px 24px 16px; padding: 20px"><p style="margin: 0; font-family: 'Caveat', cursive; font-size: 24px; font-weight: 700; color: #2A5F8F">standing rides</p><p style="margin: 4px 0 0">Riders pay for trips that matter, so you book your class days once.</p></div>
-<div class="rv" style="background: #FFFDF8; border: 1.5px solid #E6DCCB; border-radius: 22px 18px 24px 16px; padding: 20px"><p style="margin: 0; font-family: 'Caveat', cursive; font-size: 24px; font-weight: 700; color: #2A5F8F">late-Host backup</p><p style="margin: 4px 0 0">Being late is the real pain, so a late Host triggers a faster backup.</p></div>
-<div class="rv" style="background: #FFFDF8; border: 1.5px solid #E6DCCB; border-radius: 22px 18px 24px 16px; padding: 20px"><p style="margin: 0; font-family: 'Caveat', cursive; font-size: 24px; font-weight: 700; color: #2A5F8F">no stored documents</p><p style="margin: 4px 0 0">Only 3 of 6 Hosts would upload documents, so a partner verifies them.</p></div>
-</div>
-<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5A5468">Test results</p>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 22px">
-<div style="position: relative; padding: 28px 24px"><svg viewBox="0 0 300 200" preserveAspectRatio="none" style="position: absolute; inset: 0; width: 100%; height: 100%" aria-hidden="true"><ellipse cx="150" cy="100" rx="140" ry="90" fill="#E9B949" filter="url(#wc)" style="opacity: 0.45"></ellipse></svg><p style="position: relative; margin: 0; font-family: 'Fraunces', serif; font-weight: 700; font-size: 52px; line-height: 1">7 of 10</p><p style="position: relative; margin: 8px 0 0">riders missed a time-critical trip in two weeks</p></div>
-<div style="position: relative; padding: 28px 24px"><svg viewBox="0 0 300 200" preserveAspectRatio="none" style="position: absolute; inset: 0; width: 100%; height: 100%" aria-hidden="true"><ellipse cx="150" cy="100" rx="140" ry="90" fill="#9CC3A5" filter="url(#wc)" style="opacity: 0.5"></ellipse></svg><p style="position: relative; margin: 0; font-family: 'Fraunces', serif; font-weight: 700; font-size: 52px; line-height: 1">8 of 12</p><p style="position: relative; margin: 8px 0 0">riders had a Host on the same route</p></div>
-<div style="position: relative; padding: 28px 24px"><svg viewBox="0 0 300 200" preserveAspectRatio="none" style="position: absolute; inset: 0; width: 100%; height: 100%" aria-hidden="true"><ellipse cx="150" cy="100" rx="140" ry="90" fill="#8FB3D9" filter="url(#wc)" style="opacity: 0.5"></ellipse></svg><p style="position: relative; margin: 0; font-family: 'Fraunces', serif; font-weight: 700; font-size: 52px; line-height: 1">3 of 6</p><p style="position: relative; margin: 8px 0 0">Hosts would upload documents</p></div>
-</div>
-<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5A5468">Did we reach our outcomes?</p>
-<div class="otable" role="table" aria-label="Outcome measures and status">
-<div class="orow ohead" role="row"><span role="columnheader">Measure we set</span><span role="columnheader">What we found</span><span role="columnheader">Status</span></div>
-<div class="orow" role="row"><span role="cell"><b>Match rate</b> · searches that find a ride</span><span role="cell">8 of 12 riders had a potential match, but from neighbors, not strangers</span><span role="cell"><i class="lbl inc">Early signal</i></span></div>
-<div class="orow" role="row"><span role="cell"><b>On-time arrival</b> · booked rides that arrive on time</span><span role="cell">Not measured. Host punctuality is the next test</span><span role="cell"><i class="lbl not">Not yet tested</i></span></div>
-<div class="orow" role="row"><span role="cell"><b>Riders pay the fee</b> · $1.29 a trip</span><span role="cell">10 of 10 said yes when late had a cost; stated intent, not yet a real deposit</span><span role="cell"><i class="lbl inc">Not yet proven</i></span></div>
-<div class="orow" role="row"><span role="cell"><b>Enough Hosts</b> · on the right routes and times</span><span role="cell">2 of 4 drivers picked a slot</span><span role="cell"><i class="lbl inc">Not yet proven</i></span></div>
-<div class="orow" role="row"><span role="cell"><b>Fees cover costs</b> · revenue per ride vs cost</span><span role="cell">Modeled only: about $41,600 a year at 5% capture</span><span role="cell"><i class="lbl not">Not yet tested</i></span></div>
-</div>
-
-</div></sc-if>
+<p class="readtime">About a 3-minute read.</p>
 </section>
 
-<section style="position: relative; max-width: 1040px; margin: 0 auto; padding: 48px 32px; display: flex; flex-direction: column; gap: 22px">
-<p style="margin: 0; font-family: 'Caveat', cursive; font-size: 30px; font-weight: 700; color: #6A4F9A">end of the line · my reflection</p>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px">
-<div class="rv refl" style="transform: rotate(-0.5deg)"><p class="rk" style="color: #2F6B45">what went well</p><ul><li>Set pass bars before testing.</li><li>Bilingual survey reached international students.</li><li>Pivoted on evidence.</li></ul></div>
-<div class="rv refl" style="transform: rotate(0.4deg)"><p class="rk" style="color: #B0573F">what didn't</p><ul><li>Only 4 of 8 drivers.</li><li>"Would you pay if late?" was too easy to say yes to.</li></ul></div>
-<div class="rv refl" style="transform: rotate(-0.3deg)"><p class="rk" style="color: #2A5F8F">next time</p><ul><li>Ask for a real deposit.</li><li>Get follow-up consent in every survey.</li></ul></div>
+<section id="decisions" class="block">
+<div class="shead"><h2>Three calls the tests made</h2><span class="meta">Drag each slider to compare before and after.</span></div>
+
+<article class="dec rv">
+<div>
+<p class="num">DECISION 01</p>
+<h3>Moved from rescue rides to planned rides</h3>
+<p class="why">Our first plan was a ride you grab when the bus fails. I tested it by asking 10 riders to choose between waiting and paying $1.29, in two scenarios. When the bus simply failed, most would wait. When they had an exam in 20 minutes, every one would pay. Riders pay to protect a trip that matters, not to escape a bad bus.</p>
+<p class="trade"><b>Trade-off:</b> a smaller, scheduled market instead of every frustrated rider at the stop.</p>
+</div>
+<div>
+<div class="cmp" data-cmp>
+<div class="side before">
+<span class="tag">Scenario 1</span>
+<div class="ans">
+<p class="kick">8:20 a.m. · the bus fails</p>
+<p class="val">2 of 10</p>
+<p class="q">would book. Most would just wait for the next bus.</p>
+</div>
+</div>
+<div class="side after">
+<span class="tag">Scenario 2</span>
+<div class="ans">
+<p class="kick">9:40 a.m. · exam at 10:00</p>
+<p class="val">10 of 10</p>
+<p class="ok">would pay $1.29 once being late had a cost.</p>
+</div>
+</div>
+<input type="range" min="0" max="100" value="50" aria-label="Compare the two pricing scenarios">
+<div class="handle" aria-hidden="true"><span>&#x2194;</span></div>
+</div>
+<p class="hint">Stated answers, so I labeled the test inconclusive.</p>
+</div>
+</article>
+
+<article class="dec rv">
+<div>
+<p class="num">DECISION 02</p>
+<h3>Built booking around fixed weekly times</h3>
+<p class="why">My Host test showed drivers would offer fixed times, not last-minute pickups. And riders who missed a match missed on time, not on route. So you book your class days once, and search widens to &#xB1;15 minutes.</p>
+<p class="trade"><b>Trade-off:</b> less help for a one-off trip, in exchange for rides Hosts will actually commit to.</p>
+</div>
+<div>
+<div class="cmp" data-cmp>
+<div class="side before">
+<span class="tag">Rescue ride</span>
+<div class="ans">
+<p class="kick">Request now</p>
+<p class="val">8:32 a.m.</p>
+<p class="q">Exact time only. No Host is free right now.</p>
+</div>
+</div>
+<div class="side after">
+<span class="tag">What we built</span>
+<div class="ans">
+<p class="kick">Standing ride</p>
+<p class="val">Every Wed · 10:15</p>
+<p class="src">&#xB1;15 min window &#xB7; 2 Hosts drive this way</p>
+<p class="ok">Booked once for the semester.</p>
+</div>
+</div>
+<input type="range" min="0" max="100" value="50" aria-label="Compare a rescue ride with a standing weekly ride">
+<div class="handle" aria-hidden="true"><span>&#x2194;</span></div>
+</div>
+</div>
+</article>
+
+<article class="dec rv">
+<div>
+<p class="num">DECISION 03</p>
+<h3>Handed document checks to a partner</h3>
+<p class="why">Riders need to trust a stranger&#x2019;s car. But only 3 of 6 Hosts would upload their license and insurance to us. So a verification partner checks the documents, and OnRoute keeps only the badge.</p>
+<p class="trade"><b>Trade-off:</b> a cost per Host and a vendor to depend on, in exchange for more Hosts and no sensitive files on our side.</p>
+</div>
+<div>
+<div class="cmp" data-cmp>
+<div class="side before">
+<span class="tag">Upload to us</span>
+<div class="ans">
+<p class="kick">Become a Host</p>
+<p style="font-weight:700">Upload license &#xB7; Upload insurance</p>
+<p class="q">Only 3 of 6 Hosts would.</p>
+</div>
+</div>
+<div class="side after">
+<span class="tag">What we built</span>
+<div class="ans">
+<p class="kick">Maya L. &#xB7; Host</p>
+<p style="font-weight:700">License &amp; insurance: verified by partner &#x2713;</p>
+<p class="ok">We never store the documents.</p>
+</div>
+</div>
+<input type="range" min="0" max="100" value="50" aria-label="Compare uploading documents to OnRoute with partner verification">
+<div class="handle" aria-hidden="true"><span>&#x2194;</span></div>
+</div>
+</div>
+</article>
+<p class="rv" style="font-size:16px;color:var(--mute)"><b style="color:var(--ink)">Also decided:</b> a late Host triggers a faster backup on the same route, because being late is the real pain.</p>
+</section>
+
+<section id="outcome" class="block">
+<div class="shead"><h2>What happened</h2></div>
+<div class="stats rv">
+<div class="stat"><b>10 of 10</b><span>riders would pay when late had a cost. Said, not yet paid</span></div>
+<div class="stat"><b>8 of 12</b><span>riders had a Host on the same route, mostly neighbors</span></div>
+<div class="stat open"><b>2 of 4</b><span>drivers picked a real hosting slot. Supply is the open question</span></div>
+</div>
+<div id="demo" class="demo rv">
+<video src="assets/onroute-joan-demo.mp4?v=169" poster="assets/onroute-joan-poster.jpg" controls playsinline preload="none" aria-label="Full OnRoute demo with Joan's voiceover, 1 minute 44 seconds"></video>
+<div><p class="kick">Full demo · 1:44</p><p style="margin-top:8px">A weekly ride, a late Host and a backup, then the Host&#x2019;s view, narrated by me. <a href="https://onroute-wayfinder.lovable.app" target="_blank" rel="noopener">Try the app</a>.</p></div>
 </div>
 </section>
 
-<section style="position: relative; max-width: 1040px; margin: 0 auto; padding: 24px 32px 56px; display: flex; flex-direction: column; gap: 14px">
-<p style="margin: 0; font-family: 'Caveat', cursive; font-size: 28px; font-weight: 700; color: #2F6B45">what's next</p>
-<p style="margin: 0; font-family: 'Fraunces', serif; font-size: 24px; line-height: 1.4; max-width: 840px">Final pitch, then a one-route pilot to test real deposits and on-time Hosts.</p>
+<section id="learned" class="block">
+<div class="shead"><h2>What I learned</h2></div>
+<div class="refl rv">
+<div><h3>Set the bar before the test</h3><p>Writing pass bars first kept us honest. Three of five tests came back inconclusive, and we said so.</p></div>
+<div><h3>&#x201C;Would you pay?&#x201D; is too easy to say yes to</h3><p>Next time I&#x2019;d ask for a real deposit, and get follow-up consent in every survey.</p></div>
+</div>
+<p class="next rv"><b>What&#x2019;s next:</b> a one-route pilot to test real deposits and on-time Hosts.</p>
 </section>
+</main>
 
 <nav class="endnav" aria-label="Case studies">
-<p class="thanks">Thanks for reading to the end!</p>
-<div class="row">
-<a class="prev" href="carelift.html"><span aria-hidden="true">&#x2190;</span><span><small>Previous case</small>CareLift</span></a>
-<a class="home" href="index.html"><span aria-hidden="true">&#x2302;</span> Back to Homepage</a>
-<a class="next" href="orvp.html"><span><small>Next case</small>ORVP</span><span aria-hidden="true">&#x2192;</span></a>
-</div>
+<a href="carelift.html"><span aria-hidden="true">&#x2190;</span><span><small>Previous</small>CareLift</span></a>
+<a class="home" href="index.html"><span aria-hidden="true">&#x2302;</span> Homepage</a>
+<a class="nx" href="orvp.html"><span><small>Next</small>ORVP</span><span aria-hidden="true">&#x2192;</span></a>
 </nav>
-<footer style="position: relative; max-width: 1040px; margin: 0 auto; padding: 0 32px 40px; font-size: 13px; color: #5A5468; text-align: center"><p style="margin: 0">© 2026 Chih-Chi (Joan) Huang. All rights reserved. Text, illustrations, and design may not be reused without permission.</p></footer>
-<sc-if value="{{lbOpen}}" hint-placeholder-val="{{ false }}">
-<div class="lb" role="dialog" aria-modal="true" aria-label="{{lbTitle}}" onClick="{{lbClose}}">
-<div class="lb-bar"><b>{{lbTitle}}</b><span style="flex: 1"></span><button type="button" class="lb-btn" onClick="{{lbZoom}}">{{lbZoomLabel}}</button><button type="button" class="lb-btn" onClick="{{lbClose}}" aria-label="Close">&#x2715;</button></div>
-<div class="lb-scroll"><img src="{{lbSrc}}" alt="{{lbTitle}}" class="lb-img" style="--zw: {{lbW}}px" data-zoom="{{lbZoomed}}" onClick="{{lbZoom}}"></div>
-</div>
-</sc-if>
 
-</div>
 
-</template>
-<script type="text/x-dc" id="dc-logic" data-props='{"$preview":{"width":1280,"height":9000}}'>
-class Component extends DCLogic {
-componentDidMount() {
-const set = () => {
-const h = document.documentElement;
-const max = (h.scrollHeight - window.innerHeight) || 1;
-h.style.setProperty('--p', Math.min(1, Math.max(0, window.scrollY / max)).toFixed(4));
-h.style.setProperty('--d', Math.min(1, (window.scrollY + window.innerHeight * 0.75) / (h.scrollHeight || 1)).toFixed(4));
-};
-set();
-window.addEventListener('scroll', set, { passive: true });
-window.addEventListener('resize', set);
-const parts = ['basics', 'research', 'decisions', 'results'].map(id => document.getElementById(id)).filter(Boolean);
-if (window.IntersectionObserver && parts.length) {
-const io = new IntersectionObserver(entries => {
-entries.forEach(e => { if (e.isIntersecting) document.documentElement.setAttribute('data-part', e.target.id); });
-}, { rootMargin: '-40% 0px -55% 0px' });
-parts.forEach(p => io.observe(p));
-}
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && (this.state || {}).lb) { document.body.style.overflow = ''; this.setState({ lb: '', lbz: false }); } });
-}
-renderVals() {
-// ===== EDIT ME =====
-// Teammates: paste each portfolio or LinkedIn URL. A name without a URL shows as plain text.
-const TEAM = [
-  { name: "Chih-Chi (Joan) Huang", role: "Product Manager (me)", url: '' },
-  { name: "Jeannelle Lee", role: "Product Manager", url: 'https://www.linkedin.com/in/jeannelle-lee/' },
-  { name: "Alison (Yun-Chen) Chuang", role: "Product Manager", url: 'https://www.linkedin.com/in/yun-chen-chuang/' },
-  { name: "Adam Deng", role: "Product Manager", url: '' }
-];
-// Demo: paste the published Lovable URL and the video file path when ready.
-const APP_URL = 'https://onroute-wayfinder.lovable.app';
-const VIDEO_SRC = 'assets/onroute-joan-demo.mp4?v=169';
-const VIDEO_POSTER = 'assets/onroute-joan-poster.jpg?v=169';
-// ===================
-const st = this.state || {};
-const dark = '#2E2A3B', light = '#FBF7EF';
+<footer>&#xA9; 2026 Chih-Chi (Joan) Huang. All rights reserved. Text, illustrations, and design may not be reused without permission.</footer>
 
-// --- Would you pay $1.29? (Test 2 scenarios) ---
-const scData = [
-{ tag: 'Scenario 1 · the bus fails', question: '8:20 a.m. Your bus app says "Due 2 min," but the bus never comes.', fill: '#F7E3A8',
-  stat: '2 of 10', statLabel: 'riders would book', statInk: '#B0573F',
-  why: 'Most would just wait for the next bus.' },
-{ tag: 'Scenario 2 · being late has a cost', question: '9:40 a.m. Your exam on North Campus starts at 10:00. The bus is full, and the next one is 15 minutes away.', fill: '#C5DFCB',
-  stat: '10 of 10', statLabel: 'riders would pay $1.29', statInk: '#2F6B45',
-  why: 'Every rider said yes once being late had a real cost.' }
-];
-const pay = st.pay || {};
-const scenarios = scData.map((q, i) => {
-const p = pay[i];
-const setPick = (v) => () => { const o = Object.assign({}, pay); o[i] = v; this.setState({ pay: o }); };
-return Object.assign({}, q, {
-answered: !!p,
-aPressed: p === 'a' ? 'true' : 'false', bPressed: p === 'b' ? 'true' : 'false',
-aBg: p === 'a' ? dark : '#FFFDF8', aInk: p === 'a' ? light : dark,
-bBg: p === 'b' ? dark : '#FFFDF8', bInk: p === 'b' ? light : dark,
-pickA: setPick('a'), pickB: setPick('b')
-});
-});
-const payBoth = !!(pay[0] && pay[1]);
-
-// --- Test results ---
-const tests = [
-{ n: '1', title: 'Rider and Host routes overlap', result: 'Route survey of 12 riders and 10 drivers: 8 of 12 riders had a potential match.', label: 'Supported', cls: 'sup', mine: false },
-{ n: '2', title: 'Riders pay $1.29 when the bus fails', result: 'Interviews and a price test with 10 riders: 2 of 10 would book when the bus fails; 10 of 10 when being late has a cost. Stated intent, not yet a real deposit.', label: 'Inconclusive', cls: 'inc', mine: true },
-{ n: '3', title: 'Hosts offer seats for a gas share', result: 'Interviews and a slot commitment: 2 of 4 drivers picked a slot, with only half the planned 8.', label: 'Inconclusive', cls: 'inc', mine: true },
-{ n: '4', title: 'Riders book with a verified stranger', result: 'Booking decision on a Host profile: 4 of 6 qualifying riders booked, short of the 10 planned.', label: 'Inconclusive', cls: 'inc', mine: false },
-{ n: '5', title: 'Both sides share the data we need', result: 'Permission screens: 6 of 6 riders allowed live location, but only 3 of 6 Hosts would upload documents.', label: 'Not supported', cls: 'not', mine: false }
-];
-
-// --- Phone demo ---
-const ph = st.ph || { screen: 'search', win: false, repeat: true, choice: '' };
-const setPh = (patch) => this.setState({ ph: Object.assign({}, ph, patch) });
-const order = { search: 0, results: 0, host: 1, booked: 2, late: 3 };
-const cur = order[ph.screen];
-const finished = ph.screen === 'late' && !!ph.choice;
-const stepText = [
-['Find a ride near 10:20', 'Search with the exact time first, then widen the window.'],
-['Check the Host, then reserve', 'See the checks and how $1.29 splits. Keep “Every Wednesday” on.'],
-['Jump to Wednesday', 'Your standing ride is set. Skip ahead to the morning of class.'],
-['Your Host is late. Pick a plan', 'Keep Maya, or switch to the suggested backup.']
-];
-const phSteps = stepText.map((t, i) => ({ n: i + 1, title: t[0], hint: t[1],
-on: (!finished && i === cur) ? 'true' : 'false',
-done: (i < cur || (finished && i === 3)) ? 'true' : 'false' }));
-
-const lb = st.lb || '';
-const lbData = { vpc: ['assets/onroute-vpc.jpg', 'Value Proposition Canvas'], eco: ['assets/onroute-ecosystem.jpg', 'Ecosystem map'], map: ['assets/onroute-assumptions.jpg', 'Assumption map'] };
-const openLb = (k) => () => { document.body.style.overflow = 'hidden'; this.setState({ lb: k, lbz: false }); };
-const closeLb = (e) => { if (e && e.target && e.target.closest && e.target.closest('.lb-img') ) return; document.body.style.overflow = ''; this.setState({ lb: '', lbz: false }); };
-const op = st.open || {};
-const tog = (k) => () => this.setState({ open: Object.assign({}, op, { [k]: !op[k] }) });
-return {
-t_p1: tog('p1'), o_p1: op.p1 ? 'true' : 'false', s_p1: !!op.p1, l_p1: op.p1 ? 'Hide details ↑' : 'See who it is for and our goals' + ' ↓',
-t_p2: tog('p2'), o_p2: op.p2 ? 'true' : 'false', s_p2: !!op.p2, l_p2: op.p2 ? 'Hide details ↑' : 'See users, goals, research and ideation' + ' ↓',
-t_p3: tog('p3'), o_p3: op.p3 ? 'true' : 'false', s_p3: !!op.p3, l_p3: op.p3 ? 'Hide details ↑' : 'See the team board and all 5 tests' + ' ↓',
-t_p4: tog('p4'), o_p4: op.p4 ? 'true' : 'false', s_p4: !!op.p4, l_p4: op.p4 ? 'Hide details ↑' : 'See features, numbers and outcomes' + ' ↓',
-t_p5: tog('p5'), o_p5: op.p5 ? 'true' : 'false', s_p5: !!op.p5, l_p5: op.p5 ? 'Hide details ↑' : 'See what worked and what I would change' + ' ↓',
-t_p6: tog('p6'), o_p6: op.p6 ? 'true' : 'false', s_p6: !!op.p6, l_p6: op.p6 ? 'Hide details ↑' : 'See the next four tests' + ' ↓',
-hasApp: !!APP_URL, appUrl: APP_URL, hasVideo: !!VIDEO_SRC, noVideo: !VIDEO_SRC, videoSrc: VIDEO_SRC, videoPoster: VIDEO_POSTER,
-openVpc: openLb('vpc'), openEco: openLb('eco'), openMap: openLb('map'), lbW: lb === 'map' ? 3200 : 2000,
-lbOpen: !!lb, lbSrc: lb ? lbData[lb][0] : '', lbTitle: lb ? lbData[lb][1] : '',
-lbZoomed: st.lbz ? 'true' : 'false', lbZoomLabel: st.lbz ? 'Fit to screen' : 'Zoom in',
-lbZoom: (e) => { if (e && e.nativeEvent) e.nativeEvent.stopPropagation(); this.setState({ lbz: !st.lbz }); },
-lbClose: closeLb,
-team: TEAM.map(m => ({ name: m.name, role: m.role, url: m.url, linked: !!m.url, plain: !m.url })),
-scenarios: scenarios, payBoth: payBoth, payWaiting: !payBoth,
-tests: tests,
-phSteps: phSteps, phAllDone: finished,
-phReset: () => this.setState({ ph: { screen: 'search', win: false, repeat: true, choice: '' } }),
-phSearch: ph.screen === 'search', phResults: ph.screen === 'results', phHost: ph.screen === 'host', phBooked: ph.screen === 'booked', phLate: ph.screen === 'late',
-phExactOn: ph.win ? 'false' : 'true', phWinOn: ph.win ? 'true' : 'false',
-phExact: () => setPh({ win: false }), phWin: () => setPh({ win: true }),
-phFind: () => setPh({ screen: 'results' }),
-phNoMatch: !ph.win, phHasMatch: !!ph.win,
-phWiden: () => setPh({ win: true }),
-phBackSearch: () => setPh({ screen: 'search' }),
-phPickMaya: () => setPh({ screen: 'host' }),
-phBackResults: () => setPh({ screen: 'results' }),
-phRepeatOn: ph.repeat ? 'true' : 'false', phRepeatMark: ph.repeat ? '✓' : '',
-phToggleRepeat: () => setPh({ repeat: !ph.repeat }),
-phBook: () => setPh({ screen: 'booked' }),
-phPlan: ph.repeat ? 'Every Wednesday · 10:15 · Beekman → Leinweber' : 'This Wednesday only · 10:15 · Beekman → Leinweber',
-phJump: () => setPh({ screen: 'late', choice: '' }),
-phUndecided: !ph.choice, phDecided: !!ph.choice,
-phKeep: () => setPh({ choice: 'keep' }), phSwitch: () => setPh({ choice: 'switch' }),
-phDecision: ph.choice === 'switch' ? 'Switched to Jordan K. for today. Next Wednesday is still with Maya.' : 'Kept Maya. We’ll ping you when she’s 2 minutes away.'
-};
-}
-}
+<script>
+(function(){
+  var d=document.documentElement;
+  function setP(){var max=(d.scrollHeight-innerHeight)||1;d.style.setProperty('--p',Math.min(1,Math.max(0,scrollY/max)).toFixed(4));}
+  setP();addEventListener('scroll',setP,{passive:true});addEventListener('resize',setP);
+  // drag to reveal
+  document.querySelectorAll('[data-cmp]').forEach(function(c){
+    var r=c.querySelector('input');
+    function upd(){c.style.setProperty('--x',r.value+'%');}
+    r.addEventListener('input',upd);upd();
+  });
+  // reveal on scroll + gentle demo of each slider
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target);
+    var c=e.target.querySelector('[data-cmp]');
+    if(c&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+      var r=c.querySelector('input'),t0=null;
+      function step(t){if(t0===null)t0=t;var k=(t-t0)/1400;if(k>1){r.value=50;c.style.setProperty('--x','50%');return;}
+        var v=50+28*Math.sin(k*Math.PI*2)*(1-k);r.value=v;c.style.setProperty('--x',v+'%');requestAnimationFrame(step);}
+      setTimeout(function(){requestAnimationFrame(step);},400);
+    }
+  });},{threshold:.25});
+  document.querySelectorAll('.rv').forEach(function(el){io.observe(el);});
+  // case menu highlight
+  var links=[].slice.call(document.querySelectorAll('.cmenu a'));
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
+  function hl(){var y=scrollY+140,cur=0;secs.forEach(function(s,i){if(s&&s.offsetTop<=y)cur=i;});
+    links.forEach(function(a,i){a.classList.toggle('on',i===cur);});}
+  hl();addEventListener('scroll',hl,{passive:true});
+})();
 </script>
-<script src="assets/morphdom.min.js"></script>
-<script src="assets/dc-lite.js"></script>
-<noscript><p style="font-family:sans-serif;padding:24px">This site needs JavaScript. Contact: chihchi@umich.edu</p></noscript>
 </body>
 </html>
