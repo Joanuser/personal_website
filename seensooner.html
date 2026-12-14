@@ -177,6 +177,9 @@ button,input,select,textarea{font-family:inherit}
 .secbar a{color:var(--mute);text-decoration:none}.secbar a:hover{color:var(--ink)}
 .secbar span{color:var(--mute);font-weight:500}
 html,body{overflow-x:clip}
+
+.cmp .shot{max-width:100%;max-height:390px;width:auto;border-radius:14px;box-shadow:0 14px 30px rgba(46,42,59,.22);display:block;background:#fff}
+.cmp .shot.wide{max-height:none;width:100%}
 </style>
 </head>
 <body>
@@ -281,17 +284,14 @@ html,body{overflow-x:clip}
 </div>
 </div>
 <div class="side after">
-<span class="tag">What we built</span>
-<div class="kiosk">
-<div class="sign"><span class="qr sm" aria-hidden="true"></span><p>Scan for the app</p></div>
-<div class="tab"><p>Check in here</p><b>Start check-in</b></div>
-<p class="ok">Phones scan the sign. The tablet is free for James and prints his number.</p>
-</div>
+<span class="tag">Shipped screen</span>
+<img class="shot" src="assets/ss-slip.jpg" alt="SeenSooner tablet screen: Your check-in slip, number A-032, printing from the printer next to the tablet" loading="lazy">
 </div>
 <input type="range" min="0" max="100" value="50" aria-label="Compare a tablet with a QR code against the tablet we built">
 <div class="handle" aria-hidden="true"><span>&#x2194;</span></div>
 </div>
-<p class="hint">Illustration of the waiting-room setup.</p>
+<p class="hint">Left: illustration. Right: our live MVP, on synthetic data.</p>
+
 </div>
 </article>
 
@@ -314,17 +314,13 @@ html,body{overflow-x:clip}
 </div>
 </div>
 <div class="side after">
-<span class="tag">What we built</span>
-<div class="ans">
-<p class="kick">Leo&#x2019;s phone · 150 m away</p>
-<p style="font-weight:700">Sorry to see you go. Why are you leaving?</p>
-<p class="src">&#x25C9; Wait too long &#x2003;&#x25CB; Feeling better</p>
-<p class="ok">Added to the call-back list with his reason.</p>
-</div>
+<span class="tag">Shipped screen</span>
+<img class="shot" src="assets/ss-left.jpg" alt="SeenSooner phone prompt: Sorry to see you go. Why are you leaving? with reasons such as Wait too long" loading="lazy">
 </div>
 <input type="range" min="0" max="100" value="50" aria-label="Compare a silent walk-out with the location check">
 <div class="handle" aria-hidden="true"><span>&#x2194;</span></div>
 </div>
+<p class="hint">Left: illustration. Right: our live MVP, on synthetic data.</p>
 </div>
 </article>
 
@@ -347,21 +343,14 @@ html,body{overflow-x:clip}
 </div>
 </div>
 <div class="side after">
-<span class="tag">What we built</span>
-<div class="ans">
-<p class="kick">Left without being seen, by insurance</p>
-<div class="bars">
-<span><i style="width:52%"></i>Commercial 3.0%</span>
-<span><i style="width:79%"></i>Medicaid 4.6%</span>
-<span class="hi"><i style="width:100%"></i>Uninsured 5.8%</span>
-</div>
-<p style="font-size:14px;font-weight:700">Tracked against a goal, reviewed monthly.</p>
-</div>
+<span class="tag">Shipped screen</span>
+<img class="shot wide" src="assets/ss-oversight.jpg" alt="SeenSooner AI Oversight Committee dashboard: walk-out rate by payer and gaps versus commercial over time" loading="lazy">
 </div>
 <input type="range" min="0" max="100" value="50" aria-label="Compare an average with a breakdown by insurance">
 <div class="handle" aria-hidden="true"><span>&#x2194;</span></div>
 </div>
-<p class="hint">Baseline figures from the case brief, which are fictional.</p>
+<p class="hint">Left: illustration. Right: our live MVP, on synthetic data.</p>
+
 </div>
 </article>
 <p class="rv" style="font-size:16px;color:var(--mute)"><b style="color:var(--ink)">Also decided:</b> show waits as a range, not a promise. The phone and the waiting-room screen give the same range, by number only, so no name is ever on the wall.</p>
