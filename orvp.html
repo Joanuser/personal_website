@@ -3,167 +3,199 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Case study: ORVP funding-call tool</title>
-<meta name="description" content="Case study: turning 30-page funding calls into setup-ready data with a human-in-the-loop AI workflow.">
-<meta property="og:title" content="Case study: ORVP funding-call tool">
-<meta property="og:description" content="Case study: turning 30-page funding calls into setup-ready data with a human-in-the-loop AI workflow.">
+<title>ORVP · Chih-Chi (Joan) Huang</title>
+<meta name="description" content="How I designed a human-in-the-loop AI tool that turns 30-page funding calls into InfoReady fields at 97.4% accuracy.">
+<meta property="og:title" content="ORVP · AI for funding calls">
+<meta property="og:description" content="Three product decisions behind a human-in-the-loop AI tool, by Chih-Chi (Joan) Huang.">
 <meta property="og:image" content="assets/joan.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%23E9B949'/%3E%3Cpath d='M16 36c6-14 14 8 20-8s10 2 14-6' fill='none' stroke='%232E2A3B' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500,100;9..144,700,100&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&amp;family=Caveat:wght@500;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500,100;9..144,700,100&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&amp;display=swap" rel="stylesheet">
 <style>
-.hfacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;width:100%;max-width:860px;margin:8px auto 0;padding:0}
-.hfacts div{background:rgba(255,253,248,.85);border:1.5px solid #E6DCCB;border-radius:18px 14px 20px 12px;padding:12px 14px;text-align:left}
-.hfacts dt{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#5A5468}
-.hfacts dd{margin:2px 0 0;font-weight:500}
-.hwatch{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:10px 22px;box-sizing:border-box;background:#2E2A3B;color:#FBF7EF !important;text-decoration:none;font-weight:700;border-radius:26px 20px 28px 22px}
-.team{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:4px}
-.team li{display:flex;flex-wrap:wrap;gap:0 8px;align-items:baseline}.team b{font-weight:500}.team a{font-weight:700}
-.team span{font-size:14px;color:#5A5468}
-body{margin:0;background:#FBF7EF}
-a{color:#2E2A3B}a:hover{color:#7A5BA8}
-.flip{transition:transform .2s ease}
-.flip:hover{transform:translateY(-4px) rotate(-0.4deg)}
-.field{transition:transform .15s ease}
-.field:hover{transform:translateX(4px)}
-.draw{stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 2.4s ease forwards}
-.pop{animation:pop .35s ease}
-@keyframes draw{to{stroke-dashoffset:0}}
-@keyframes pop{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion: reduce){.draw{animation:none;stroke-dashoffset:0}.pop{animation:none}.flip:hover,.field:hover{transform:none}}
-@media (max-width: 640px){h1{font-size:38px !important}h2{font-size:30px !important}}
-.lane{position:relative;height:46px;border-top:1px dashed rgba(46,42,59,0.12)}.progress{position:absolute;left:0;bottom:7px;height:2.34px;width:calc(var(--p,0) * (100% - 94.8px));background:#E42E2D;border-radius:2px 0 0 2px;box-shadow:0 .4px 0 rgba(74,13,16,.6),0 -.4px 0 rgba(74,13,16,.4);pointer-events:none}.progress::after{content:'';position:absolute;left:calc(100% - 1px);bottom:-4.92px;width:94.8px;height:44px;background:url(assets/dog-walk-thick.png) left bottom/contain no-repeat}@media (max-width: 640px){.progress{height:1.91px;width:calc(var(--p,0) * (100% - 77.5px))}.progress::after{width:77.5px;height:36px;bottom:-4.03px}}
-.spine{position:absolute;top:0;height:100%;left:calc(50% - 604px);width:48px;pointer-events:none;z-index:0}
-.spine path{stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--d,0))}
-@media (max-width: 1200px){.spine{display:none}}
-@supports (animation-timeline: view()){.rv{animation:rv linear both;animation-timeline:view();animation-range:entry 0% entry 35%}@keyframes rv{from{opacity:0;translate:0 28px}to{opacity:1;translate:0 0}}}
-@media (prefers-reduced-motion: reduce){.rv{animation:none !important}.spine path{stroke-dashoffset:0}.progress{display:none}}
-.chapter{background:var(--tint);border-radius:40px 30px 44px 34px;margin:48px auto !important;box-shadow:0 18px 44px rgba(46,42,59,0.10);border:1.5px solid rgba(46,42,59,0.06)}
-.chap-open{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:8px 26px;padding:0 0 18px;border-bottom:2px dashed rgba(46,42,59,0.25);scroll-margin-top:140px}
-.chap-num{position:relative;font-family:'Fraunces',serif;font-weight:700;font-size:84px;line-height:.85;letter-spacing:-0.03em}
-.bloom{position:absolute;left:-26px;top:45%;width:170px;height:140px;translate:0 -50%;pointer-events:none}
-@supports (animation-timeline: view()){
-.chapter{animation:panelIn linear both;animation-timeline:view();animation-range:entry 0% entry 25%}
-.chap-num{animation:numIn linear both;animation-timeline:view();animation-range:entry 5% cover 25%}
-.bloom{animation:bloom linear both;animation-timeline:view();animation-range:entry 5% cover 30%}
-@keyframes panelIn{from{opacity:0;translate:0 70px;scale:.96}to{opacity:1;translate:0 0;scale:1}}
-@keyframes numIn{from{opacity:0;translate:-60px 0}to{opacity:1;translate:0 0}}
-@keyframes bloom{from{opacity:0;scale:.3}to{opacity:1;scale:1}}
+:root{--ink:#2E2A3B;--mute:#5A5468;--paper:#FBF7EF;--card:#FFFDF8;--line:#E6DCCB;--red:#B0333A;--green:#2F6B45;--violet:#5A4790}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans',system-ui,sans-serif;font-size:18px;line-height:1.6}
+h1,h2,h3,.serif{font-family:'Fraunces',Georgia,serif;font-weight:700;line-height:1.15;margin:0}
+p{margin:0}
+a{color:inherit}
+.paper{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 32px}
+.kick{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--violet)}
+
+/* top bar + case menu + leash progress */
+.bar{position:sticky;top:0;z-index:20;background:rgba(251,247,239,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(46,42,59,.08)}
+.bar-row{max-width:1080px;margin:0 auto;padding:10px 32px 0;display:flex;align-items:center;gap:18px}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:700;text-decoration:none;white-space:nowrap}
+.cmenu{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1 1 auto}
+.cmenu::-webkit-scrollbar{display:none}
+.cmenu a{flex:0 0 auto;display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border-radius:14px 18px 12px 16px;font-size:15px;font-weight:700;text-decoration:none;color:var(--mute);transition:background .2s,color .2s}
+.cmenu a:hover{color:var(--ink)}
+.cmenu a.on{background:var(--ink);color:var(--paper)}
+.cres{white-space:nowrap;font-weight:700;font-size:15px;text-decoration:none;border:2px solid var(--ink);border-radius:18px 14px 20px 12px;padding:6px 14px;min-height:40px;display:inline-flex;align-items:center}
+.lane{position:relative;max-width:1080px;margin:0 auto;height:40px}
+.progress{position:absolute;left:32px;bottom:6px;height:2.34px;width:calc(var(--p,0) * (100% - 64px - 95px));background:#E42E2D;border-radius:2px 0 0 2px;box-shadow:0 .4px 0 rgba(74,13,16,.6),0 -.4px 0 rgba(74,13,16,.4)}
+.progress::after{content:'';position:absolute;left:calc(100% - 1px);bottom:-4.9px;width:95px;height:44px;background:url(assets/dog-walk-thick.png) left bottom/contain no-repeat}
+
+/* hero */
+.hero{padding:44px 0 28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:44px;align-items:center}
+.org{display:flex;align-items:center;gap:10px;margin-bottom:18px;flex-wrap:wrap}
+.orglogo{display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 8px;background:var(--card);border:1.5px solid var(--line);border-radius:14px 18px 12px 16px;font-weight:700;font-size:14px}
+.orglogo i{width:26px;height:26px;border-radius:8px;background:#00274C;color:#FFCB05;display:grid;place-items:center;font-style:normal;font-family:'Fraunces',serif;font-size:15px}
+.meta{font-size:14px;color:var(--mute);font-weight:500}
+h1{font-size:clamp(38px,5vw,56px);letter-spacing:-.01em}
+.problem{margin-top:22px;font-family:'Fraunces',serif;font-size:24px;line-height:1.4;font-weight:500}
+.problem b{font-weight:700;background:linear-gradient(transparent 62%,rgba(233,185,73,.55) 62%)}
+.hook{position:relative}
+.hook .blob{position:absolute;inset:-26px -22px -30px -22px;z-index:-1}
+.hook video{display:block;width:100%;border-radius:18px;border:1.5px solid rgba(46,42,59,.15);box-shadow:0 22px 44px rgba(46,42,59,.18);background:#fff}
+.persona{position:absolute;left:-26px;bottom:-30px;max-width:290px;background:var(--card);border:2px solid var(--ink);border-radius:20px 16px 22px 14px;padding:12px 16px;font-size:15px;line-height:1.45;box-shadow:0 10px 22px rgba(46,42,59,.14)}
+.persona b{display:block;font-family:'Fraunces',serif;font-size:17px}
+.hookcap{margin:14px 0 0 auto;max-width:48%;text-align:right;font-size:14px;line-height:1.4;color:var(--mute)}
+
+/* summary */
+.sum{margin:34px 0 8px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;background:var(--card);border:1.5px solid var(--line);border-radius:26px 20px 30px 22px;overflow:hidden}
+.sum > div{padding:22px 24px}
+.sum > div + div{border-left:1.5px dashed rgba(46,42,59,.15)}
+.sum ul{margin:8px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;font-size:16px;line-height:1.45}
+.sum li b{font-weight:700}
+.sum .big{font-family:'Fraunces',serif;font-weight:700;font-size:34px;line-height:1;color:var(--green);margin-top:10px}
+.readtime{font-size:13px;color:var(--mute);margin-top:12px}
+
+/* decisions */
+section.block{padding:64px 0 8px;scroll-margin-top:120px}
+.shead{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:26px}
+.shead h2{font-size:clamp(30px,3.6vw,40px)}
+.dec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px;align-items:center;padding:30px 0 44px}
+.dec + .dec{border-top:1.5px dashed rgba(46,42,59,.15)}
+.dec .num{font-family:'Fraunces',serif;font-size:15px;font-weight:700;color:var(--red);letter-spacing:.06em}
+.dec h3{font-size:30px;margin-top:6px}
+.dec .why{margin-top:14px;font-size:18px}
+.dec .trade{margin-top:14px;font-size:15.5px;color:var(--mute);padding-left:14px;border-left:3px solid #E9B949}
+.dec .trade b{color:var(--ink)}
+
+/* drag to reveal */
+.cmp{position:relative;user-select:none;-webkit-user-select:none;touch-action:pan-y;border-radius:24px 20px 28px 22px;overflow:hidden;border:1.5px solid var(--line);background:#EFE8DA;--x:50%}
+.cmp .side{position:relative;display:flex;justify-content:center;align-items:center;padding:42px 16px 26px;min-height:440px}
+.cmp .after{position:absolute;inset:0;clip-path:inset(0 0 0 var(--x));background:#E3EFE6}
+.cmp .before{background:#F6E1DC}
+.cmp .tag{position:absolute;top:12px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:10px;background:rgba(255,253,248,.9)}
+.cmp .before .tag{left:12px;color:var(--red)}
+.cmp .after .tag{right:12px;color:var(--green)}
+.cmp .handle{position:absolute;top:0;bottom:0;left:var(--x);width:0;pointer-events:none}
+.cmp .handle::before{content:'';position:absolute;top:0;bottom:0;left:-1.5px;width:3px;background:var(--ink)}
+.cmp .handle span{position:absolute;top:50%;left:-24px;width:48px;height:48px;margin-top:-24px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-size:18px;font-weight:700;box-shadow:0 6px 16px rgba(46,42,59,.3)}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.cmp input:focus-visible + .handle span{outline:3px solid #7A5BA8;outline-offset:3px}
+.hint{margin-top:10px;font-size:14px;color:var(--mute);text-align:center}
+.cmp.nudge{animation:nudge 1.6s ease-in-out 1}
+@keyframes nudge{0%,100%{--x:50%}}
+
+/* mock phones */
+.ph{width:230px;height:420px;border:7px solid #1E1B26;border-radius:34px;background:#fff;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 14px 28px rgba(46,42,59,.18);font-family:'DM Sans',system-ui,sans-serif}
+.ph .pin{display:flex;gap:6px;justify-content:center;margin:10px 0}
+.ph .pin i{width:24px;height:32px;border:1.5px solid #B9B4C2;border-radius:6px}
+.phimg{width:230px;height:auto;display:block;border-radius:30px;box-shadow:0 14px 28px rgba(46,42,59,.18)}
+.target{width:min(330px,100%);background:var(--card);border:2px solid var(--ink);border-radius:22px 18px 24px 16px;padding:22px 22px 20px;display:flex;flex-direction:column;gap:10px}
+.target .who{font-family:'Fraunces',serif;font-size:24px;font-weight:700;line-height:1.2}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:13px;font-weight:700;padding:4px 10px;border-radius:10px;background:#F1EADD}
+.target.wide .chips span{background:#F3DCD6}
+
+/* outcome */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.stat{background:var(--card);border:1.5px solid var(--line);border-radius:22px 18px 24px 16px;padding:20px 22px}
+.stat b{display:block;font-family:'Fraunces',serif;font-size:40px;line-height:1.05;color:var(--green)}
+.stat.open b{color:var(--red)}
+.stat span{font-size:15.5px;color:var(--mute)}
+.pilot{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:15.5px}
+.pilot > span{font-weight:700}
+.pilot i{font-style:normal;background:#F1EADD;border-radius:12px;padding:6px 12px}
+.demo{margin-top:30px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:center}
+.demo video{width:100%;border-radius:16px;border:1.5px solid rgba(46,42,59,.15);background:#000}
+
+/* reflection */
+.refl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.refl div{padding:22px 24px;border-radius:24px 18px 26px 20px;background:var(--card);border:1.5px solid var(--line)}
+.refl h3{font-size:21px;margin-bottom:8px}
+.next{margin-top:18px;font-size:17px}
+
+/* reveal on scroll */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+
+/* end nav */
+.endnav{max-width:1080px;margin:56px auto 0;padding:28px 32px 40px;display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center;border-top:1.5px dashed rgba(46,42,59,.18)}
+.endnav a{min-height:52px;display:inline-flex;align-items:center;gap:8px;font-weight:700;text-decoration:none}
+.endnav small{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.endnav .home{justify-self:center;background:var(--card);border:2px solid var(--ink);border-radius:22px 28px 20px 26px;padding:12px 22px}
+.endnav .nx{justify-self:end;text-align:right;background:var(--ink);color:var(--paper);border-radius:26px 20px 28px 22px;padding:12px 22px}
+.endnav .nx small{color:#CFC8DA}
+footer{text-align:center;font-size:13px;color:var(--mute);padding:0 32px 40px}
+a:focus-visible,button:focus-visible{outline:3px solid #7A5BA8;outline-offset:3px}
+
+@media (max-width: 860px){
+.hero,.dec,.demo{grid-template-columns:1fr;gap:28px}
+.sum,.stats,.refl{grid-template-columns:1fr}
+.sum > div + div{border-left:none;border-top:1.5px dashed rgba(46,42,59,.15)}
+.persona{position:relative;left:auto;bottom:auto;margin:-18px 12px 0;max-width:none}
+.hookcap{margin-top:12px;max-width:none;text-align:left}
+.endnav{grid-template-columns:1fr}.endnav a{justify-content:center}.endnav .nx{text-align:center}
+.cres{display:none}
 }
-.toc a{border-radius:999px;padding:0 12px;transition:background .3s ease,color .3s ease}
-html[data-part="basics"] .toc a[href="#basics"],html[data-part="research"] .toc a[href="#research"],html[data-part="decisions"] .toc a[href="#decisions"],html[data-part="results"] .toc a[href="#results"]{background:#2E2A3B;color:#FBF7EF}
-@media (max-width: 640px){.chap-num{font-size:64px}.chapter{border-radius:28px;margin:28px 12px !important}}
-@media (prefers-reduced-motion: reduce){.chapter,.chap-num,.bloom{animation:none !important}}
-.tile{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:150px;padding:20px;text-align:center;background:#FFFDF8;border:1.5px solid #E6DCCB;border-radius:24px 18px 26px 20px;text-decoration:none;color:#2E2A3B;box-shadow:0 10px 24px rgba(46,42,59,0.08);transition:transform .2s ease,box-shadow .2s ease}
-.tile:hover{transform:translateY(-6px) rotate(-0.6deg);box-shadow:0 18px 34px rgba(46,42,59,0.14)}
-.tile-num{position:absolute;left:50%;top:50%;translate:-50% -50%;font-family:'Fraunces',serif;font-weight:700;font-size:120px;line-height:1;opacity:.12;pointer-events:none}
-.chap-open{justify-content:center !important;text-align:center;background:#FFFDF8;border:1.5px solid #E6DCCB !important;border-radius:28px 22px 30px 24px;padding:30px 24px !important;max-width:600px;width:100%;margin:0 auto 10px;box-shadow:0 10px 24px rgba(46,42,59,0.08);overflow:hidden}
-.chap-open > div{align-items:center}
-.chap-num{position:absolute !important;left:50%;top:50%;translate:-50% -50%;font-size:150px !important;opacity:.13;pointer-events:none}
-.chap-open .bloom{display:none}
-@supports (animation-timeline: view()){.chap-num{animation:none !important}}
-.stars{display:flex;justify-content:center;gap:18px;margin:8px 0}
-@media (max-width: 640px){.tile-num{font-size:90px}.chap-num{font-size:110px !important}}
-@media (prefers-reduced-motion: reduce){.tile:hover{transform:none}}
-.drift-a{animation:drift 14s ease-in-out infinite alternate}
-.drift-b{animation:drift 19s ease-in-out infinite alternate-reverse}
-.drift-c{animation:drift 24s ease-in-out infinite alternate}
-@keyframes drift{from{translate:-28px 0}to{translate:28px 0}}
-.float{animation:float 6s ease-in-out infinite}
-@keyframes float{0%,100%{translate:0 0}50%{translate:0 -10px}}
-.breathe{transform-box:fill-box;transform-origin:center;animation:breathe 7s ease-in-out infinite}
-@keyframes breathe{0%,100%{scale:1}50%{scale:1.06}}
-.mag{animation:mag 5s ease-in-out infinite}
-@keyframes mag{0%,100%{translate:0 0}30%{translate:-70px -40px}60%{translate:-40px 10px}}
-.hl{stroke-dasharray:90;animation:hl 5s ease-in-out infinite}
-@keyframes hl{0%{stroke-dashoffset:90}35%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:-90}}
-.pin{animation:pin 2.4s ease-in-out infinite}
-@keyframes pin{0%,100%{translate:0 0}40%{translate:0 -14px}55%{translate:0 0}65%{translate:0 -4px}}
-.wob{animation:wob 3.6s ease-in-out infinite}
-@keyframes wob{0%,100%{translate:0 0}50%{translate:-4px 5px}}
-.hov{animation:hov 3s ease-in-out infinite}
-@keyframes hov{0%,100%{translate:0 0}50%{translate:6px -12px}}
-.rotor{transform-box:fill-box;transform-origin:center;animation:rotor .25s linear infinite}
-@keyframes rotor{0%,100%{scale:1 1}50%{scale:.55 1}}
-.p1{animation:walk 1.6s ease-in-out infinite}
-.p2{animation:walk 1.6s ease-in-out -.5s infinite}
-.p3{animation:walk 1.6s ease-in-out -1s infinite}
-@keyframes walk{0%,100%{translate:0 0}50%{translate:0 -6px}}
-.check{stroke-dasharray:60;animation:hl2 3.2s ease-in-out infinite}
-@keyframes hl2{0%{stroke-dashoffset:60}40%,90%{stroke-dashoffset:0}100%{stroke-dashoffset:60}}
-.card:hover .hov,.card:hover .pin,.card:hover .mag,.card:hover .p1,.card:hover .p2,.card:hover .p3{animation-duration:1s}
-@media (prefers-reduced-motion: reduce){.drift-a,.drift-b,.drift-c,.float,.breathe,.mag,.hl,.pin,.wob,.hov,.rotor,.p1,.p2,.p3,.check{animation:none !important}}
-.chap-open h2{font-size:30px !important}
-.chap-num{font-size:110px !important}
-@media (max-width: 640px){.chap-open{position:relative !important;top:auto}}
-.tocbar::after{content:"";position:absolute;left:0;right:0;top:100%;height:36px;pointer-events:none;background:linear-gradient(rgba(251,247,239,0.85),rgba(251,247,239,0))}
+@media (max-width: 560px){
+.wrap,.bar-row{padding-left:18px;padding-right:18px}
+.progress{left:18px;width:calc(var(--p,0) * (100% - 36px - 78px))}.progress::after{width:78px;height:36px;bottom:-4px}
+.problem{font-size:21px}
+.cmp .side{min-height:400px}
+.ph,.phimg{width:200px}.ph{height:370px}
+}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}}
 
-.obtn{font:inherit;font-weight:700;color:#2E2A3B;background:#FFFDF8;border:2px solid #2E2A3B;border-radius:16px 22px 14px 24px;padding:10px 18px;min-height:48px;cursor:pointer}
-.obtn.dark{background:#2E2A3B;color:#FBF7EF}
-.obar{display:block;height:12px;border-radius:6px;background:rgba(46,42,59,.08);overflow:hidden}.obar>i{display:block;height:100%;border-radius:6px;transition:width .8s ease}
-.odoc{height:360px;overflow-y:auto;padding:8px 10px 40px;scroll-behavior:smooth;font-family:Georgia,'Times New Roman',serif}
-.opage{margin:14px 6px 4px;font-family:'DM Sans',system-ui,sans-serif;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#A39886;border-top:1px dashed #E6DCCB;padding-top:8px}
-.opara{display:flex;gap:10px;align-items:baseline;width:100%;text-align:left;font:inherit;font-size:15px;line-height:1.55;color:#3B3646;background:none;border:none;border-radius:6px;padding:4px 8px;cursor:text;flex-wrap:wrap}
-.osim[data-mode="hunt"] .opara{cursor:pointer}.osim[data-mode="hunt"] .opara:hover{background:rgba(42,95,143,.08)}
-.opg{flex:0 0 40px;font-family:'DM Sans',system-ui,sans-serif;font-size:12px;font-weight:700;color:#A39886}
-.otext{flex:1 1 0;min-width:0;background-image:linear-gradient(transparent 0,transparent 0);background-repeat:no-repeat;background-size:0 100%}
-.opara.hl .otext{background-image:linear-gradient(rgba(233,185,73,.55),rgba(233,185,73,.55));background-size:100% 100%}
-.opara.warn .otext{background-image:linear-gradient(rgba(229,154,140,.6),rgba(229,154,140,.6));background-size:100% 100%}
-.opara.hl.k0 .otext,.opara.warn.k0 .otext{animation:osw0 .7s ease-out}.opara.hl.k1 .otext,.opara.warn.k1 .otext{animation:osw1 .7s ease-out}.opara.hl.k2 .otext,.opara.warn.k2 .otext{animation:osw2 .7s ease-out}.opara.hl.k3 .otext,.opara.warn.k3 .otext{animation:osw3 .7s ease-out}
-@keyframes osw0{from{background-size:0 100%}to{background-size:100% 100%}}@keyframes osw1{from{background-size:0 100%}to{background-size:100% 100%}}@keyframes osw2{from{background-size:0 100%}to{background-size:100% 100%}}@keyframes osw3{from{background-size:0 100%}to{background-size:100% 100%}}
-.opara.found .otext{background-image:linear-gradient(rgba(125,176,140,.5),rgba(125,176,140,.5));background-size:100% 100%}
-.opara.nope{animation:onope .35s}@keyframes onope{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
-.otag{flex:0 0 auto;margin-left:50px;font-family:'DM Sans',system-ui,sans-serif;font-size:12px;font-weight:700;color:#2E2A3B;border-radius:10px;padding:2px 10px}
-@media (prefers-reduced-motion: reduce){.otext{animation:none !important}.odoc{scroll-behavior:auto}.opara.nope{animation:none}}
-
-.cstrip{position:relative;max-width:1040px;margin:0 auto;padding:30px 32px 26px;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center}
-.cstrip .tease{margin:0;max-width:640px;font-family:'Fraunces',serif;font-size:24px;font-weight:700;line-height:1.3;color:#2E2A3B}
-.cstrip .tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
-.cstrip .st{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 14px;border-radius:14px 18px 12px 16px;font-weight:700;font-size:14px;text-decoration:none;color:#5A5468;background:#FFFDF8;border:1.5px dashed rgba(46,42,59,.22)}
-.cstrip .st.done{color:#2F6B45;border-style:solid;border-color:#B9D6C1;background:#F1F7F2}
-.cstrip .st.next{color:#2E2A3B;background:#FFFDF8;border:2px solid #2E2A3B;font-size:16px;padding:8px 16px;flex-direction:column;align-items:flex-start;gap:0;line-height:1.25}.cstrip .st.next .up{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#7A5BA8}
-@media (prefers-reduced-motion: reduce){.cstrip .st.next,.cstrip .st.next .arr{animation:none}}
-@supports (animation-timeline: view()){section.chapter{animation:chin linear both;animation-timeline:view();animation-range:entry 0% entry 60%}}
-@keyframes chin{from{opacity:0;translate:0 60px}to{opacity:1;translate:0 0}}
-@media (prefers-reduced-motion: reduce){section.chapter{animation:none}}
-
-.thread{display:flex;flex-direction:column;gap:12px}
-.thread .tk{margin:0;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#5A5468}
-.tnotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
-.tnote{position:relative;display:flex;gap:10px;align-items:flex-start;padding:16px 16px 18px;background:#FFF6CF;border-radius:4px 4px 14px 4px;box-shadow:0 8px 14px rgba(46,42,59,.10);font-size:15.5px;line-height:1.45;color:#2E2A3B}
-.tnote:nth-child(4n+1){transform:rotate(-1.2deg)}.tnote:nth-child(4n+2){transform:rotate(.9deg);background:#FDE6DE}.tnote:nth-child(4n+3){transform:rotate(-.6deg);background:#E3F0E6}.tnote:nth-child(4n+4){transform:rotate(1.1deg);background:#E8E2F5}
-.tnote::before{content:'';position:absolute;top:-8px;left:50%;width:54px;height:16px;transform:translateX(-50%) rotate(-3deg);background:rgba(255,255,255,.65);box-shadow:0 1px 2px rgba(0,0,0,.08)}
-.tnum{flex:0 0 30px;height:30px;border-radius:50%;display:grid;place-items:center;font-family:'Fraunces',serif;font-weight:700;background:#2E2A3B;color:#FBF7EF;font-size:15px}
-.tnote .arrow{display:block;font-family:'Caveat',cursive;font-size:20px;font-weight:700;color:#5A5468;margin-bottom:2px}
-.tcheck{flex:0 0 30px;height:30px}
-.tcheck circle{fill:none;stroke:#2E2A3B;stroke-width:2}
-.tcheck path{fill:none;stroke:#2F6B45;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:30;stroke-dashoffset:0}
-.tnote.open .tcheck circle{stroke-dasharray:4 4}
-@supports (animation-timeline: view()){.tcheck path{animation:tdraw linear both;animation-timeline:view();animation-range:entry 30% cover 45%}.tnote{animation:tpin linear both;animation-timeline:view();animation-range:entry 0% cover 30%}}
-@keyframes tdraw{from{stroke-dashoffset:30}to{stroke-dashoffset:0}}
-@keyframes tpin{from{opacity:0;translate:0 18px}to{opacity:1;translate:0 0}}
-@media (prefers-reduced-motion: reduce){.tcheck path,.tnote{animation:none}}
-
-.endnav{position:relative;max-width:1040px;margin:0 auto;padding:16px 32px 72px;display:flex;flex-direction:column;align-items:center;gap:18px}
-.endnav .thanks{margin:0;text-align:center;font-family:'Caveat',cursive;font-size:30px;font-weight:700;color:#5A5468}
-.endnav .row{width:100%;display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center}
-.endnav a{min-height:52px;box-sizing:border-box;display:inline-flex;align-items:center;gap:8px;font-weight:700;text-decoration:none;color:#2E2A3B}
-.endnav .prev{justify-self:start;font-size:16px;padding:12px 4px}
-.endnav .prev small,.endnav .next small{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;opacity:.7;font-weight:700}
-.endnav .home{justify-self:center;background:#FFFDF8;border:2px solid #2E2A3B;border-radius:22px 28px 20px 26px;padding:12px 22px;font-size:16px}
-.endnav .next{justify-self:end;text-align:right;background:#2E2A3B;color:#FBF7EF;border-radius:26px 20px 28px 22px;padding:12px 22px;font-size:16px}
-.endnav a:hover{transform:translateY(-2px)}.endnav a:focus-visible{outline:3px solid #7A5BA8;outline-offset:3px}
-@media (max-width: 640px){.endnav .row{grid-template-columns:1fr;justify-items:stretch}.endnav .prev,.endnav .home,.endnav .next{justify-self:stretch;justify-content:center;text-align:center}.endnav .home{order:3}}
+.umchip{width:34px;height:34px;border-radius:9px;background:#00274C;color:#FFCB05;display:grid;place-items:center;font-family:'Fraunces',serif;font-weight:700;font-size:19px}
+.sim{position:relative;background:#fff;border:1.5px solid rgba(46,42,59,.15);border-radius:18px;box-shadow:0 22px 44px rgba(46,42,59,.18);overflow:hidden;font-size:13px}
+.simbar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 14px;background:#F3EEE5;border-bottom:1px solid var(--line);font-weight:700;color:var(--mute);font-size:12px}
+.simtag{background:#2E2A3B;color:#FBF7EF;border-radius:8px;padding:2px 8px;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.simbody{display:grid;grid-template-columns:1.1fr 1fr;height:300px}
+.doc{position:relative;overflow:hidden;border-right:1px solid var(--line);background:#FFFDF8}
+.docscroll{padding:12px 14px;display:flex;flex-direction:column;gap:12px;animation:docs 12s ease-in-out infinite}
+.docscroll p{line-height:1.45;color:#4A4458;font-family:'Fraunces',serif;font-size:13px;border-radius:4px;padding:2px 4px}
+.docscroll i{display:block;font-style:normal;font-family:'DM Sans',sans-serif;font-size:10.5px;font-weight:700;color:#A39886}
+@keyframes docs{0%,8%{transform:translateY(0)}30%{transform:translateY(-150px)}55%{transform:translateY(-40px)}80%,100%{transform:translateY(-110px)}}
+.docscroll p:nth-child(6){animation:hl 12s infinite}.docscroll p:nth-child(2){animation:hl2 12s infinite}.docscroll p:nth-child(1){animation:hl3 12s infinite}.docscroll p:nth-child(3),.docscroll p:nth-child(5){animation:hl4 12s infinite}
+@keyframes hl{0%,12%{background:none}16%,26%{background:rgba(233,185,73,.5)}30%,100%{background:none}}
+@keyframes hl2{0%,32%{background:none}36%,46%{background:rgba(233,185,73,.5)}50%,100%{background:none}}
+@keyframes hl3{0%,50%{background:none}54%,62%{background:rgba(233,185,73,.5)}66%,100%{background:none}}
+@keyframes hl4{0%,68%{background:none}72%,92%{background:rgba(229,154,140,.55)}96%,100%{background:none}}
+.fields{padding:12px;display:flex;flex-direction:column;gap:8px;background:#FBFAF7}
+.fh{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--violet)}
+.fd{border:1.5px solid var(--line);border-radius:10px;padding:6px 9px;display:grid;grid-template-columns:1fr auto;gap:0 6px;background:#fff;opacity:.25}
+.fd span{grid-column:1/3;font-size:10.5px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.fd b{font-size:13px}.fd em{font-style:normal;font-size:10.5px;font-weight:700;color:#8A6A10;background:#F7E3A8;border-radius:6px;padding:1px 6px;align-self:center}
+.fd.warn{border-color:#E59A8C}.fd.warn em{background:#F4C1B6;color:#8A2A1A}
+.f1{animation:fin1 12s infinite}.f2{animation:fin2 12s infinite}.f3{animation:fin3 12s infinite}.f4{animation:fin4 12s infinite}
+@keyframes fin1{0%,14%{opacity:.25}18%,96%{opacity:1}100%{opacity:.25}}
+@keyframes fin2{0%,34%{opacity:.25}38%,96%{opacity:1}100%{opacity:.25}}
+@keyframes fin3{0%,52%{opacity:.25}56%,96%{opacity:1}100%{opacity:.25}}
+@keyframes fin4{0%,70%{opacity:.25}74%,96%{opacity:1}100%{opacity:.25}}
+.ir,.ans{width:min(340px,100%);background:var(--card);border:2px solid var(--ink);border-radius:20px 16px 22px 14px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.irrow{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;font-size:14.5px;font-weight:500;background:#fff}
+.irrow button{font:inherit;font-size:12.5px;font-weight:700;border:none;background:var(--ink);color:var(--paper);border-radius:8px;padding:4px 10px}
+.ans .val{font-family:'Fraunces',serif;font-size:26px;font-weight:700;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ans em,.ans .src em{font-style:normal;font-family:'DM Sans',sans-serif;font-size:12.5px;font-weight:700;background:#F7E3A8;color:#6A5208;border-radius:8px;padding:2px 8px}
+.ans .q{font-size:15px;color:var(--red);font-weight:500}
+.ans .src{font-size:15px;line-height:1.5;color:#4A4458}
+.ans mark{background:rgba(233,185,73,.55);border-radius:3px;padding:0 2px;color:inherit}
+.warnbox{border-color:#B0333A}.warnbox .src em{background:#F4C1B6;color:#8A2A1A}
+.quote{margin:26px 0 0;padding:24px 28px;background:var(--card);border-left:5px solid #E9B949;border-radius:6px 22px 22px 6px}
+.quote p{font-family:'Fraunces',serif;font-size:26px;font-weight:700;line-height:1.3}
+.quote cite{display:block;margin-top:8px;font-style:normal;font-size:15px;color:var(--mute)}
+@media (max-width:560px){.simbody{grid-template-columns:1fr;height:auto}.doc{height:170px}.fields{border-top:1px solid var(--line)}}
+@media (prefers-reduced-motion: reduce){.docscroll,.docscroll p,.fd{animation:none !important;opacity:1}}
 </style>
-<style>#app{min-height:100vh}</style>
 </head>
 <body>
-<div id="app"></div>
-<template id="dc-template">
-
-<div style="position: relative; background: #FBF7EF; color: #2E2A3B; font-family: 'DM Sans', system-ui, sans-serif; font-size: 18px; line-height: 1.65; overflow-x: clip">
-
-<svg aria-hidden="true" style="position: absolute; width: 0; height: 0">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <defs>
 <filter id="wc" x="-25%" y="-25%" width="150%" height="150%">
 <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="3" seed="4" result="n"></feTurbulence>
@@ -173,485 +205,255 @@ html[data-part="basics"] .toc a[href="#basics"],html[data-part="research"] .toc 
 <feColorMatrix in="m" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -0.9 1.25" result="ma"></feColorMatrix>
 <feComposite in="b" in2="ma" operator="in"></feComposite>
 </filter>
-<filter id="pc" x="-10%" y="-10%" width="120%" height="120%">
-<feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="2" result="n"></feTurbulence>
-<feDisplacementMap in="SourceGraphic" in2="n" scale="2.5" xChannelSelector="R" yChannelSelector="G" result="d"></feDisplacementMap>
-<feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="1" seed="5" result="g"></feTurbulence>
-<feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2 1.6" result="ga"></feColorMatrix>
-<feComposite in="d" in2="ga" operator="in"></feComposite>
-</filter>
 <filter id="paper" x="0" y="0" width="100%" height="100%">
 <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="3" seed="11" result="n"></feTurbulence>
 <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.45  0 0 0 0 0.38  0 0 0 0 0.28  0 0 0 0.10 0"></feColorMatrix>
 </filter>
 </defs>
 </svg>
-<svg aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none"><rect width="100%" height="100%" filter="url(#paper)"></rect></svg>
+<svg class="paper" aria-hidden="true"><rect width="100%" height="100%" filter="url(#paper)"></rect></svg>
 
-<header style="position: relative; max-width: 1040px; margin: 0 auto; padding: 24px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
-<a href="index.html" style="text-decoration: none; font-family: 'Fraunces', serif; font-weight: 700; font-size: 20px">Chih-Chi (Joan) Huang</a>
-<a href="index.html#work" style="font-family: 'Caveat', cursive; font-size: 24px; font-weight: 700; min-height: 44px; display: inline-flex; align-items: center">← back to all work</a>
-</header>
-
-<nav class="tocbar" aria-label="On this page" style="position: sticky; top: 0; z-index: 5; background: rgba(251,247,239,0.72); backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2); border-bottom: 1.5px solid rgba(230,220,203,0.8)">
-<div class="toc" style="max-width: 1040px; margin: 0 auto; padding: 8px 32px; display: flex; flex-wrap: wrap; gap: 6px 10px; font-weight: 700; font-size: 15px">
-<a href="#basics" style="text-decoration: none; min-height: 44px; display: inline-flex; align-items: center">1 · The team</a>
-<a href="#research" style="text-decoration: none; min-height: 44px; display: inline-flex; align-items: center">2 · The puzzle</a>
-<a href="#decisions" style="text-decoration: none; min-height: 44px; display: inline-flex; align-items: center">3 · Cracking it</a>
-<a href="#results" style="text-decoration: none; min-height: 44px; display: inline-flex; align-items: center">4 · Decoded</a>
+<header class="bar">
+<div class="bar-row">
+<a class="back" href="index.html#work"><span aria-hidden="true">&#x2190;</span> All work</a>
+<nav class="cmenu" aria-label="In this case study">
+<a href="#problem">Problem</a>
+<a href="#summary">Summary</a>
+<a href="#decisions">Decisions</a>
+<a href="#outcome">Outcome</a>
+<a href="#learned">What I learned</a>
+</nav>
+<a class="cres" href="assets/Chihchi_Huang_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
 </div>
 <div class="lane" aria-hidden="true"><div class="progress"></div></div>
-</nav>
+</header>
 
-<section style="position: relative; padding: 40px 32px 56px; overflow-x: clip">
-<svg viewBox="0 0 1440 600" preserveAspectRatio="none" style="position: absolute; inset: 0; width: 100%; height: 100%" aria-hidden="true">
-<rect x="-40" y="0" width="1520" height="600" fill="#EFEAF7"></rect>
-<path class="drift-b" d="M-40 380 C 300 350, 700 400, 1060 365 S 1400 380, 1480 370 L 1480 470 C 1100 490, 700 455, 300 485 S 0 470, -40 475 Z" fill="#B7A6DB" filter="url(#wc)" style="opacity: 0.6"></path>
-</svg>
-<div style="position: relative; max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center">
-<svg viewBox="0 0 400 210" style="position: relative; width: 100%; max-width: 520px; height: auto; display: block; margin: 0 auto" role="img" aria-label="Watercolor illustration of stacked documents under a magnifying glass">
-<ellipse cx="200" cy="108" rx="170" ry="90" fill="#B7A6DB" filter="url(#wc)" style="opacity: 0.5"></ellipse>
-<g filter="url(#pc)" style="stroke: #2E2A3B; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round">
-<rect x="118" y="46" width="120" height="140" rx="6" fill="#FFFDF8" transform="rotate(-6 178 116)"></rect>
-<rect x="138" y="38" width="120" height="140" rx="6" fill="#FFFDF8"></rect>
-<path d="M156 70 H 240 M156 92 H 228 M156 114 H 236 M156 136 H 214" fill="none"></path>
-<circle class="mag" cx="268" cy="130" r="34" fill="none"></circle>
-<path class="mag" d="M292 154 L 322 184" fill="none" style="stroke-width: 5"></path>
-</g>
-<path class="hl" d="M154 92 H 230" stroke="#E9B949" filter="url(#wc)" style="stroke-width: 12; opacity: 0.7"></path>
-<path class="hl" d="M154 136 H 216" stroke="#E9B949" filter="url(#wc)" style="stroke-width: 12; opacity: 0.7"></path>
-</svg>
+<main class="wrap">
 
-<p style="position: relative; margin: 0 auto; font-size: 14px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5A4790">Case study · U-M Office of the VP for Research</p>
-<h1 style="position: relative; margin: 0 auto; font-family: 'Fraunces', serif; font-weight: 700; font-size: 56px; line-height: 1.08; letter-spacing: -0.015em; max-width: 860px">Turning 30-page funding calls into setup-ready data</h1>
-<p style="position: relative; margin: 0 auto; font-size: 21px; color: #4A4458; max-width: 720px">An AI assistant that reads a funding call and fills in what the research office needs, with every answer tied to its source, so staff check instead of hunt.</p>
-<dl class="hfacts">
-<div><dt>My role</dt><dd>Product Manager</dd></div>
-<div><dt>Team</dt><dd>4 · <a href="#basics">see who</a></dd></div>
-<div><dt>Timeline</dt><dd>Fall 2026 · about 2 months</dd></div>
-<div><dt>Tools</dt><dd>Figma · Notion · U-M GPT</dd></div>
-</dl>
-
+<section id="problem" class="hero">
+<div>
+<div class="org">
+<span class="umchip">M</span>
+<span class="meta">U-M Office of the VP for Research · Product Manager · team&#xA0;of&#xA0;4 · 2&#xA0;months · fall&#xA0;2026</span>
+</div>
+<h1 style="font-size:clamp(34px,4.2vw,48px)">From a 30&#x2011;page funding call to ready&#x2011;to&#x2011;paste fields</h1>
+<p class="problem">Research staff read every funding call by hand to fill in InfoReady, and <b>one missed rule goes out to the whole campus.</b></p>
+</div>
+<div class="hook">
+<svg class="blob" viewBox="0 0 600 400" preserveAspectRatio="none" aria-hidden="true"><path d="M30 60 C 160 10, 420 30, 570 50 C 590 170, 585 300, 560 370 C 400 395, 180 390, 40 372 C 10 260, 12 150, 30 60 Z" fill="#DCD3F0" filter="url(#wc)" style="opacity:.9"></path></svg>
+<div class="sim" aria-label="Looping simulation: the tool reads a made-up funding call and fills each field, pointing to the page it came from.">
+<div class="simbar"><span>horizon-early-career-2027.pdf · 30 pages</span><span class="simtag">Simulation</span></div>
+<div class="simbody">
+<div class="doc"><div class="docscroll">
+<p><i>p. 3</i>Each award provides up to $150,000 over two years.</p>
+<p><i>p. 7</i>Applicants must hold a tenure-track appointment and be within five years of their first faculty position.</p>
+<p><i>p. 12</i>Each institution may submit no more than two applications.</p>
+<p><i>p. 19</i>Proposals are scored on significance, approach, and potential.</p>
+<p><i>p. 28</i>FAQ: Institutions with more than one campus may submit one application per campus.</p>
+<p><i>p. 30</i>Full proposals are due March 3, 2027, at 5:00 p.m. Eastern Time.</p>
+</div></div>
+<div class="fields">
+<p class="fh">InfoReady fields</p>
+<div class="fd f1"><span>Sponsor deadline</span><b>Mar 3, 2027 · 5 p.m. ET</b><em>p. 30</em></div>
+<div class="fd f2"><span>Eligibility</span><b>Tenure-track, within 5 yrs</b><em>p. 7</em></div>
+<div class="fd f3"><span>Award</span><b>Up to $150,000</b><em>p. 3</em></div>
+<div class="fd f4 warn"><span>Institutional limit</span><b>2 or 1 per campus?</b><em>check p. 12 · p. 28</em></div>
+</div>
+</div>
+</div>
+<p class="hookcap">A made-up funding call. The real tool and documents are under NDA.</p>
 </div>
 </section>
 
-<section style="position: relative; max-width: 1040px; margin: 0 auto; padding: 56px 32px 8px; display: flex; flex-direction: column; align-items: center; gap: 20px; text-align: center">
-<div class="stars" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 40 40"><circle cx="17" cy="17" r="10" fill="#E9F0F8" stroke="#2E2A3B" filter="url(#pc)" style="stroke-width: 2.5"></circle><path d="M24 24 L 35 35" stroke="#2E2A3B" filter="url(#pc)" style="stroke-width: 4; stroke-linecap: round"></path></svg><svg width="40" height="40" viewBox="0 0 40 40" style="margin-top: -8px"><circle cx="17" cy="17" r="10" fill="#E9F0F8" stroke="#2E2A3B" filter="url(#pc)" style="stroke-width: 2.5"></circle><path d="M24 24 L 35 35" stroke="#2E2A3B" filter="url(#pc)" style="stroke-width: 4; stroke-linecap: round"></path></svg><svg width="30" height="30" viewBox="0 0 40 40"><circle cx="17" cy="17" r="10" fill="#E9F0F8" stroke="#2E2A3B" filter="url(#pc)" style="stroke-width: 2.5"></circle><path d="M24 24 L 35 35" stroke="#2E2A3B" filter="url(#pc)" style="stroke-width: 4; stroke-linecap: round"></path></svg></div>
-<h2 style="margin: 0; font-family: 'Fraunces', serif; font-weight: 700; font-size: 36px">Let's break my process down:</h2>
-<div style="width: 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 18px">
-<a href="#basics" class="tile"><span class="tile-num" style="color: #5A4790" aria-hidden="true">01</span><span style="position: relative; font-family: 'Fraunces', serif; font-weight: 700; font-size: 22px">the team:</span><span style="position: relative; color: #4A4458">the project · role, team, timeline, tools</span></a>
-<a href="#research" class="tile"><span class="tile-num" style="color: #5A4790" aria-hidden="true">02</span><span style="position: relative; font-family: 'Fraunces', serif; font-weight: 700; font-size: 22px">the puzzle:</span><span style="position: relative; color: #4A4458">problem &amp; research · users, problem, methods, insights</span></a>
-<a href="#decisions" class="tile"><span class="tile-num" style="color: #5A4790" aria-hidden="true">03</span><span style="position: relative; font-family: 'Fraunces', serif; font-weight: 700; font-size: 22px">cracking it:</span><span style="position: relative; color: #4A4458">decisions &amp; pivot · what changed, and why</span></a>
-<a href="#results" class="tile"><span class="tile-num" style="color: #5A4790" aria-hidden="true">04</span><span style="position: relative; font-family: 'Fraunces', serif; font-weight: 700; font-size: 22px">decoded:</span><span style="position: relative; color: #4A4458">solution &amp; results · what we built, what happened</span></a>
-</div>
-</section>
-
-<section class="chapter" style="--tint: #FBEFE6; position: relative; max-width: 1040px; margin: 0 auto; padding: 48px 32px; display: flex; flex-direction: column; gap: 22px">
-<div id="basics" class="chap-open">
-<svg class="bloom" viewBox="0 0 260 220" aria-hidden="true"><ellipse cx="130" cy="110" rx="115" ry="92" fill="#E59A8C" filter="url(#wc)" style="opacity: 0.55"></ellipse></svg>
-<span class="chap-num" style="color: #A04A2E">01</span>
-<div style="position: relative; display: flex; flex-direction: column; gap: 6px">
-<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #A04A2E">Part 1 of 4 · The project</p>
-<h2 style="margin: 0; font-family: 'Fraunces', serif; font-weight: 700; font-size: 38px; line-height: 1.1">The team</h2>
-<p style="margin: 0; font-family: 'Caveat', cursive; font-size: 26px; font-weight: 700; color: #4A4458">Who, when, and what I owned</p>
-</div>
-</div>
-<div style="display: flex; flex-wrap: wrap; gap: 28px">
-<div style="flex: 999 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
-<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5A5468">My role · Product Manager</p>
-<p style="margin: 0">I owned the "what" and the "why": I ran the user interviews, wrote the PRD and planned the roadmap. Specifically, I:</p>
-<ul style="margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 6px">
-<li>Wrote our interview questions, then mapped how a funding call becomes a competition today from the client's answers</li>
-<li>Asked the client for hands-on access to InfoReady, and logged every field and its limits</li>
-<li>Wrote the PRD: users, essential fields, the four-screen flow, and success metrics</li>
-<li>Planned the roadmap, starting with the most painful step</li>
+<section id="summary" class="block" style="padding-top:20px" aria-label="Summary">
+<div class="sum rv">
+<div>
+<p class="kick">My role</p>
+<ul>
+<li><b>Mapped</b> how a funding call becomes a competition today</li>
+<li><b>Asked for</b> hands-on InfoReady access and logged every field</li>
+<li><b>Wrote</b> the PRD and the roadmap</li>
 </ul>
 </div>
-<div style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
-<div class="rv" style="background: #FFFDF8; border: 1.5px solid #E6DCCB; border-radius: 22px 18px 24px 16px; padding: 22px 24px"><p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5A5468">Team</p><ul class="team"><sc-for list="{{team}}" as="m" hint-placeholder-count="4"><li><sc-if value="{{m.linked}}" hint-placeholder-val="{{ false }}"><a href="{{m.url}}" target="_blank" rel="noopener">{{m.name}}</a></sc-if><sc-if value="{{m.plain}}" hint-placeholder-val="{{ true }}"><b>{{m.name}}</b></sc-if><span>{{m.role}}</span></li></sc-for></ul></div>
-<div class="rv" style="background: #FFFDF8; border: 1.5px solid #E6DCCB; border-radius: 22px 18px 24px 16px; padding: 22px 24px"><p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5A5468">Timeline</p><p style="margin: 4px 0 0">Fall 2026 · about 2 months</p></div>
-<div class="rv" style="background: #FFFDF8; border: 1.5px solid #E6DCCB; border-radius: 22px 18px 24px 16px; padding: 22px 24px"><p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5A5468">Tools</p><p style="margin: 4px 0 0">Figma (prototype, flowcharts) · Notion (project management) · U-M GPT</p></div>
+<div>
+<p class="kick">Decisions I drove</p>
+<ul>
+<li><b>Built</b> beside InfoReady, not inside it</li>
+<li><b>Tied</b> every value to its source page</li>
+<li><b>Flagged</b> conflicting rules instead of guessing</li>
+</ul>
+</div>
+<div>
+<p class="kick">Outcome</p>
+<p class="big">97.4%</p>
+<p style="font-size:16px;margin-top:6px">of fields correct on 7 real calls, against a 90% goal. Daily users haven&#x2019;t tried it yet.</p>
 </div>
 </div>
+<p class="readtime">About a 3-minute read.</p>
 </section>
 
-<nav class="cstrip" aria-label="Story progress">
-<p class="tease">Four of us, and a research office buried in long funding calls. What exactly was slowing them down?</p>
-<div class="tiles"><a href="#basics" class="st done"><span aria-hidden="true">&#x2713;</span> 1 · The team</a><a href="#research" class="st next"><span class="up">Up next</span> 2 · The puzzle</a><span class="st">3 · Cracking it</span><span class="st">4 · Decoded</span></div>
-</nav>
-<section class="chapter" style="--tint: #F1ECF8; position: relative; max-width: 1040px; margin: 0 auto; padding: 48px 32px; display: flex; flex-direction: column; gap: 22px">
-<div id="research" class="chap-open">
-<svg class="bloom" viewBox="0 0 260 220" aria-hidden="true"><ellipse cx="130" cy="110" rx="115" ry="92" fill="#B7A6DB" filter="url(#wc)" style="opacity: 0.55"></ellipse></svg>
-<span class="chap-num" style="color: #5A4790">02</span>
-<div style="position: relative; display: flex; flex-direction: column; gap: 6px">
-<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #5A4790">Part 2 of 4 · Problem &amp; research</p>
-<h2 style="margin: 0; font-family: 'Fraunces', serif; font-weight: 700; font-size: 38px; line-height: 1.1">The puzzle</h2>
-<p style="margin: 0; font-family: 'Caveat', cursive; font-size: 26px; font-weight: 700; color: #4A4458">What was really broken?</p>
+<section id="decisions" class="block">
+<div class="shead"><h2>Three calls I made</h2><span class="meta">Drag each slider to compare before and after.</span></div>
+
+<article class="dec rv">
+<div>
+<p class="num">DECISION 01</p>
+<h3>Built beside InfoReady, not inside it</h3>
+<p class="why">We planned to build into InfoReady so staff never leave it. IT policy doesn&#x2019;t let students build into university systems, and there&#x2019;s no API. So I asked for hands-on access, logged every field and its limits, and we laid out our output in InfoReady&#x2019;s exact order with one-click copy.</p>
+<p class="trade"><b>Trade-off:</b> staff still copy between two windows, and there may be problems a real integration would show.</p>
+</div>
+<div>
+<div class="cmp" data-cmp>
+<div class="side before">
+<span class="tag">Plan A</span>
+<div class="target wide">
+<p class="kick" style="color:var(--red)">Inside InfoReady</p>
+<p class="who">A plug-in that fills the form for staff</p>
+<div class="chips"><span>No API</span><span>IT policy: no student builds</span></div>
+<p style="font-size:15px;color:var(--mute)">&#x1F512; Blocked before we started.</p>
 </div>
 </div>
-<div style="display: flex; flex-wrap: wrap; gap: 36px; align-items: center">
-<div style="flex: 999 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
-<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5A5468">Target user</p>
-<p style="margin: 0">The research office staff who set up internal competitions for limited-submission funding calls.</p>
-<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5A5468">Problem statement</p>
-<p style="margin: 0; font-family: 'Fraunces', serif; font-size: 22px; line-height: 1.4">Staff read every long, dense funding call by hand and map its rules into the right fields in InfoReady, their competition platform. The rules hide in different places in each document, and one missed limit goes out to the whole campus.</p>
-</div>
-<div style="flex: 1 1 280px; display: flex; justify-content: center">
-<svg viewBox="0 0 320 300" style="width: 100%; max-width: 340px; height: auto" role="img" aria-label="Illustration of a tall stack of paper with one highlighted line buried in the middle">
-<ellipse cx="160" cy="160" rx="150" ry="120" fill="#E59A8C" filter="url(#wc)" style="opacity: 0.4"></ellipse>
-<g filter="url(#pc)" style="stroke: #2E2A3B; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round">
-<rect x="70" y="70" width="170" height="200" rx="6" fill="#FFFDF8" transform="rotate(-7 155 170)"></rect>
-<rect x="80" y="60" width="170" height="200" rx="6" fill="#FFFDF8" transform="rotate(4 165 160)"></rect>
-<rect x="76" y="50" width="170" height="200" rx="6" fill="#FFFDF8"></rect>
-<path d="M96 80 H 226 M96 98 H 214 M96 116 H 222 M96 134 H 200 M96 152 H 226 M96 170 H 210 M96 188 H 220 M96 206 H 190 M96 224 H 216" fill="none" style="stroke-width: 1.6"></path>
-</g>
-<path d="M94 170 H 212" stroke="#E9B949" filter="url(#wc)" style="stroke-width: 13; opacity: 0.8"></path>
-<text x="226" y="40" style="font-family: 'Caveat', cursive; font-size: 24px; fill: #5A5468">30 pages…</text>
-<text x="316" y="292" text-anchor="end" style="font-family: 'Caveat', cursive; font-size: 22px; fill: #5A5468">the one rule you need</text>
-</svg>
+<div class="side after">
+<span class="tag">What we built</span>
+<div class="ir">
+<p class="kick" style="color:var(--green)">Same order as InfoReady</p>
+<div class="irrow"><span>1 · Sponsor deadline</span><button tabindex="-1">Copy</button></div>
+<div class="irrow"><span>2 · Eligibility</span><button tabindex="-1">Copy</button></div>
+<div class="irrow"><span>3 · Award amount</span><button tabindex="-1">Copy</button></div>
+<div class="irrow"><span>4 · Institutional limit</span><button tabindex="-1">Copy</button></div>
+<p style="font-size:14px;color:var(--mute)">One click per field, pasted straight into InfoReady.</p>
 </div>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px">
-<div class="rv" style="background: #FFFDF8; border: 1.5px solid #E6DCCB; border-radius: 22px 18px 24px 16px; padding: 22px 24px"><p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5A5468">Product outcome we aimed for</p><p style="margin: 6px 0 0">Get every key field from a funding call in one step, each tied to its source, with at least 90% accuracy and zero missed critical rules.</p></div>
-<div class="rv" style="background: #FFFDF8; border: 1.5px solid #E6DCCB; border-radius: 22px 18px 24px 16px; padding: 22px 24px"><p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5A5468">Business outcome we aimed for</p><p style="margin: 6px 0 0">Show the office, within the pilot, that university-approved AI can make setup faster and more consistent, and leave behind assets staff can maintain without engineers.</p></div>
+<input type="range" min="0" max="100" value="50" aria-label="Compare plan A with what we built">
+<div class="handle" aria-hidden="true"><span>&#x2194;</span></div>
 </div>
-<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5A5468">How we researched</p>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px">
-<div class="rv" style="background: #FFFDF8; border: 1.5px solid #E6DCCB; border-radius: 22px 18px 24px 16px; padding: 22px 24px"><p style="margin: 0; font-family: 'Fraunces', serif; font-weight: 700; font-size: 34px">3</p><p style="margin: 0">client staff answered our question list in one structured session</p></div>
-<div class="rv" style="background: #FFFDF8; border: 1.5px solid #E6DCCB; border-radius: 22px 18px 24px 16px; padding: 22px 24px"><p style="margin: 0; font-family: 'Fraunces', serif; font-weight: 700; font-size: 34px">1</p><p style="margin: 0">hands-on walkthrough of the client's competition system</p></div>
-<div class="rv" style="background: #FFFDF8; border: 1.5px solid #E6DCCB; border-radius: 22px 18px 24px 16px; padding: 22px 24px"><p style="margin: 0; font-family: 'Fraunces', serif; font-weight: 700; font-size: 34px">7</p><p style="margin: 0">real, public funding calls as our test set</p></div>
+<p class="hint">Illustrations. Our real screens are under NDA.</p>
 </div>
-<p style="margin: 0; font-size: 16px; color: #4A4458">No competitive analysis: this is an internal tool for one office, so the comparison that mattered was against today's manual process.</p>
-<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5A5468">Key insights</p>
-<ol style="margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 8px">
-<li><strong>The pain is translation, not search.</strong> Finding funding calls was fine. Turning one into a competition was slow and risky.</li>
-<li><strong>Trust needs a source.</strong> Staff would only rely on an answer they could check against the original text in seconds.</li>
-<li><strong>The system has no door.</strong> No API meant any tool had to fit around the system, not inside it.</li>
-</ol>
-<p style="margin: 0; font-size: 15px; color: #5A5468">Our interview notes, flowcharts and wireframes are covered by an NDA, so they are not shown here.</p>
-<div class="thread">
-<p class="tk">What we had to solve</p>
-<p style="margin: 0; font-family: 'Fraunces', serif; font-size: 26px; font-weight: 700">Four notes we pinned to the wall</p>
-<div class="tnotes">
-<div class="tnote"><span class="tnum">1</span><span>Staff find each call on a sponsor's site or in an email, download the criteria, then read every page to map it into the right InfoReady fields.</span></div>
-<div class="tnote"><span class="tnum">2</span><span>Without a source, staff can't trust an AI answer.</span></div>
-<div class="tnote"><span class="tnum">3</span><span>No API, no internal data, and no view of their system.</span></div>
-<div class="tnote"><span class="tnum">4</span><span>Will the staff who use it every day find it helpful?</span></div>
-</div></div>
+</article>
+
+<article class="dec rv">
+<div>
+<p class="num">DECISION 02</p>
+<h3>Tied every value to its source</h3>
+<p class="why">In interviews, staff said they&#x2019;d only trust an answer they could check against the original text in seconds. So every value shows the page it came from and highlights the sentence.</p>
+<p class="trade"><b>Trade-off:</b> more work per field for the AI and for us, in exchange for answers staff will actually use.</p>
+</div>
+<div>
+<div class="cmp" data-cmp>
+<div class="side before">
+<span class="tag">AI answer alone</span>
+<div class="ans">
+<p class="kick">Sponsor deadline</p>
+<p class="val">March 3, 2027</p>
+<p class="q">Where did this come from? Staff reread all 30 pages to check.</p>
+</div>
+</div>
+<div class="side after">
+<span class="tag">What we built</span>
+<div class="ans">
+<p class="kick">Sponsor deadline</p>
+<p class="val">March 3, 2027 <em>p. 30</em></p>
+<p class="src">&#x201C;Full proposals are due <mark>March 3, 2027, at 5:00 p.m.</mark> Eastern Time.&#x201D;</p>
+</div>
+</div>
+<input type="range" min="0" max="100" value="50" aria-label="Compare an answer without a source with an answer that cites its page">
+<div class="handle" aria-hidden="true"><span>&#x2194;</span></div>
+</div>
+</div>
+</article>
+
+<article class="dec rv">
+<div>
+<p class="num">DECISION 03</p>
+<h3>Flagged conflicts instead of guessing</h3>
+<p class="why">Funding calls often state a rule one way in the overview and another in the FAQ. One wrong limit goes out to the whole campus, so when two pages disagree, the tool shows both and asks a person to decide.</p>
+<p class="trade"><b>Trade-off:</b> some fields stay blank until a person decides, instead of looking finished.</p>
+</div>
+<div>
+<div class="cmp" data-cmp>
+<div class="side before">
+<span class="tag">Confident guess</span>
+<div class="ans">
+<p class="kick">Institutional limit</p>
+<p class="val">2 per institution</p>
+<p class="q">Looks done. The FAQ on page 28 says otherwise.</p>
+</div>
+</div>
+<div class="side after">
+<span class="tag">What we built</span>
+<div class="ans warnbox">
+<p class="kick" style="color:var(--red)">&#x26A0; Institutional limit · check</p>
+<p class="src"><em>p. 12</em> No more than two applications per institution.</p>
+<p class="src"><em>p. 28</em> One application per campus.</p>
+<p style="font-size:14px;font-weight:700">A person decides.</p>
+</div>
+</div>
+<input type="range" min="0" max="100" value="50" aria-label="Compare a confident guess with a flagged conflict">
+<div class="handle" aria-hidden="true"><span>&#x2194;</span></div>
+</div>
+</div>
+</article>
+<p class="rv" style="font-size:16px;color:var(--mute)"><b style="color:var(--ink)">Also decided:</b> start with one step, not the whole workflow. The office named turning funding calls into competitions as its top pain, so the roadmap starts there.</p>
 </section>
 
-<nav class="cstrip" aria-label="Story progress">
-<p class="tease">We knew the pain. But no API, no internal data, no view of their system. How do you build for that?</p>
-<div class="tiles"><a href="#basics" class="st done"><span aria-hidden="true">&#x2713;</span> 1 · The team</a><a href="#research" class="st done"><span aria-hidden="true">&#x2713;</span> 2 · The puzzle</a><a href="#decisions" class="st next"><span class="up">Up next</span> 3 · Cracking it</a><span class="st">4 · Decoded</span></div>
-</nav>
-<section class="chapter" style="--tint: #EAF1F8; position: relative; max-width: 1040px; margin: 0 auto; padding: 48px 32px; display: flex; flex-direction: column; gap: 22px">
-<div id="decisions" class="chap-open">
-<svg class="bloom" viewBox="0 0 260 220" aria-hidden="true"><ellipse cx="130" cy="110" rx="115" ry="92" fill="#8FB3D9" filter="url(#wc)" style="opacity: 0.55"></ellipse></svg>
-<span class="chap-num" style="color: #2A5F8F">03</span>
-<div style="position: relative; display: flex; flex-direction: column; gap: 6px">
-<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #2A5F8F">Part 3 of 4 · Decisions &amp; pivot</p>
-<h2 style="margin: 0; font-family: 'Fraunces', serif; font-weight: 700; font-size: 38px; line-height: 1.1">Cracking it</h2>
-<p style="margin: 0; font-family: 'Caveat', cursive; font-size: 26px; font-weight: 700; color: #4A4458">What changed our plan?</p>
+<section id="outcome" class="block">
+<div class="shead"><h2>What happened</h2></div>
+<div class="stats rv">
+<div class="stat"><b>97.4%</b><span>of fields correct, 38 of 39 on 7 real calls, against a 90% goal</span></div>
+<div class="stat"><b>~$0.02</b><span>in AI cost per funding call</span></div>
+<div class="stat open"><b>0</b><span>daily users have tried it yet. That&#x2019;s the next test.</span></div>
 </div>
-</div>
-<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5A5468">The pivot</p>
-<div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: stretch">
-<div class="rv" style="flex: 1 1 260px; background: #FFFDF8; border: 1.5px solid #E6DCCB; border-radius: 22px 18px 24px 16px; padding: 22px 24px"><p style="margin: 0; font-family: 'Caveat', cursive; font-size: 24px; font-weight: 700; color: #A04A2E">plan A</p><p style="margin: 4px 0 0">Build the tool <strong>into</strong> the existing competition system, so staff never leave it.</p></div>
-<div style="flex: 0 0 auto; display: flex; align-items: center; font-family: 'Caveat', cursive; font-size: 26px; font-weight: 700">→</div>
-<div class="rv" style="flex: 1 1 260px; background: #FFFDF8; border: 1.5px solid #E6DCCB; border-radius: 22px 18px 24px 16px; padding: 22px 24px"><p style="margin: 0; font-family: 'Caveat', cursive; font-size: 24px; font-weight: 700; color: #5A5468">what changed</p><p style="margin: 4px 0 0">The office's IT policy does not let students build into its systems.</p></div>
-<div style="flex: 0 0 auto; display: flex; align-items: center; font-family: 'Caveat', cursive; font-size: 26px; font-weight: 700">→</div>
-<div class="rv" style="flex: 1 1 260px; background: #FFFDF8; border: 1.5px solid #E6DCCB; border-radius: 22px 18px 24px 16px; padding: 22px 24px"><p style="margin: 0; font-family: 'Caveat', cursive; font-size: 24px; font-weight: 700; color: #2F6B45">plan B</p><p style="margin: 4px 0 0">A standalone tool whose output follows the system's exact field order, with one-click copy for each field.</p></div>
-</div>
-<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5A5468">Working around the constraints · tap a card</p>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; margin-top: 6px">
-<sc-for list="{{cards}}" as="c" hint-placeholder-count="3">
-<button type="button" class="flip" onClick="{{c.toggle}}" aria-expanded="{{c.expanded}}" style="position: relative; text-align: left; font: inherit; color: #2E2A3B; background: none; border: none; padding: 30px 26px; min-height: 280px; cursor: pointer; display: flex; flex-direction: column; gap: 10px">
-<svg viewBox="0 0 300 280" preserveAspectRatio="none" style="position: absolute; inset: 0; width: 100%; height: 100%" aria-hidden="true"><path d="M14 22 C 100 8, 200 16, 286 12 C 294 100, 290 190, 284 266 C 190 274, 100 270, 18 268 C 8 180, 10 100, 14 22 Z" fill="{{c.fill}}" stroke="#2E2A3B" filter="url(#pc)" style="stroke-width: 2; opacity: {{c.op}}"></path></svg>
-<sc-if value="{{c.front}}" hint-placeholder-val="{{ true }}">
-<span style="position: relative; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5A5468">What we wanted</span>
-<span style="position: relative; font-family: 'Fraunces', serif; font-size: 26px; font-weight: 700; line-height: 1.2">{{c.want}}</span>
-<span style="position: relative; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #A04A2E; margin-top: 8px">What we got</span>
-<span style="position: relative; font-family: 'Fraunces', serif; font-size: 22px; line-height: 1.25; text-decoration: line-through; text-decoration-color: #D9705E; text-decoration-thickness: 3px">{{c.got}}</span>
-<span style="position: relative; font-family: 'Caveat', cursive; font-size: 23px; font-weight: 700; margin-top: auto">so what did we do? →</span>
-</sc-if>
-<sc-if value="{{c.back}}" hint-placeholder-val="{{ false }}">
-<span class="pop" style="position: relative; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #2F6B45">Our workaround</span>
-<span class="pop" style="position: relative; font-family: 'Fraunces', serif; font-size: 21px; line-height: 1.35">{{c.fix}}</span>
-<span style="position: relative; font-family: 'Caveat', cursive; font-size: 23px; font-weight: 700; margin-top: auto">← flip back</span>
-</sc-if>
-</button>
-</sc-for>
-</div>
-<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5A5468">Key decisions and the evidence behind them</p>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px">
-<div class="rv" style="background: #FFFDF8; border: 1.5px solid #E6DCCB; border-radius: 22px 18px 24px 16px; padding: 22px 24px"><p style="margin: 0; font-weight: 700">AI drafts, a person approves</p><p style="margin: 6px 0 0; color: #4A4458">Evidence: in interviews, one wrong limit goes out to the whole campus. Staff must stay in control of every value.</p></div>
-<div class="rv" style="background: #FFFDF8; border: 1.5px solid #E6DCCB; border-radius: 22px 18px 24px 16px; padding: 22px 24px"><p style="margin: 0; font-weight: 700">Every value shows its source</p><p style="margin: 6px 0 0; color: #4A4458">Evidence: staff said they would only trust an answer they could check against the original text.</p></div>
-<div class="rv" style="background: #FFFDF8; border: 1.5px solid #E6DCCB; border-radius: 22px 18px 24px 16px; padding: 22px 24px"><p style="margin: 0; font-weight: 700">Flag conflicts instead of guessing</p><p style="margin: 6px 0 0; color: #4A4458">Evidence: funding calls often state a rule one way on the overview and another way in the FAQ.</p></div>
-<div class="rv" style="background: #FFFDF8; border: 1.5px solid #E6DCCB; border-radius: 22px 18px 24px 16px; padding: 22px 24px"><p style="margin: 0; font-weight: 700">Start with one step, not the whole workflow</p><p style="margin: 6px 0 0; color: #4A4458">Evidence: the office named translating funding calls as its top priority.</p></div>
-</div>
-<div class="thread">
-<p class="tk">Back to the notes</p>
-<p style="margin: 0; font-family: 'Fraunces', serif; font-size: 26px; font-weight: 700">How each decision answers them</p>
-<div class="tnotes">
-<div class="tnote"><span class="tnum">1</span><span><span class="arrow">answers note 1 &#x2192;</span>Drop in the downloaded criteria. AI maps the content to InfoReady’s fields, in InfoReady’s order, ready to copy with one click.</span></div>
-<div class="tnote"><span class="tnum">2</span><span><span class="arrow">answers note 2 &#x2192;</span>Every value cites its source page. When rules conflict, the tool flags them for a person instead of guessing.</span></div>
-<div class="tnote"><span class="tnum">3</span><span><span class="arrow">answers note 3 &#x2192;</span>We got hands-on access, logged every field and its limits, and tested on public funding calls.</span></div>
-<div class="tnote"><span class="tnum">4</span><span><span class="arrow">answers note 4 &#x2192;</span>Only daily use can answer this one.</span></div>
-</div></div>
+<blockquote class="quote rv"><p>&#x201C;The best student team we&#x2019;ve ever worked with.&#x201D;</p><cite>Research Development team, U-M Office of the VP for Research</cite></blockquote>
 </section>
 
-<nav class="cstrip" aria-label="Story progress">
-<p class="tease">A tool staff could trust, on paper. Would it hold up on real funding calls?</p>
-<div class="tiles"><a href="#basics" class="st done"><span aria-hidden="true">&#x2713;</span> 1 · The team</a><a href="#research" class="st done"><span aria-hidden="true">&#x2713;</span> 2 · The puzzle</a><a href="#decisions" class="st done"><span aria-hidden="true">&#x2713;</span> 3 · Cracking it</a><a href="#results" class="st next"><span class="up">Up next</span> 4 · Decoded</a></div>
-</nav>
-<section class="chapter" style="--tint: #EAF4EC; position: relative; max-width: 1040px; margin: 0 auto; padding: 48px 32px; display: flex; flex-direction: column; gap: 22px">
-<div id="results" class="chap-open">
-<svg class="bloom" viewBox="0 0 260 220" aria-hidden="true"><ellipse cx="130" cy="110" rx="115" ry="92" fill="#9CC3A5" filter="url(#wc)" style="opacity: 0.55"></ellipse></svg>
-<span class="chap-num" style="color: #2F6B45">04</span>
-<div style="position: relative; display: flex; flex-direction: column; gap: 6px">
-<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #2F6B45">Part 4 of 4 · Solution &amp; results</p>
-<h2 style="margin: 0; font-family: 'Fraunces', serif; font-weight: 700; font-size: 38px; line-height: 1.1">Decoded</h2>
-<p style="margin: 0; font-family: 'Caveat', cursive; font-size: 26px; font-weight: 700; color: #4A4458">Did it work?</p>
+<section id="learned" class="block">
+<div class="shead"><h2>What I learned</h2></div>
+<div class="refl rv">
+<div><h3>Ask for access instead of guessing</h3><p>Logging every real InfoReady field let the AI fill answers that actually fit, not answers that only looked right.</p></div>
+<div><h3>A workaround still needs its users</h3><p>Next time, I&#x2019;d bring in IT from day one and put the tool in front of daily users early.</p></div>
 </div>
-</div>
-<div class="thread">
-<p class="tk">The four notes, one last time</p>
-<p style="margin: 0; font-family: 'Fraunces', serif; font-size: 26px; font-weight: 700">Did we solve them?</p>
-<div class="tnotes">
-<div class="tnote"><span class="tnum">1</span><span><b style="display: block; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; color: #2F6B45">Solved</b>97.4% of fields correct (38 of 39) on 7 real calls, against a 90% goal.</span><svg class="tcheck" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13"></circle><path d="M8 15.5 L 13 20.5 L 22.5 9.5"></path></svg><span class="sr"></span></div>
-<div class="tnote"><span class="tnum">2</span><span><b style="display: block; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; color: #2F6B45">Solved</b>Every value cites its source page, so staff can check any answer in seconds.</span><svg class="tcheck" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13"></circle><path d="M8 15.5 L 13 20.5 L 22.5 9.5"></path></svg><span class="sr"></span></div>
-<div class="tnote"><span class="tnum">3</span><span><b style="display: block; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; color: #2F6B45">Solved</b>No system integration needed. The office manager said the interface and the flow were exactly what they had expected.</span><svg class="tcheck" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13"></circle><path d="M8 15.5 L 13 20.5 L 22.5 9.5"></path></svg><span class="sr"></span></div>
-<div class="tnote open"><span class="tnum">4</span><span><b style="display: block; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; color: #B0573F">Still open</b>The staff who will use it daily have not tried it yet.</span><svg class="tcheck" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13"></circle></svg><span class="sr"></span></div>
-</div></div>
-
-<p style="margin: 0; max-width: 760px">Our working demo is under NDA, so here is a hands-on simulation with a made-up funding call. First, try it the old way.</p>
-<div class="osim" data-mode="{{oMode}}" style="position: relative; padding: 26px; display: flex; flex-direction: column; gap: 16px">
-<svg viewBox="0 0 1000 520" preserveAspectRatio="none" style="position: absolute; inset: 0; width: 100%; height: 100%" aria-hidden="true"><path d="M12 30 C 300 8, 700 22, 988 14 C 996 200, 994 380, 984 506 C 700 516, 300 512, 16 508 C 6 360, 8 180, 12 30 Z" fill="#CFE0F0" filter="url(#wc)" style="opacity: 0.7"></path></svg>
-<div style="position: relative; display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; justify-content: space-between">
-<div style="display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1 1 320px">
-<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #2A5F8F">{{oKicker}}</p>
-<p style="margin: 0; font-family: 'Fraunces', serif; font-size: 22px; font-weight: 700; line-height: 1.25">{{oTitle}}</p>
-</div>
-<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap">
-<sc-if value="{{oShowTimer}}" hint-placeholder-val="{{ true }}"><span aria-live="off" style="font-family: 'Fraunces', serif; font-size: 26px; font-weight: 700; min-width: 86px; text-align: right; font-variant-numeric: tabular-nums">&#x23F1; {{oClock}}s</span></sc-if>
-<sc-if value="{{oCanStart}}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{oStart}}" class="obtn dark">Start the clock</button></sc-if>
-<sc-if value="{{oRunning}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{oGiveUp}}" class="obtn">I give up</button></sc-if>
-<sc-if value="{{oShowTool}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{oUseTool}}" class="obtn dark">Now use our tool &#x2192;</button></sc-if>
-<sc-if value="{{oInTool}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{oReset}}" class="obtn">Try again</button></sc-if>
-</div>
-</div>
-<sc-if value="{{oShowScore}}" hint-placeholder-val="{{ false }}">
-<div class="pop" style="position: relative; display: grid; grid-template-columns: auto 1fr auto; gap: 6px 12px; align-items: center; background: #FFFDF8; border-radius: 14px; padding: 12px 16px; font-weight: 700">
-<span>By hand</span><span class="obar"><i style="width: 100%; background: #E59A8C"></i></span><span style="font-variant-numeric: tabular-nums">{{oYou}}</span>
-<span>Our tool</span><span class="obar"><i style="width: {{oToolPct}}%; background: #2F6B45"></i></span><span style="font-variant-numeric: tabular-nums">under 1 s</span>
-</div>
-</sc-if>
-<div style="position: relative; display: flex; flex-wrap: wrap; gap: 18px; align-items: stretch">
-<div style="flex: 999 1 420px; min-width: 0; display: flex; flex-direction: column; background: #FFFDF8; border: 1.5px solid #D9CDB8; border-radius: 10px; box-shadow: 0 10px 24px rgba(46,42,59,0.08); overflow: hidden">
-<div style="display: flex; justify-content: space-between; gap: 10px; padding: 10px 16px; border-bottom: 1px solid #E6DCCB; font-size: 13px; font-weight: 700; color: #5A5468"><span>horizon-early-career-2027.pdf</span><span>30 pages</span></div>
-<div id="odoc" class="odoc" tabindex="0" aria-label="Sample funding call, scrollable">
-<sc-for list="{{oParas}}" as="p" hint-placeholder-count="8">
-<sc-if value="{{p.newPage}}" hint-placeholder-val="{{ false }}"><p class="opage">Page {{p.pg}}</p></sc-if>
-<button type="button" id="{{p.id}}" class="opara {{p.cls}}" onClick="{{p.pick}}" aria-label="{{p.aria}}"><span class="opg">p. {{p.pg}}</span><span class="otext">{{p.text}}</span><sc-if value="{{p.tag}}" hint-placeholder-val="{{ false }}"><span class="otag" style="background: {{p.tagBg}}">{{p.tagText}}</span></sc-if></button>
-</sc-for>
-</div>
-</div>
-<div style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
-<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #2A5F8F">InfoReady fields</p>
-<sc-for list="{{oFields}}" as="f" hint-placeholder-count="4">
-<button type="button" class="field" onClick="{{f.pick}}" aria-pressed="{{f.pressed}}" aria-disabled="{{f.ariaDis}}" style="text-align: left; font: inherit; color: #2E2A3B; background: {{f.bg}}; border: 2px solid {{f.border}}; border-radius: 18px 14px 20px 12px; padding: 12px 16px; cursor: pointer; display: flex; flex-direction: column; gap: 4px; min-height: 64px; opacity: {{f.op}}">
-<span style="display: flex; justify-content: space-between; gap: 10px; font-size: 13px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #5A5468">{{f.label}}<span style="color: {{f.statusInk}}">{{f.status}}</span></span>
-<span style="font-family: 'Fraunces', serif; font-size: 18px; font-weight: 700">{{f.value}}</span>
-</button>
-</sc-for>
-<p class="pop" style="margin: 4px 0 0; font-family: 'Caveat', cursive; font-size: 23px; font-weight: 700; color: #2A5F8F">{{oNote}}</p>
-</div>
-</div>
-</div>
-<p style="margin: 0; font-size: 15px; color: #5A5468">Illustration with a made-up funding call. The real tool and the client's documents are confidential.</p>
-<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5A5468">Test results · 7 real funding calls</p>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px">
-<div style="position: relative; padding: 30px 26px">
-<svg viewBox="0 0 300 200" preserveAspectRatio="none" style="position: absolute; inset: 0; width: 100%; height: 100%" aria-hidden="true"><ellipse cx="150" cy="100" rx="140" ry="90" fill="#B7A6DB" filter="url(#wc)" style="opacity: 0.45"></ellipse></svg>
-<p style="position: relative; margin: 0; font-family: 'Fraunces', serif; font-weight: 700; font-size: 56px; line-height: 1">97.4%</p>
-<p style="position: relative; margin: 8px 0 0">of fields correct: 38 of 39, scored against competitions staff had already built by hand</p>
-</div>
-<div style="position: relative; padding: 30px 26px">
-<svg viewBox="0 0 300 200" preserveAspectRatio="none" style="position: absolute; inset: 0; width: 100%; height: 100%" aria-hidden="true"><ellipse cx="150" cy="100" rx="140" ry="90" fill="#E9B949" filter="url(#wc)" style="opacity: 0.45"></ellipse></svg>
-<p style="position: relative; margin: 0; font-family: 'Fraunces', serif; font-weight: 700; font-size: 56px; line-height: 1">~$0.02</p>
-<p style="position: relative; margin: 8px 0 0">in AI cost per funding call</p>
-</div>
-<div style="position: relative; padding: 30px 26px">
-<svg viewBox="0 0 300 200" preserveAspectRatio="none" style="position: absolute; inset: 0; width: 100%; height: 100%" aria-hidden="true"><ellipse cx="150" cy="100" rx="140" ry="90" fill="#9CC3A5" filter="url(#wc)" style="opacity: 0.5"></ellipse></svg>
-<p style="position: relative; margin: 0; font-family: 'Fraunces', serif; font-weight: 700; font-size: 56px; line-height: 1">100%</p>
-<p style="position: relative; margin: 8px 0 0">of values cite their source page, so staff can check any answer in seconds</p>
-</div>
-</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px">
-<div class="rv" style="background: #FFFDF8; border: 1.5px solid #E6DCCB; border-radius: 22px 18px 24px 16px; padding: 22px 24px"><p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5A5468">Product outcome</p><p style="margin: 6px 0 0"><strong>Accuracy target met:</strong> 97.4% against a 90% goal. <strong>Not yet tested by daily users:</strong> the staff who will use it have not tried it yet.</p></div>
-<div class="rv" style="background: #FFFDF8; border: 1.5px solid #E6DCCB; border-radius: 22px 18px 24px 16px; padding: 22px 24px"><p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5A5468">Client feedback</p><p style="margin: 6px 0 0">The office manager told us the interface and the flow were exactly what they had expected.</p></div>
-</div>
+<p class="next rv"><b>What&#x2019;s next:</b> phase 2 helps staff build review panels. I mapped that flow with the client, and the team is turning it into wireframes.</p>
 </section>
-
-<section style="position: relative; max-width: 1040px; margin: 0 auto; padding: 48px 32px; display: flex; flex-direction: column; gap: 22px">
-<p style="margin: 0; font-family: 'Caveat', cursive; font-size: 30px; font-weight: 700; color: #6A4F9A">notes in the margin · my reflection</p>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px">
-<div class="rv" style="background: #FFFDF8; border: 1.5px solid #E6DCCB; border-radius: 22px 18px 24px 16px; padding: 22px 24px; transform: rotate(-0.5deg)"><p style="margin: 0; font-family: 'Caveat', cursive; font-size: 24px; font-weight: 700; color: #2F6B45">what went well</p><p style="margin: 6px 0 0">Asking for system access instead of guessing. It let the AI fill in answers that actually fit each field.</p></div>
-<div class="rv" style="background: #FFFDF8; border: 1.5px solid #E6DCCB; border-radius: 22px 18px 24px 16px; padding: 22px 24px; transform: rotate(0.4deg)"><p style="margin: 0; font-family: 'Caveat', cursive; font-size: 24px; font-weight: 700; color: #B0573F">what didn't</p><p style="margin: 6px 0 0">A standalone tool is a workaround. Without building into the real system, there may be problems we haven't seen yet, and daily users haven't tried it.</p></div>
-<div class="rv" style="background: #FFFDF8; border: 1.5px solid #E6DCCB; border-radius: 22px 18px 24px 16px; padding: 22px 24px; transform: rotate(-0.3deg)"><p style="margin: 0; font-family: 'Caveat', cursive; font-size: 24px; font-weight: 700; color: #2A5F8F">next time</p><p style="margin: 6px 0 0">Work with IT from day one to find a path into the existing system, and put the tool in front of daily users early.</p></div>
-</div>
-</section>
-
-<section style="position: relative; max-width: 1040px; margin: 0 auto; padding: 24px 32px 56px; display: flex; flex-direction: column; gap: 14px">
-<p style="margin: 0; font-family: 'Caveat', cursive; font-size: 28px; font-weight: 700; color: #2F6B45">what's next</p>
-<p style="margin: 0; font-family: 'Fraunces', serif; font-size: 24px; line-height: 1.4; max-width: 820px">Phase 2: helping staff build review panels. I mapped the panel-selection flow with the client, and the team is now turning it into low-fi wireframes.</p>
-<div style="display: flex; justify-content: center; padding: 32px 0 8px">
-<div style="position: relative; max-width: 620px; padding: 40px 44px; transform: rotate(-1.5deg)">
-<svg viewBox="0 0 620 220" preserveAspectRatio="none" style="position: absolute; inset: 0; width: 100%; height: 100%" aria-hidden="true"><path d="M10 14 C 200 4, 420 10, 610 8 C 616 80, 614 150, 608 212 C 420 218, 200 216, 14 214 C 6 150, 6 80, 10 14 Z" fill="#F7E3A8" filter="url(#wc)"></path><path d="M270 2 H 350 V 26 H 270 Z" fill="#E59A8C" style="opacity: 0.6"></path></svg>
-<p style="position: relative; margin: 0; font-family: 'Caveat', cursive; font-size: 40px; font-weight: 700; line-height: 1.15; text-align: center">"The best student team we've ever worked with."</p>
-<p style="position: relative; margin: 12px 0 0; text-align: center; font-size: 15px; color: #5A5468">Research Development team, U-M Office of the VP for Research</p>
-</div>
-</div>
-</section>
+</main>
 
 <nav class="endnav" aria-label="Case studies">
-<p class="thanks">Thanks for reading to the end!</p>
-<div class="row">
-<a class="prev" href="onroute.html"><span aria-hidden="true">&#x2190;</span><span><small>Previous case</small>OnRoute</span></a>
-<a class="home" href="index.html"><span aria-hidden="true">&#x2302;</span> Back to Homepage</a>
-<a class="next" href="campusbite.html"><span><small>Next case</small>CampusBite</span><span aria-hidden="true">&#x2192;</span></a>
-</div>
+<a href="onroute.html"><span aria-hidden="true">&#x2190;</span><span><small>Previous</small>OnRoute</span></a>
+<a class="home" href="index.html"><span aria-hidden="true">&#x2302;</span> Homepage</a>
+<a class="nx" href="campusbite.html"><span><small>Next</small>CampusBite</span><span aria-hidden="true">&#x2192;</span></a>
 </nav>
-<footer style="position: relative; max-width: 1040px; margin: 0 auto; padding: 0 32px 40px; font-size: 13px; color: #5A5468; text-align: center"><p style="margin: 0">© 2026 Chih-Chi (Joan) Huang. All rights reserved. Text, illustrations, and design may not be reused without permission.</p></footer>
 
-</div>
-</template>
-<script type="text/x-dc" id="dc-logic" data-props='{"$preview":{"width":1280,"height":7400}}'>
-class Component extends DCLogic {
-componentDidMount() {
-const set = () => {
-const h = document.documentElement;
-const max = (h.scrollHeight - window.innerHeight) || 1;
-h.style.setProperty('--p', Math.min(1, Math.max(0, window.scrollY / max)).toFixed(4));
-h.style.setProperty('--d', Math.min(1, (window.scrollY + window.innerHeight * 0.75) / (h.scrollHeight || 1)).toFixed(4));
-};
-set();
-window.addEventListener('scroll', set, { passive: true });
-window.addEventListener('resize', set);
-const parts = ['basics', 'research', 'decisions', 'results'].map(id => document.getElementById(id)).filter(Boolean);
-if (window.IntersectionObserver && parts.length) {
-const io = new IntersectionObserver(entries => {
-entries.forEach(e => { if (e.isIntersecting) document.documentElement.setAttribute('data-part', e.target.id); });
-}, { rootMargin: '-40% 0px -55% 0px' });
-parts.forEach(p => io.observe(p));
-}
-}
-renderVals() {
-// ===== EDIT ME =====
-// Teammates: paste each portfolio or LinkedIn URL. A name without a URL shows as plain text.
-const TEAM = [
-  { name: "Chih-Chi (Joan) Huang", role: "Product Manager (me)", url: '' },
-  { name: "Ric", role: "", url: '' },
-  { name: "Joyce", role: "", url: '' },
-  { name: "Emrys", role: "", url: '' }
-];
-// ===================
-const st = this.state || {};
-const open = st.open || {};
-const cardData = [
-{ want: 'An API into InfoReady', got: 'No API at all', fill: '#F4C1B6',
-  fix: 'We laid out the output in the exact field order of InfoReady, with one-click copy for each field. No integration needed.' },
-{ want: 'Internal documents and past data', got: 'Only public information', fill: '#D9D0F0',
-  fix: 'Funding calls are public, so we used real ones as our test set and scored the tool against competitions staff had already built.' },
-{ want: 'To know what the system needs', got: 'No view of the system', fill: '#F7E3A8',
-  fix: 'I asked the client for access. We clicked through every screen and wrote down each field and its limits, so the AI fills in answers that actually fit.' }
-];
-const cards = cardData.map((c, i) => {
-const flipped = !!open[i];
-return Object.assign({}, c, {
-front: !flipped, back: flipped,
-expanded: flipped ? 'true' : 'false',
-op: flipped ? '1' : '0.75',
-fill: flipped ? '#FFFDF8' : c.fill,
-toggle: () => { const o = Object.assign({}, open); o[i] = !flipped; this.setState({ open: o }); }
-});
-});
-const raw = [
-[1, 'The Horizon Foundation invites proposals for its Early-Career Research Award, supporting bold, curiosity-driven work by new faculty.'],
-[1, 'This announcement replaces all earlier versions. Applicants are responsible for reading it in full.'],
-[2, 'Section 1. Program background. Since 2009 the Foundation has funded more than 400 early-career investigators across the sciences.'],
-[3, 'Each award provides up to $150,000 over two years. Indirect costs are not allowed.'],
-[4, 'Funds may support personnel, equipment under $5,000, travel, and research supplies.'],
-[6, 'Section 2. Program priorities. Proposals should describe a clear research question and a realistic two-year plan.'],
-[7, 'Applicants must hold a tenure-track appointment and be within five years of their first faculty position.'],
-[8, 'Postdoctoral fellows, research scientists, and adjunct faculty are not eligible to apply.'],
-[10, 'Section 3. Letters of intent are encouraged but not required, and will not be reviewed for merit.'],
-[12, 'Each institution may submit no more than two applications.'],
-[13, 'Institutions are responsible for running an internal selection process before submitting.'],
-[15, 'Section 4. Proposal format. Narratives are limited to six pages, single-spaced, in 11-point font.'],
-[17, 'Budgets must use the Foundation template and include a one-page justification.'],
-[19, 'Section 5. Review. Proposals are scored on significance, approach, and the applicant’s potential.'],
-[21, 'Reviewers may request additional information. Incomplete proposals will be returned without review.'],
-[23, 'Section 6. Award administration. Awards begin on July 1 and may not be deferred.'],
-[25, 'Annual progress reports are due within 60 days of the end of each award year.'],
-[28, 'FAQ: Institutions with more than one campus may submit one application per campus.'],
-[29, 'FAQ: Questions should be sent to the program office at least ten days before the due date.'],
-[30, 'Full proposals are due March 3, 2027, at 5:00 p.m. Eastern Time. Late submissions will not be accepted.']];
-const TARGET = 19;
-const fieldData = [
-{ label: 'Sponsor deadline', value: 'Mar 3, 2027, 5:00 p.m. ET', status: 'Found', src: [19], note: 'Page 30 of 30. Staff check it in one glance.' },
-{ label: 'Eligibility', value: 'Tenure-track, within 5 years', status: 'Found', src: [6], note: 'Page 7, far away from the deadline.' },
-{ label: 'Award', value: 'Up to $150,000 over 2 years', status: 'Found', src: [3], note: 'Page 3. Indirect costs not allowed, noted too.' },
-{ label: 'Institutional limit', value: '2 per institution?', status: 'Check', src: [9, 17], note: 'Page 12 and page 28 disagree. The tool flags it instead of guessing, and a person decides.' }];
-const mode = st.omode || 'ready';
-const now = st.otick || 0;
-const elapsed = mode === 'hunt' ? Math.max(0, (now - (this._ot0 || now)) / 1000) : (st.oyou || 0);
-const sel = st.osel === undefined ? 0 : st.osel;
-const inTool = mode === 'tool';
-const cur = fieldData[sel];
-const stopClock = () => { if (this._oiv) { clearInterval(this._oiv); this._oiv = null; } };
-const scrollTo = (i) => setTimeout(() => { const box = document.getElementById('odoc'); const el = document.getElementById('op' + i); if (box && el) box.scrollTo({ top: el.offsetTop - box.offsetTop - 60, behavior: 'smooth' }); }, 60);
-const pickField = (i) => () => { this.setState({ osel: i }); scrollTo(fieldData[i].src[0]); };
-const oParas = raw.map((r, i) => {
-const isSrc = inTool && cur.src.indexOf(i) >= 0;
-const warn = isSrc && cur.status === 'Check';
-const found = (mode === 'found' || mode === 'gaveup' || inTool) && i === TARGET && !isSrc;
-const nope = st.onope === i;
-return { id: 'op' + i, pg: r[0], text: r[1], newPage: i === 0 || raw[i - 1][0] !== r[0],
-cls: (isSrc ? (warn ? 'warn' : 'hl') + ' k' + sel : '') + (found ? ' found' : '') + (nope ? ' nope' : ''),
-tag: isSrc, tagText: warn ? '⚠ conflicting rule, check' : '← source for ' + cur.label, tagBg: warn ? '#F4C1B6' : '#F7E3A8',
-aria: 'Page ' + r[0] + ': ' + r[1],
-pick: () => {
-if (mode !== 'hunt') return;
-if (i === TARGET) { stopClock(); this.setState({ omode: 'found', oyou: (performance.now() - this._ot0) / 1000 }); }
-else { this.setState({ onope: i }); setTimeout(() => { if ((this.state || {}).onope === i) this.setState({ onope: -1 }); }, 400); }
-} };
-});
-const oFields = fieldData.map((f, i) => {
-const on = inTool && i === sel;
-return Object.assign({}, f, {
-value: inTool ? f.value : '—', status: inTool ? f.status : '', ariaDis: inTool ? 'false' : 'true', op: inTool ? '1' : '0.6',
-pressed: on ? 'true' : 'false', bg: on ? '#FFFDF8' : 'rgba(255,253,248,0.55)', border: on ? '#2E2A3B' : 'transparent',
-statusInk: f.status === 'Check' ? '#B0573F' : '#2F6B45', pick: inTool ? pickField(i) : () => {} });
-});
-const you = st.oyou || 0;
-const kick = { ready: 'Challenge · the old way', hunt: 'Challenge · the old way', found: 'Found it!', gaveup: 'That is the point', tool: 'With our tool' }[mode];
-const title = { ready: 'Find the sponsor’s deadline in this 30-page call. Click the sentence when you see it.', hunt: 'Scroll and click the sentence with the sponsor’s deadline.',
-found: 'You found it in ' + you.toFixed(1) + ' seconds, for one field. Staff fill in dozens.', gaveup: 'Hard, right? Staff hunt like this for every field, in every call.',
-tool: 'Tap any field. The call jumps to its source and highlights it.' }[mode];
-return { cards: cards, team: TEAM.map(m => ({ name: m.name, role: m.role, url: m.url, linked: !!m.url, plain: !m.url })), oParas: oParas, oFields: oFields, oMode: mode, oKicker: kick, oTitle: title,
-oShowTimer: mode !== 'tool', oClock: elapsed.toFixed(1), oCanStart: mode === 'ready', oRunning: mode === 'hunt', oShowTool: mode === 'found' || mode === 'gaveup', oInTool: inTool,
-oShowScore: inTool && you > 0, oYou: you.toFixed(1) + ' s', oToolPct: Math.max(3, Math.round(0.8 / Math.max(you, 0.8) * 100)),
-oNote: inTool ? cur.note : (mode === 'ready' ? 'Tip: the deadline could be anywhere.' : ''),
-oStart: () => { this._ot0 = performance.now(); stopClock(); this._oiv = setInterval(() => this.setState({ otick: performance.now() }), 100); const box = document.getElementById('odoc'); if (box) box.scrollTop = 0; this.setState({ omode: 'hunt', otick: performance.now(), oyou: 0 }); },
-oGiveUp: () => { stopClock(); this.setState({ omode: 'gaveup', oyou: 0 }); scrollTo(TARGET); },
-oUseTool: () => { this.setState({ omode: 'tool', osel: 0 }); scrollTo(fieldData[0].src[0]); },
-oReset: () => { stopClock(); this.setState({ omode: 'ready', oyou: 0, osel: 0 }); const box = document.getElementById('odoc'); if (box) box.scrollTop = 0; } };
-}
-}
+<footer>&#xA9; 2026 Chih-Chi (Joan) Huang. All rights reserved. Text, illustrations, and design may not be reused without permission.</footer>
+
+<script>
+(function(){
+  var d=document.documentElement;
+  function setP(){var max=(d.scrollHeight-innerHeight)||1;d.style.setProperty('--p',Math.min(1,Math.max(0,scrollY/max)).toFixed(4));}
+  setP();addEventListener('scroll',setP,{passive:true});addEventListener('resize',setP);
+  // drag to reveal
+  document.querySelectorAll('[data-cmp]').forEach(function(c){
+    var r=c.querySelector('input');
+    function upd(){c.style.setProperty('--x',r.value+'%');}
+    r.addEventListener('input',upd);upd();
+  });
+  // reveal on scroll + gentle demo of each slider
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target);
+    var c=e.target.querySelector('[data-cmp]');
+    if(c&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+      var r=c.querySelector('input'),t0=null;
+      function step(t){if(t0===null)t0=t;var k=(t-t0)/1400;if(k>1){r.value=50;c.style.setProperty('--x','50%');return;}
+        var v=50+28*Math.sin(k*Math.PI*2)*(1-k);r.value=v;c.style.setProperty('--x',v+'%');requestAnimationFrame(step);}
+      setTimeout(function(){requestAnimationFrame(step);},400);
+    }
+  });},{threshold:.25});
+  document.querySelectorAll('.rv').forEach(function(el){io.observe(el);});
+  // case menu highlight
+  var links=[].slice.call(document.querySelectorAll('.cmenu a'));
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
+  function hl(){var y=scrollY+140,cur=0;secs.forEach(function(s,i){if(s&&s.offsetTop<=y)cur=i;});
+    links.forEach(function(a,i){a.classList.toggle('on',i===cur);});}
+  hl();addEventListener('scroll',hl,{passive:true});
+})();
 </script>
-<script src="assets/morphdom.min.js"></script>
-<script src="assets/dc-lite.js"></script>
-<noscript><p style="font-family:sans-serif;padding:24px">This site needs JavaScript. Contact: chihchi@umich.edu</p></noscript>
 </body>
 </html>
