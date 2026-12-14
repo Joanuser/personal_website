@@ -130,6 +130,20 @@ html.lane-on .lane .progress{left:64px;width:calc(var(--p,0) * (100% - 94.8px - 
 .pchip:hover{border-color:#2E2A3B}
 .pchip[aria-pressed="true"]{background:#2E2A3B;border-color:#2E2A3B;color:#FBF7EF}
 .pchip:focus-visible{outline:3px solid #7A5BA8;outline-offset:2px}
+
+.wcard .wk{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.02em;color:#5A5468}
+.wlogo{flex:0 0 auto;height:26px;border-radius:7px;display:inline-grid;place-items:center}
+.wlogo.um{width:26px;background:#00274C;color:#FFCB05;font-family:'Fraunces',serif;font-size:15px;font-weight:700}
+.wlogo.txt{padding:0 8px;background:#1B1B2F;color:#fff;font-size:11.5px;font-weight:700;letter-spacing:.02em}
+.wlogo.img{height:26px;width:auto;object-fit:contain}
+.wcard .wt{font-size:23px;line-height:1.2;text-wrap:balance}
+.wcard .ws{font-style:normal;-webkit-line-clamp:unset;display:block;font-size:15.5px;line-height:1.5;color:#4A4458;text-wrap:pretty}
+.wcard .wm{padding-top:0}
+.wcard .wm b{font-size:28px !important}
+.wcard .wm span{text-wrap:pretty}
+.wcard .wsk{margin-top:auto}.wcard .wskills{border-top:none !important;padding:0 !important}
+.wcard .wskills span{font-size:12.5px;padding:4px 10px}
+.wcard .wgo{margin-top:14px}
 </style>
 <style>#app{min-height:100vh}</style>
 </head>
@@ -245,11 +259,11 @@ html.lane-on .lane .progress{left:64px;width:calc(var(--p,0) * (100% - 94.8px - 
 <path class="hl" d="M154 136 H 216" stroke="#E9B949" filter="url(#wc)" style="stroke-width: 12; opacity: 0.7"></path>
 </svg></div>
 <div class="wbody">
-<p class="wk">U-M Office of the VP for Research</p>
-<h3 class="wt">AI Workflow for Funding Calls</h3>
-<div class="wsec2"><p class="wlab">Skills</p><div class="wskills"><span>Stakeholder interviews</span><span>PRD writing</span><span>Roadmapping</span><span>AI workflow design</span><span>Accuracy testing</span></div></div>
+<p class="wk"><span class="wlogo um">M</span><span>U-M Office of the VP for Research · 2026</span></p>
+<h3 class="wt">How do you turn a 30‑page funding call into setup-ready fields?</h3>
+<div class="wsec2"><p class="wlab">Summary</p><p class="ws">Specified a human-in-the-loop AI tool that maps each call into InfoReady and cites its source.</p></div>
 <div class="wsec2"><p class="wlab">Impact</p><p class="wm"><b>97.4%</b><span>field accuracy on 7 real calls</span></p></div>
-<div class="wsec2"><p class="wlab">Summary</p><p class="ws">Turned 30-page funding calls into setup-ready data with a human-in-the-loop AI tool, at 97.4% field accuracy.</p></div>
+<div class="wsec2 wsk"><p class="wlab">Skills</p><div class="wskills"><span>Stakeholder interviews</span><span>PRD writing</span><span>Roadmapping</span><span>AI workflow design</span><span>Accuracy testing</span></div></div>
 <span class="wgo">Open case study <span aria-hidden="true">&#x2192;</span></span>
 </div>
 </a>
@@ -269,11 +283,11 @@ html.lane-on .lane .progress{left:64px;width:calc(var(--p,0) * (100% - 94.8px - 
 </g>
 </svg></div>
 <div class="wbody">
-<p class="wk">MHacks 2026</p>
-<h3 class="wt">Free-Food Map for Campus</h3>
-<div class="wsec2"><p class="wlab">Skills</p><div class="wskills"><span>User research</span><span>Problem framing</span><span>0 → 1 product</span><span>Figma prototyping</span></div></div>
-<div class="wsec2"><p class="wlab">Impact</p><p class="wm"><b>3 → 79</b><span>food events found, vs. a plain search</span></p></div>
-<div class="wsec2"><p class="wlab">Summary</p><p class="ws">Found that only 3 of 80 catered events said "free food," then designed a live map to rescue leftovers in one weekend.</p></div>
+<p class="wk"><span class="wlogo txt">MHacks</span><span>MHacks 2026 · U-M hackathon</span></p>
+<h3 class="wt">Why did free food on campus go to waste?</h3>
+<div class="wsec2"><p class="wlab">Summary</p><p class="ws">Found that only 3 of 80 catered events said “free food,” then designed a live map to rescue leftovers in 24 hours.</p></div>
+<div class="wsec2"><p class="wlab">Impact</p><p class="wm"><b>3 → 79</b><span>food events found</span></p></div>
+<div class="wsec2 wsk"><p class="wlab">Skills</p><div class="wskills"><span>User research</span><span>Problem framing</span><span>0 → 1 product</span><span>Figma prototyping</span></div></div>
 <span class="wgo">Open case study <span aria-hidden="true">&#x2192;</span></span>
 </div>
 </a>
@@ -293,11 +307,11 @@ html.lane-on .lane .progress{left:64px;width:calc(var(--p,0) * (100% - 94.8px - 
 </g>
 </svg></div>
 <div class="wbody">
-<p class="wk">Business+Tech · Care Pilots</p>
-<h3 class="wt">Drone Medicine Delivery</h3>
-<div class="wsec2"><p class="wlab">Skills</p><div class="wskills"><span>Marketplace design</span><span>MVP scoping</span><span>UX feedback</span><span>Business model</span></div></div>
+<p class="wk"><img class="wlogo img" src="assets/logo-businesstech.jpg" alt="Michigan Ross Business+Tech"><span>Michigan Ross · 2026</span></p>
+<h3 class="wt">How does a rural patient get medicine after the pharmacy closes?</h3>
+<div class="wsec2"><p class="wlab">Summary</p><p class="ws">Narrowed the user, cut a PIN to one tap, and shipped a three-app MVP in six weeks.</p></div>
 <div class="wsec2"><p class="wlab">Impact</p><p class="wm"><b>3 apps</b><span>working MVP in six weeks</span></p></div>
-<div class="wsec2"><p class="wlab">Summary</p><p class="ws">Connected rural patients, pharmacies and drone companies, and shipped a working MVP of three apps in six weeks.</p></div>
+<div class="wsec2 wsk"><p class="wlab">Skills</p><div class="wskills"><span>Marketplace design</span><span>MVP scoping</span><span>UX feedback</span><span>Business model</span></div></div>
 <span class="wgo">Open case study <span aria-hidden="true">&#x2192;</span></span>
 </div>
 </a>
@@ -320,11 +334,11 @@ html.lane-on .lane .progress{left:64px;width:calc(var(--p,0) * (100% - 94.8px - 
 </g>
 </svg></div>
 <div class="wbody">
-<p class="wk">Product course · Team Double AJ</p>
-<h3 class="wt">Student Carpooling for Campus</h3>
-<div class="wsec2"><p class="wlab">Skills</p><div class="wskills"><span>Assumption testing</span><span>User interviews</span><span>Willingness-to-pay</span><span>Pivot decisions</span></div></div>
+<p class="wk"><span class="wlogo um">M</span><span>U-M product course · 2026</span></p>
+<h3 class="wt">Would students pay for a ride when the bus is free?</h3>
+<div class="wsec2"><p class="wlab">Summary</p><p class="ws">Tested willingness to pay and rerouted the product from rescue rides to planned rides.</p></div>
 <div class="wsec2"><p class="wlab">Impact</p><p class="wm"><b>2 → 10</b><span>of 10 riders would pay, once lateness had a cost</span></p></div>
-<div class="wsec2"><p class="wlab">Summary</p><p class="ws">Only 2 of 10 riders would pay when the bus failed, but all 10 would when being late had a cost. So we rerouted the product to planned rides.</p></div>
+<div class="wsec2 wsk"><p class="wlab">Skills</p><div class="wskills"><span>Assumption testing</span><span>User interviews</span><span>Willingness-to-pay</span><span>Pivot decisions</span></div></div>
 <span class="wgo">Open case study <span aria-hidden="true">&#x2192;</span></span>
 </div>
 </a>
