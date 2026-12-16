@@ -1,8 +1,8 @@
-/* Two typefaces only: Fraunces for bold text, DM Sans for regular text. */
+/* One typeface, two weights: Host Grotesk 600 for bold text, 400 for regular text. */
 (function(){
   var css=document.createElement('style');
-  css.textContent=".tfb{font-family:'Fraunces',Georgia,serif !important;font-weight:700 !important;font-style:normal !important}"+
-    ".tfr{font-family:'DM Sans',system-ui,sans-serif !important;font-weight:400 !important;font-style:normal !important}";
+  css.textContent=".tfb{font-family:'Host Grotesk',system-ui,sans-serif !important;font-weight:600 !important;font-style:normal !important}"+
+    ".tfr{font-family:'Host Grotesk',system-ui,sans-serif !important;font-weight:400 !important;font-style:normal !important}";
   document.head.appendChild(css);
   function mark(root){
     var els=(root||document.body).querySelectorAll('*');
