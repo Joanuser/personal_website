@@ -1,4 +1,4 @@
-/* One typeface (Host Grotesk), two weights (600 bold, 400 regular), two sizes (large, small).
+/* One typeface (Host Grotesk), two weights (600 bold, 400 regular), three sizes (large, medium, small).
    Text inside mockups and screenshots-in-HTML keeps its own size, since those are pictures. */
 (function(){
   var css=document.createElement('style');
@@ -6,10 +6,11 @@
     ".tfb{font-family:'Host Grotesk',system-ui,sans-serif !important;font-weight:600 !important;font-style:normal !important}"+
     ".tfr{font-family:'Host Grotesk',system-ui,sans-serif !important;font-weight:400 !important;font-style:normal !important}"+
     ".tsL{font-size:clamp(26px,2.6vw,34px) !important;line-height:1.18 !important;letter-spacing:-.02em !important}"+
+    ".tsM{font-size:22px !important;line-height:1.3 !important;letter-spacing:-.01em !important}"+
     ".tsS{font-size:17px !important;line-height:1.55 !important;letter-spacing:normal !important}"+
     ".tsS.tfb{letter-spacing:.01em !important}";
   document.head.appendChild(css);
-  var KEEP='svg,video,.cmp .side,.sim,.ph,.hunt,.target,.kiosk,.ans,.ir,.umchip,.wlogo,.orglogo,.qr,.tab,.sign,.bars,[data-keep-type]';
+  var KEEP='svg,video,.sim,.ph,.hunt,.umchip,.wlogo,.orglogo,.qr,.pinbox,[data-keep-type]';
   function mark(root){
     var els=(root||document.body).querySelectorAll('*');
     for(var i=0;i<els.length;i++){
@@ -19,7 +20,7 @@
       var w=parseInt(cs.fontWeight,10)||400;
       var size=parseFloat(cs.fontSize)||16;
       e.classList.add(w>=600?'tfb':'tfr');
-      if(!e.closest(KEEP)) e.classList.add(size>=22?'tsL':'tsS');
+      if(!e.closest(KEEP)) e.classList.add(size>=34?'tsL':(size>=20?'tsM':'tsS'));
       e.setAttribute('data-tm','1');
     }
   }

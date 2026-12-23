@@ -153,6 +153,10 @@ html.drawer-open .drawer-bg{opacity:1;visibility:visible}
 .drawer .dn{font-size:17px;font-weight:600;color:#B0573F;min-width:26px}
 @media (max-width:640px){.namemenu{top:20px;left:16px}.namebtn{font-size:17px}.nameslot{width:230px}html.lane-on .namemenu{top:15px;left:14px}html.lane-on .lane .progress{left:56px;width:calc(var(--p,0) * (100% - 77.5px - 56px))}}
 @media (prefers-reduced-motion: reduce){.drawer,.drawer-bg{transition:none}}
+
+.edurow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:700px){.edurow{grid-template-columns:1fr}}
+.tagband{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 12px;padding:26px 0;margin:4px 0 28px;border-top:1.5px dashed rgba(46,42,59,.25);border-bottom:1.5px dashed rgba(46,42,59,.25)}
 </style>
 <style>#app{min-height:100vh}</style>
 </head>
@@ -213,7 +217,6 @@ html.drawer-open .drawer-bg{opacity:1;visibility:visible}
 <div style="flex: 999 1 540px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
 <p style="margin: 0; font-family: 'Host Grotesk',system-ui,sans-serif; font-size: 22px; font-weight:600; color: #B0573F">Hi, I'm Joan!</p>
 <h1 style="margin: 0; font-family: 'Host Grotesk',system-ui,sans-serif; font-weight:600; font-size: 54px; line-height: 1.05; letter-spacing: -0.015em">I turn messy processes into clear products.</h1>
-<p style="margin: 0; font-size: 20px; color: #5A5468; max-width: 600px">I'm a Product Manager who maps how work really happens, then gives engineers clear flow and UI feedback to build from. Grad student at U-M School of Information.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 8px">
 <a onClick="{{goWork}}" href="#work" style="background: {{accent}}; color: #2E2A3B; text-decoration: none; font-weight: 700; border-radius: 28px 22px 30px 20px; padding: 14px 28px; min-height: 52px; box-sizing: border-box; display: inline-flex; align-items: center">See my work</a>
 <a onClick="{{goContact}}" href="#contact" style="background: #2E2A3B; color: #FBF7EF; text-decoration: none; font-weight: 700; border-radius: 22px 30px 20px 28px; padding: 14px 28px; min-height: 52px; box-sizing: border-box; display: inline-flex; align-items: center">Let's work together</a>
@@ -325,21 +328,22 @@ html.drawer-open .drawer-bg{opacity:1;visibility:visible}
 <h2 style="margin: 0; font-family: 'Host Grotesk',system-ui,sans-serif; font-weight:600; font-size: 40px; line-height: 1.15">In every job, I ended up fixing the process.</h2>
 <p style="margin: 0; font-size: 19px">I started in audit at EY, building audit working papers from scratch on a first-year engagement. Then finance at LVMH, IT systems at eCloudvalley, and sales operations at Uber, where I cut weekly Salesforce tickets by 95% during an APAC rollout.</p>
 <p style="margin: 0; font-size: 19px">Different titles, same pattern: find where the work breaks, talk to the people stuck in it, and make it simple. That pattern led me to product management, and to the University of Michigan School of Information.</p>
-</div>
-<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
-<img src="assets/joan.jpg" alt="Portrait of Joan Huang, smiling, in a striped shirt" style="width: 190px; height: 226px; object-fit: cover; object-position: center 30%; border-radius: 48% 52% 46% 54% / 55% 48% 52% 45%; border: 5px solid #FBF7EF; box-shadow: 0 10px 26px rgba(46,42,59,0.18); align-self: center; margin-bottom: 10px">
-<p style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5A4790">Education</p>
+<p style="margin: 18px 0 0; font-size: 14px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5A4790">Education</p>
+<div class="edurow">
 <div style="background: #FFFDF8; border-radius: 18px 14px 20px 12px; padding: 14px 18px"><p style="margin: 0; font-weight: 700">University of Michigan, School of Information</p><p style="margin: 0; font-size: 15px; color: #4A4458">Master's, School of Information · Product Management · 2026–2028</p></div>
 <div style="background: #FFFDF8; border-radius: 14px 20px 12px 18px; padding: 14px 18px"><p style="margin: 0; font-weight: 700">National Central University, Taiwan</p><p style="margin: 0; font-size: 15px; color: #4A4458">BBA, Business Administration and Finance (double major) · GPA 3.9, top 5%</p></div>
-<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px">
+</div>
+</div>
+<div style="flex: 0 1 260px; min-width: 0; display: flex; justify-content: center; align-items: flex-start"><img src="assets/joan.jpg" alt="Portrait of Joan Huang, smiling, in a striped shirt" style="width: 230px; height: 274px; object-fit: cover; object-position: center 30%; border-radius: 48% 52% 46% 54% / 55% 48% 52% 45%; border: 5px solid #FBF7EF; box-shadow: 0 10px 26px rgba(46,42,59,0.18); align-self: center; margin-bottom: 10px"></div>
+</div>
+<div class="tagband">
 <p style="margin: 0; background: #F2CF7A; border-radius: 18px 14px 20px 12px; padding: 5px 13px; font-weight: 700; font-size: 14px; transform: rotate(-2deg); display: inline-flex; align-items: center; gap: 6px"><img src="assets/dog-peek.png" alt="" aria-hidden="true" style="width: 26px; height: auto">Golden retrievers</p>
 <p style="margin: 0; background: #F4C1B6; border-radius: 14px 20px 12px 18px; padding: 5px 13px; font-weight: 700; font-size: 14px; transform: rotate(1.5deg)">Watercolor illustration</p>
 <p style="margin: 0; background: #C5DFCB; border-radius: 20px 12px 18px 14px; padding: 5px 13px; font-weight: 700; font-size: 14px; transform: rotate(-1deg)">Yoga &amp; Pilates</p>
 <p style="margin: 0; background: #CFE0F2; border-radius: 12px 18px 14px 20px; padding: 5px 13px; font-weight: 700; font-size: 14px; transform: rotate(2deg)">My own stock dashboard</p>
 <p style="margin: 0; background: #E2DAF3; border-radius: 16px 12px 18px 14px; padding: 5px 13px; font-weight: 700; font-size: 14px; transform: rotate(-1.5deg)">中文 · English</p>
 </div>
-</div>
-</div>
+
 
 <div style="display: flex; flex-direction: column; gap: 14px">
 <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 10px">
@@ -414,9 +418,6 @@ html.drawer-open .drawer-bg{opacity:1;visibility:visible}
 
 <footer style="position: relative; max-width: 1160px; margin: 0 auto; padding: 0 32px 48px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 15px; color: #5A5468">
 <p style="margin: 0; max-width: 640px">© 2026 Chih-Chi (Joan) Huang. All rights reserved. Text, illustrations, and design may not be reused without permission.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 24px">
-<a href="https://www.linkedin.com/in/chihchi-h-b862a9136/">LinkedIn</a>
-</div>
 </footer>
 
 </sc-if>
@@ -526,6 +527,6 @@ return { leashD: leashPaths[active], handleD: leashHandles[active], leashIn: lea
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&html.classList.contains('drawer-open')){setOpen(false);var b=document.querySelector('.namebtn');if(b)b.focus()}});
 })();
 </script>
-<script src="assets/type.js?v=two2"></script>
+<script src="assets/type.js?v=three1"></script>
 </body>
 </html>
