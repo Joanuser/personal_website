@@ -192,6 +192,17 @@ p,h1,h2,h3{text-wrap:pretty}
 .cmpdid::before{content:'\2192';display:inline-block;margin-right:8px;color:#F2CF7A;font-weight:600}
 .cmp .side{padding-bottom:110px}
 @media (max-width:700px){.cmp .before{order:1}.cmpdid{order:2;position:static;transform:none;width:auto;max-width:none;border-radius:0;box-shadow:none}.cmp .after{order:3}.cmp .side{padding-bottom:20px}}
+
+.meta2{margin:6px 0 0;font-size:17px;color:var(--mute)}
+.myrole{margin:16px 0 0;font-size:17px;line-height:1.55;max-width:560px}
+.myrole b{color:var(--ink)}
+.bars4 p:not(.kick){font-size:17px;line-height:1.4}
+.cmpdid{grid-column:1/-1;order:3;position:static !important;transform:none !important;width:auto !important;max-width:none !important;border-radius:0 !important;box-shadow:none !important;padding:14px 20px !important}
+.cmp .side{padding-bottom:24px !important}
+.cmp .before{order:1}.cmp .after{order:2}
+@media (max-width:700px){.cmp .after{order:3}.cmpdid{order:2}}
+.meta2{margin-bottom:14px !important}
+.cmp .side{padding-top:60px !important}
 </style>
 </head>
 <body>
@@ -218,7 +229,6 @@ p,h1,h2,h3{text-wrap:pretty}
 <a class="back" href="index.html#work"><span aria-hidden="true">&#x2190;</span> All work</a>
 <nav class="cmenu" aria-label="In this case study">
 <a href="#problem">Problem</a>
-<a href="#summary">Summary</a>
 <a href="#decisions">Decisions</a>
 <a href="#outcome">Outcome</a>
 <a href="#learned">What I learned</a>
@@ -234,46 +244,22 @@ p,h1,h2,h3{text-wrap:pretty}
 <div>
 <div class="org">
 <img src="assets/logo-businesstech.jpg" alt="Michigan Ross Business+Tech" style="height:34px;width:auto;border-radius:8px">
-<span class="meta">Business+Tech competition · Product Manager · team&#xA0;of&#xA0;5 · 6&#xA0;weeks · fall&#xA0;2026</span>
+<span class="meta">Michigan Ross Business+Tech &#xB7; 2026</span>
 </div>
+<p class="meta2">Product Manager &#xB7; team of 5 &#xB7; 6 weeks</p>
 <h1>Medicine in minutes, not hours</h1>
 <p class="problem">When the pharmacy closes at 6, an older patient in rural Michigan has <b>no fast way to get a medicine she can&#x2019;t skip.</b></p>
 <p class="win"><b>3 apps</b> shipped in 6 weeks: patient, pharmacy, and drone operator</p>
+<p class="myrole"><b>My role:</b> ran the persona interviews, scoped the three apps, and set the price and the pilot&#x2019;s success metrics.</p>
 </div>
 <div class="hook clhook">
 <svg class="blob" viewBox="0 0 600 400" preserveAspectRatio="none" aria-hidden="true"><path d="M30 60 C 160 10, 420 30, 570 50 C 590 170, 585 300, 560 370 C 400 395, 180 390, 40 372 C 10 260, 12 150, 30 60 Z" fill="#CFE0F2" filter="url(#wc)" style="opacity:.85"></path></svg>
 <video class="phonevid" src="assets/carelift-phone.mp4" poster="assets/carelift-phone.jpg" autoplay muted loop playsinline preload="metadata" aria-label="18-second clip of the CareLift MVP: Margaret taps Order now, a drone is dispatched, and the package arrives at her door."></video>
 <div class="persona"><img class="pface" src="assets/persona-margaret.jpg" alt="Representative photo for the Margaret persona" width="64" height="64"><div><b>Margaret, 74</b>Lives alone, stopped driving. Her heart pill runs out at 7 p.m., and the pharmacy is 25 minutes away.<small class="pcred">Representative persona · photo: Raymond Petrik / Unsplash</small></div></div>
-<p class="hookcap">Margaret&#x2019;s view in our MVP, order to door · <a href="#demo">watch the full demo with voiceover</a></p>
+<p class="hookcap">Margaret&#x2019;s view in our MVP &#xB7; <a href="#demo">Full demo &#x2193;</a></p>
 </div>
 </section>
 
-<section id="summary" class="block" style="padding-top:20px" aria-label="Summary">
-<div class="sum rv">
-<div>
-<p class="kick">My role</p>
-<ul>
-<li><b>Ran</b> the persona interviews behind Margaret</li>
-<li><b>Specified</b> what each of the three apps had to do</li>
-<li><b>Built</b> the business model and the price</li>
-</ul>
-</div>
-<div>
-<p class="kick">Decisions I drove</p>
-<ul>
-<li><b>Narrowed</b> &#x201C;anyone urgent&#x201D; to rural older patients</li>
-<li><b>Cut</b> a 6-digit PIN down to one tap</li>
-<li><b>Made</b> large text a switch, not a rule</li>
-</ul>
-</div>
-<div>
-<p class="kick">Outcome</p>
-<p class="big">3 apps</p>
-<p style="font-size:16px;margin-top:6px">A working MVP for patients, pharmacies and drone operators, in six weeks.</p>
-</div>
-</div>
-<p class="readtime">About a 3-minute read.</p>
-</section>
 
 <section id="decisions" class="block">
 <div class="shead"><h2><span class="snum">01 · Decisions</span>Three calls I made</h2><span class="meta">Before on the left, what we built on the right.</span></div>
@@ -281,13 +267,13 @@ p,h1,h2,h3{text-wrap:pretty}
 <article class="dec rv">
 <div>
 <p class="num">DECISION 01</p>
-<h3>Narrowed who it&#x2019;s for</h3>
+<h3>Picked one first market</h3>
 <p class="diag">Too broad. Every choice pulled a different way.</p>
 <p class="trade"><b>Trade-off:</b> a smaller starting market, but one we could actually design every screen for.</p>
 </div>
 <div>
 <div class="cmp" data-cmp>
-<div class="cmpdid"><b>What I did:</b>Pulled five teammates&#x2019; ideas into one user: the patient with the longest drive and the earliest-closing pharmacy.</div>
+<div class="cmpdid"><b>What I did:</b>Narrowed five teammates&#x2019; ideas to one segment: rural older patients with the longest drive and the earliest-closing pharmacy.</div>
 <div class="side before">
 <span class="tag">First plan</span>
 <div class="target wide">
@@ -315,76 +301,64 @@ p,h1,h2,h3{text-wrap:pretty}
 <article class="dec rv">
 <div>
 <p class="num">DECISION 02</p>
-<h3>Cut the PIN to one tap</h3>
-<p class="diag">Six digits. One shaky hand.</p>
-<p class="trade"><b>Trade-off:</b> less security at the door, in exchange for a step Margaret can&#x2019;t get wrong while she&#x2019;s unwell.</p>
+<h3>Set the price from benchmarks</h3>
+<p class="diag">No product like ours to copy a price from.</p>
+<p class="trade"><b>Trade-off:</b> one flat price is easy to explain, but it doesn&#x2019;t change with distance.</p>
 </div>
 <div>
 <div class="cmp" data-cmp>
-<div class="cmpdid"><b>What I did:</b>Pushed back on the 6-digit PIN. We shipped one tap to open the box.</div>
+<div class="cmpdid"><b>What I did:</b>Benchmarked what drone programs and car couriers charge for one rural delivery, then set a flat price before the team debated a number.</div>
 <div class="side before">
-<span class="tag">First build</span>
-<div class="ph" aria-label="Illustration of the first build: a PIN entry screen">
-<div style="padding:16px 14px 10px;font-size:12px;color:#6B6577">&#x2039; Live delivery</div>
-<div style="padding:0 16px;display:flex;flex-direction:column;gap:8px">
-<p style="font-family:'Host Grotesk',system-ui,sans-serif;font-size:21px;font-weight:600">Your drone has arrived</p>
-<p style="font-size:12.5px;line-height:1.45;color:#4A4458">Enter the 6-digit PIN from your order confirmation email to unlock the box.</p>
-<div class="pin"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-<p style="font-size:11.5px;color:#8A8496;text-align:center">Can&#x2019;t find it? Check your email inbox and spam folder.</p>
-<span style="margin-top:6px;background:#C9C4D0;color:#fff;border-radius:10px;padding:10px;font-size:13px;font-weight:700;text-align:center">Unlock</span>
-</div>
+<span class="tag">Before</span>
+<div class="target">
+<p class="kick" style="color:var(--red)">Price per delivery</p>
+<p class="who">$ ?</p>
+<div class="chips"><span>No direct competitor</span><span>Opinions, not data</span></div>
 </div>
 </div>
 <div class="side after">
-<span class="tag">What we shipped</span>
-<img class="phimg" src="assets/carelift-arrived.png" alt="Shipped CareLift screen: Arrived, pick up at the open field, and one large button that says I received my package">
+<span class="tag">What we set</span>
+<div class="target">
+<p class="kick" style="color:var(--green)">Price per delivery</p>
+<p class="who">$14.99 flat</p>
+<div class="chips"><span>Urgent delivery</span><span>Within 10 miles</span><span>Benchmarked</span></div>
 </div>
-<input type="range" min="0" max="100" value="50" aria-label="Compare the PIN screen with the one-tap screen">
-<div class="handle" aria-hidden="true"><span>&#x2194;</span></div>
 </div>
-<p class="hint">Before: illustration of our first build. After: our shipped MVP.</p>
+</div>
 </div>
 </article>
-
 <article class="dec rv">
 <div>
 <p class="num">DECISION 03</p>
-<h3>Made large text a switch, not a rule</h3>
-<p class="diag">Big text for her. But her daughter orders.</p>
-<p class="trade"><b>Trade-off:</b> one more setting to build and test, instead of one simple rule.</p>
+<h3>Defined success before the pilot</h3>
+<p class="diag">A good demo doesn&#x2019;t prove it works.</p>
+<p class="trade"><b>Trade-off:</b> four bars to track instead of one, so speed can&#x2019;t hide a confusing app.</p>
 </div>
 <div>
 <div class="cmp" data-cmp>
-<div class="cmpdid"><b>What I did:</b>Made large text a switch anyone can turn on, since a daughter or son often places the order.</div>
+<div class="cmpdid"><b>What I did:</b>Wrote four pass bars for the pilot, covering speed, seniors, and pharmacists.</div>
 <div class="side before">
-<span class="tag">The idea</span>
-<div class="ph" aria-label="Illustration: every screen in very large text">
-<div style="padding:20px 14px;display:flex;flex-direction:column;gap:10px">
-<p style="font-family:'Host Grotesk',system-ui,sans-serif;font-size:27px;font-weight:600;line-height:1.1">How can we help?</p>
-<span style="border:2px solid #A01E2B;border-radius:12px;padding:12px;font-size:20px;font-weight:700;color:#A01E2B">Emergency delivery</span>
-<span style="border:1.5px solid #8C8496;border-radius:12px;padding:12px;font-size:20px;font-weight:700">Normal delivery</span>
-<p style="font-size:13px;color:#8A8496">Large text everywhere, for everyone. Less fits on each screen.</p>
-</div>
+<span class="tag">Without metrics</span>
+<div class="target">
+<p class="kick" style="color:var(--red)">Did it work?</p>
+<p class="who">&#x201C;People liked the demo.&#x201D;</p>
+<div class="chips"><span>No target</span><span>No way to say no</span></div>
 </div>
 </div>
 <div class="side after">
-<span class="tag">What we shipped</span>
-<div class="ph" aria-label="Illustration: normal text with a Large text switch">
-<div style="padding:20px 14px;display:flex;flex-direction:column;gap:9px;height:100%">
-<p style="font-family:'Host Grotesk',system-ui,sans-serif;font-size:19px;font-weight:600">How can we help?</p>
-<span style="border:2px solid #A01E2B;border-radius:12px;padding:10px;font-size:14px;font-weight:700;color:#A01E2B">Emergency delivery</span>
-<span style="border:1.5px solid #8C8496;border-radius:12px;padding:10px;font-size:14px;font-weight:700">Normal delivery</span>
-<span style="margin-top:auto;display:flex;justify-content:space-between;align-items:center;background:#F3ECDF;border-radius:12px;padding:10px 12px;font-size:13.5px;font-weight:700">Large text <i style="width:38px;height:22px;border-radius:11px;background:#2F6B45;display:flex;justify-content:flex-end;padding:3px"><i style="width:16px;height:16px;border-radius:50%;background:#fff"></i></i></span>
+<span class="tag">Pilot pass bars</span>
+<div class="target bars4">
+<p class="kick" style="color:var(--green)">Pilot passes if</p>
+<p>&#x2713; Under <b>30 min</b> to the door</p>
+<p>&#x2713; <b>4 of 5</b> seniors order with no help</p>
+<p>&#x2713; Under <b>2 min</b> to order</p>
+<p>&#x2713; Pharmacists confirm <b>without calling us</b></p>
 </div>
 </div>
 </div>
-<input type="range" min="0" max="100" value="50" aria-label="Compare an all-large-text app with a large-text switch">
-<div class="handle" aria-hidden="true"><span>&#x2194;</span></div>
-</div>
-<p class="hint">Both are illustrations of the idea, redrawn from our MVP.</p>
 </div>
 </article>
-<p class="rv" style="font-size:16px;color:var(--mute)"><b style="color:var(--ink)">Also decided:</b> a flat <b style="color:var(--ink)">$14.99</b> per urgent delivery within 10 miles. No one had a product like ours to copy a price from, so I benchmarked what drone programs and car couriers charge for one rural delivery before we debated a number.</p>
+<p class="rv" style="font-size:16px;color:var(--mute)"><b style="color:var(--ink)">Also decided:</b> cut a 6-digit PIN to one tap to open the drone&#x2019;s box, and made large text a switch, since a daughter or son often places the order.</p>
 </section>
 
 <section id="outcome" class="block">
@@ -394,7 +368,6 @@ p,h1,h2,h3{text-wrap:pretty}
 <div class="stat"><b>~20 min</b><span>order to door in our end-to-end run, with drones simulated</span></div>
 <div class="stat"><b>1 tap</b><span>to order a medicine the pharmacist approved in advance</span></div>
 </div>
-<div class="pilot rv"><span>The pilot I&#x2019;d run next passes if:</span><i>under 30 min to the door</i><i>4 of 5 seniors order with no help</i><i>under 2 min to order</i><i>pharmacists confirm without calling us</i></div>
 <div id="demo" class="demo rv">
 <video src="assets/carelift-demo.mp4?v=vo1" poster="assets/carelift-poster.jpg" controls playsinline preload="none" aria-label="Full CareLift demo with voiceover and captions, 1 minute 23 seconds"></video>
 <div><p class="kick">Full demo · 1:23</p><p style="margin-top:8px">One order across all three apps, narrated by me, with captions.</p></div>
@@ -425,7 +398,7 @@ p,h1,h2,h3{text-wrap:pretty}
   setP();addEventListener('scroll',setP,{passive:true});addEventListener('resize',setP);
   // drag to reveal
   document.querySelectorAll('[data-cmp]').forEach(function(c){
-    var r=c.querySelector('input');
+    var r=c.querySelector('input');if(!r)return;
     function upd(){c.style.setProperty('--x',r.value+'%');}
     r.addEventListener('input',upd);upd();
   });
@@ -433,7 +406,7 @@ p,h1,h2,h3{text-wrap:pretty}
   var io=new IntersectionObserver(function(es){es.forEach(function(e){
     if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target);
     var c=e.target.querySelector('[data-cmp]');
-    if(c&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    if(c&&c.querySelector('input')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
       var r=c.querySelector('input'),t0=null;
       function step(t){if(t0===null)t0=t;var k=(t-t0)/1400;if(k>1){r.value=50;c.style.setProperty('--x','50%');return;}
         var v=50+28*Math.sin(k*Math.PI*2)*(1-k);r.value=v;c.style.setProperty('--x',v+'%');requestAnimationFrame(step);}

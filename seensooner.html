@@ -203,6 +203,16 @@ p,h1,h2,h3{text-wrap:pretty}
 .cmp .side{padding-bottom:110px}
 @media (max-width:700px){.cmp .before{order:1}.cmpdid{order:2;position:static;transform:none;width:auto;max-width:none;border-radius:0;box-shadow:none}.cmp .after{order:3}.cmp .side{padding-bottom:20px}}
 .cmp .shot:not(.wide){max-height:330px}
+
+.meta2{margin:6px 0 0;font-size:17px;color:var(--mute)}
+.myrole{margin:16px 0 0;font-size:17px;line-height:1.55;max-width:560px}
+.myrole b{color:var(--ink)}
+.cmpdid{grid-column:1/-1;order:3;position:static !important;transform:none !important;width:auto !important;max-width:none !important;border-radius:0 !important;box-shadow:none !important;padding:14px 20px !important}
+.cmp .side{padding-bottom:24px !important}
+.cmp .before{order:1}.cmp .after{order:2}
+@media (max-width:700px){.cmp .after{order:3}.cmpdid{order:2}}
+.meta2{margin-bottom:14px !important}
+.cmp .side{padding-top:60px !important}
 </style>
 </head>
 <body>
@@ -229,7 +239,6 @@ p,h1,h2,h3{text-wrap:pretty}
 <a class="back" href="index.html#work"><span aria-hidden="true">&#x2190;</span> All work</a>
 <nav class="cmenu" aria-label="In this case study">
 <a href="#problem">Problem</a>
-<a href="#summary">Summary</a>
 <a href="#decisions">Decisions</a>
 <a href="#outcome">Outcome</a>
 <a href="#learned">What I learned</a>
@@ -245,45 +254,21 @@ p,h1,h2,h3{text-wrap:pretty}
 <div>
 <div class="org">
 <img src="assets/logo-aiforum.png" alt="AI Forum 2026" style="height:34px;width:auto;border-radius:8px">
-<span class="meta">AI Forum Hack the Case · finalist · PM and developer · team&#xA0;of&#xA0;3 · fall&#xA0;2026</span>
+<span class="meta">AI Forum Hack the Case &#xB7; 2026</span>
 </div>
+<p class="meta2">PM and developer &#xB7; team of 3</p>
 <h1>Seen sooner, not lost</h1>
 <p class="problem">In a busy emergency room, 4% of patients give up and leave before a doctor sees them, and <b>uninsured patients leave nearly twice as often as insured ones.</b></p>
 <p class="win"><b>Finalist</b> at AI Forum&#x2019;s Healthcare AI Hack the Case, with a live MVP</p>
+<p class="myrole"><b>My role:</b> picked walk-outs as the problem and built the whole MVP: five screens on one API.</p>
 </div>
 <div class="hook">
 <svg class="blob" viewBox="0 0 600 400" preserveAspectRatio="none" aria-hidden="true"><path d="M30 60 C 160 10, 420 30, 570 50 C 590 170, 585 300, 560 370 C 400 395, 180 390, 40 372 C 10 260, 12 150, 30 60 Z" fill="#DCD3F0" filter="url(#wc)" style="opacity:.85"></path></svg>
 <video src="assets/seensooner-hook.mp4" poster="assets/seensooner-hook.jpg?v=2" autoplay muted loop playsinline preload="metadata" aria-label="22-second clip from the SeenSooner demo: Maria has waited over an hour and thinks about leaving, front desk staff check on her, her phone shows an updated wait range, and she stays to be seen."></video>
-<p class="hookcap">From our demo, built on synthetic data · <a href="#demo">watch the full demo</a> or <a href="https://seensooner.onrender.com/" target="_blank" rel="noopener">try the live MVP</a></p>
+<p class="hookcap">Synthetic data &#xB7; <a href="#demo">Full demo &#x2193;</a> &#xB7; <a href="https://seensooner.onrender.com/" target="_blank" rel="noopener">Live MVP &#x2197;</a></p>
 </div>
 </section>
 
-<section id="summary" class="block" style="padding-top:20px" aria-label="Summary">
-<div class="sum rv">
-<div>
-<p class="kick">My role</p>
-<ul>
-<li><b>Picked</b> walk-outs before being seen as the problem to solve</li>
-<li><b>Built</b> the whole working MVP: five screens on one API</li>
-<li><b>Worked</b> with two teammates: one tuned the UX, one ran the simulation</li>
-</ul>
-</div>
-<div>
-<p class="kick">Decisions I drove</p>
-<ul>
-<li><b>Kept</b> the QR code off the check-in tablet</li>
-<li><b>Used</b> GPS to catch patients before they&#x2019;re lost</li>
-<li><b>Insisted</b> on a dashboard for the people who oversee the AI</li>
-</ul>
-</div>
-<div>
-<p class="kick">Outcome</p>
-<p class="big">Finalist</p>
-<p style="font-size:16px;margin-top:6px">at AI Forum&#x2019;s Healthcare AI Hack the Case, with a working MVP anyone can open.</p>
-</div>
-</div>
-<p class="readtime">About a 3-minute read.</p>
-</section>
 
 <section id="decisions" class="block">
 <div class="shead"><h2><span class="snum">01 · Decisions</span>Three calls I made</h2><span class="meta">Before on the left, what we built on the right.</span></div>
@@ -417,7 +402,7 @@ p,h1,h2,h3{text-wrap:pretty}
   setP();addEventListener('scroll',setP,{passive:true});addEventListener('resize',setP);
   // drag to reveal
   document.querySelectorAll('[data-cmp]').forEach(function(c){
-    var r=c.querySelector('input');
+    var r=c.querySelector('input');if(!r)return;
     function upd(){c.style.setProperty('--x',r.value+'%');}
     r.addEventListener('input',upd);upd();
   });
@@ -425,7 +410,7 @@ p,h1,h2,h3{text-wrap:pretty}
   var io=new IntersectionObserver(function(es){es.forEach(function(e){
     if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target);
     var c=e.target.querySelector('[data-cmp]');
-    if(c&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    if(c&&c.querySelector('input')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
       var r=c.querySelector('input'),t0=null;
       function step(t){if(t0===null)t0=t;var k=(t-t0)/1400;if(k>1){r.value=50;c.style.setProperty('--x','50%');return;}
         var v=50+28*Math.sin(k*Math.PI*2)*(1-k);r.value=v;c.style.setProperty('--x',v+'%');requestAnimationFrame(step);}

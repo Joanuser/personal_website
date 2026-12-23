@@ -223,6 +223,16 @@ p,h1,h2,h3{text-wrap:pretty}
 .cmpdid::before{content:'\2192';display:inline-block;margin-right:8px;color:#F2CF7A;font-weight:600}
 .cmp .side{padding-bottom:110px}
 @media (max-width:700px){.cmp .before{order:1}.cmpdid{order:2;position:static;transform:none;width:auto;max-width:none;border-radius:0;box-shadow:none}.cmp .after{order:3}.cmp .side{padding-bottom:20px}}
+
+.meta2{margin:6px 0 0;font-size:17px;color:var(--mute)}
+.myrole{margin:16px 0 0;font-size:17px;line-height:1.55;max-width:560px}
+.myrole b{color:var(--ink)}
+.cmpdid{grid-column:1/-1;order:3;position:static !important;transform:none !important;width:auto !important;max-width:none !important;border-radius:0 !important;box-shadow:none !important;padding:14px 20px !important}
+.cmp .side{padding-bottom:24px !important}
+.cmp .before{order:1}.cmp .after{order:2}
+@media (max-width:700px){.cmp .after{order:3}.cmpdid{order:2}}
+.meta2{margin-bottom:14px !important}
+.cmp .side{padding-top:60px !important}
 </style>
 </head>
 <body>
@@ -249,7 +259,6 @@ p,h1,h2,h3{text-wrap:pretty}
 <a class="back" href="index.html#work"><span aria-hidden="true">&#x2190;</span> All work</a>
 <nav class="cmenu" aria-label="In this case study">
 <a href="#problem">Problem</a>
-<a href="#summary">Summary</a>
 <a href="#decisions">Decisions</a>
 <a href="#outcome">Outcome</a>
 <a href="#learned">What I learned</a>
@@ -265,45 +274,21 @@ p,h1,h2,h3{text-wrap:pretty}
 <div>
 <div class="org">
 <img src="assets/logo-mhacks.jpg" alt="MHacks" style="height:34px;width:34px;border-radius:9px">
-<span class="meta">MHacks hackathon · PM and designer · team&#xA0;of&#xA0;3 · 2&#xA0;days · 2026</span>
+<span class="meta">MHacks &#xB7; 2026</span>
 </div>
+<p class="meta2">PM and designer &#xB7; team of 3 &#xB7; 2 days</p>
 <h1>80 catered events. Only 3 said &#x201C;free food.&#x201D;</h1>
 <p class="problem">Students who&#x2019;d happily take leftover event food rarely hear about it in time, <b>so hosts throw it away.</b></p>
 <p class="win"><b>3 &#x2192; 79</b> food events found in one week, shipped in 2 days at MHacks</p>
+<p class="myrole"><b>My role:</b> measured the problem with a calendar audit, talked to 5 students, and designed the app in Figma.</p>
 </div>
 <div class="hook">
 <svg class="blob" viewBox="0 0 600 400" preserveAspectRatio="none" aria-hidden="true"><path d="M30 60 C 160 10, 420 30, 570 50 C 590 170, 585 300, 560 370 C 400 395, 180 390, 40 372 C 10 260, 12 150, 30 60 Z" fill="#CFE6D4" filter="url(#wc)" style="opacity:.9"></path></svg>
 <video src="assets/campusbite-hook.mp4" poster="assets/campusbite-hook.jpg" autoplay muted loop playsinline preload="metadata" aria-label="18-second clip of CampusBite: a campus map with live food pickups and countdowns, a student reporting what they collected, and a host adding a post with a required food photo."></video>
-<p class="hookcap">From our MHacks demo &#xB7; <a href="#demo">watch the full demo</a></p>
+<p class="hookcap">Our MHacks demo &#xB7; <a href="#demo">Full demo &#x2193;</a></p>
 </div>
 </section>
 
-<section id="summary" class="block" style="padding-top:20px" aria-label="Summary">
-<div class="sum rv">
-<div>
-<p class="kick">My role</p>
-<ul>
-<li><b>Spotted</b> the problem and measured it with a calendar audit</li>
-<li><b>Talked</b> to about 5 students about how they find free food</li>
-<li><b>Designed</b> the desktop app and the mobile layout in Figma</li>
-</ul>
-</div>
-<div>
-<p class="kick">Decisions I drove</p>
-<ul>
-<li><b>Searched</b> the way hosts write, not the way students search</li>
-<li><b>Required</b> a photo of the food</li>
-<li><b>Grew</b> a tree instead of a leaderboard</li>
-</ul>
-</div>
-<div>
-<p class="kick">Outcome</p>
-<p class="big">3 &#x2192; 79</p>
-<p style="font-size:16px;margin-top:6px">food events found in one week, and the full loop shipped in two days.</p>
-</div>
-</div>
-<p class="readtime">About a 3-minute read.</p>
-</section>
 
 <section id="decisions" class="block">
 <div class="shead"><h2><span class="snum">01 · Decisions</span>Three calls I made</h2><span class="meta">Before on the left, what we built on the right.</span></div>
@@ -445,7 +430,7 @@ p,h1,h2,h3{text-wrap:pretty}
   setP();addEventListener('scroll',setP,{passive:true});addEventListener('resize',setP);
   // drag to reveal
   document.querySelectorAll('[data-cmp]').forEach(function(c){
-    var r=c.querySelector('input');
+    var r=c.querySelector('input');if(!r)return;
     function upd(){c.style.setProperty('--x',r.value+'%');}
     r.addEventListener('input',upd);upd();
   });
@@ -453,7 +438,7 @@ p,h1,h2,h3{text-wrap:pretty}
   var io=new IntersectionObserver(function(es){es.forEach(function(e){
     if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target);
     var c=e.target.querySelector('[data-cmp]');
-    if(c&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    if(c&&c.querySelector('input')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
       var r=c.querySelector('input'),t0=null;
       function step(t){if(t0===null)t0=t;var k=(t-t0)/1400;if(k>1){r.value=50;c.style.setProperty('--x','50%');return;}
         var v=50+28*Math.sin(k*Math.PI*2)*(1-k);r.value=v;c.style.setProperty('--x',v+'%');requestAnimationFrame(step);}

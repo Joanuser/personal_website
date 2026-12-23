@@ -204,6 +204,16 @@ p,h1,h2,h3{text-wrap:pretty}
 .cmp .side{padding-bottom:110px}
 @media (max-width:700px){.cmp .before{order:1}.cmpdid{order:2;position:static;transform:none;width:auto;max-width:none;border-radius:0;box-shadow:none}.cmp .after{order:3}.cmp .side{padding-bottom:20px}}
 .cmp .shot:not(.wide){max-height:330px}
+
+.meta2{margin:6px 0 0;font-size:17px;color:var(--mute)}
+.myrole{margin:16px 0 0;font-size:17px;line-height:1.55;max-width:560px}
+.myrole b{color:var(--ink)}
+.cmpdid{grid-column:1/-1;order:3;position:static !important;transform:none !important;width:auto !important;max-width:none !important;border-radius:0 !important;box-shadow:none !important;padding:14px 20px !important}
+.cmp .side{padding-bottom:24px !important}
+.cmp .before{order:1}.cmp .after{order:2}
+@media (max-width:700px){.cmp .after{order:3}.cmpdid{order:2}}
+.meta2{margin-bottom:14px !important}
+.cmp .side{padding-top:60px !important}
 </style>
 </head>
 <body>
@@ -230,7 +240,6 @@ p,h1,h2,h3{text-wrap:pretty}
 <a class="back" href="index.html#work"><span aria-hidden="true">&#x2190;</span> All work</a>
 <nav class="cmenu" aria-label="In this case study">
 <a href="#problem">Problem</a>
-<a href="#summary">Summary</a>
 <a href="#decisions">Decisions</a>
 <a href="#outcome">Outcome</a>
 <a href="#learned">What I learned</a>
@@ -246,45 +255,21 @@ p,h1,h2,h3{text-wrap:pretty}
 <div>
 <div class="org">
 <span class="umchip">M</span>
-<span class="meta">U-M product course · Product Manager · team&#xA0;of&#xA0;4&#xA0;PMs · fall&#xA0;2026</span>
+<span class="meta">U-M product course &#xB7; 2026</span>
 </div>
+<p class="meta2">Product Manager &#xB7; team of 4 PMs</p>
 <h1>A late bus wasn&#x2019;t enough. Being late was.</h1>
 <p class="problem">Students without a car choose between a free bus that may be full or never come and an Uber too pricey for every day, <b>while classmates drive the same way with empty seats.</b></p>
 <p class="win"><b>2 &#x2192; 10</b> of 10 riders would pay, once being late had a cost</p>
+<p class="myrole"><b>My role:</b> surveyed 46 students and ran the rider and Host tests against pass bars I set first.</p>
 </div>
 <div class="hook">
 <svg class="blob" viewBox="0 0 600 400" preserveAspectRatio="none" aria-hidden="true"><path d="M30 60 C 160 10, 420 30, 570 50 C 590 170, 585 300, 560 370 C 400 395, 180 390, 40 372 C 10 260, 12 150, 30 60 Z" fill="#F7E3A8" filter="url(#wc)" style="opacity:.85"></path></svg>
 <video src="assets/onroute-hook.mp4?v=2" poster="assets/onroute-hook.jpg?v=2" autoplay muted loop playsinline preload="metadata" aria-label="19-second clip of the OnRoute prototype: a student books a ride to North Campus within a 15-minute window, then gets a faster backup when the Host is running 25 minutes late."></video>
-<p class="hookcap">Our Lovable prototype · <a href="#demo">watch the full demo with my voiceover</a></p>
+<p class="hookcap">Our Lovable prototype &#xB7; <a href="#demo">Full demo &#x2193;</a></p>
 </div>
 </section>
 
-<section id="summary" class="block" style="padding-top:20px" aria-label="Summary">
-<div class="sum rv">
-<div>
-<p class="kick">My role</p>
-<ul>
-<li><b>Surveyed</b> 46 students in English and Chinese</li>
-<li><b>Ran</b> the rider and Host tests myself</li>
-<li><b>Set</b> pass bars before each test and logged results against them</li>
-</ul>
-</div>
-<div>
-<p class="kick">Decisions I drove</p>
-<ul>
-<li><b>Moved</b> from rescue rides to planned rides</li>
-<li><b>Built</b> booking around fixed weekly times</li>
-<li><b>Handed</b> document checks to a partner</li>
-</ul>
-</div>
-<div>
-<p class="kick">Outcome</p>
-<p class="big">2 &#x2192; 10</p>
-<p style="font-size:16px;margin-top:6px">of 10 riders would pay $1.29, once being late had a real cost.</p>
-</div>
-</div>
-<p class="readtime">About a 3-minute read.</p>
-</section>
 
 <section id="decisions" class="block">
 <div class="shead"><h2><span class="snum">01 · Decisions</span>Three calls I made</h2><span class="meta">Before on the left, what we built on the right.</span></div>
@@ -421,7 +406,7 @@ p,h1,h2,h3{text-wrap:pretty}
   setP();addEventListener('scroll',setP,{passive:true});addEventListener('resize',setP);
   // drag to reveal
   document.querySelectorAll('[data-cmp]').forEach(function(c){
-    var r=c.querySelector('input');
+    var r=c.querySelector('input');if(!r)return;
     function upd(){c.style.setProperty('--x',r.value+'%');}
     r.addEventListener('input',upd);upd();
   });
@@ -429,7 +414,7 @@ p,h1,h2,h3{text-wrap:pretty}
   var io=new IntersectionObserver(function(es){es.forEach(function(e){
     if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target);
     var c=e.target.querySelector('[data-cmp]');
-    if(c&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    if(c&&c.querySelector('input')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
       var r=c.querySelector('input'),t0=null;
       function step(t){if(t0===null)t0=t;var k=(t-t0)/1400;if(k>1){r.value=50;c.style.setProperty('--x','50%');return;}
         var v=50+28*Math.sin(k*Math.PI*2)*(1-k);r.value=v;c.style.setProperty('--x',v+'%');requestAnimationFrame(step);}
