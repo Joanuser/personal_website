@@ -69,26 +69,8 @@ html{scroll-padding-top:70px}
 .stage-dog{transition:opacity .35s ease}
 @media (prefers-reduced-motion: reduce){.pup{animation:none}.leash{transition:none}}
 
-.dotmenu{z-index:40}
-.dotslot{width:48px;height:48px;flex:0 0 48px}
-.dotmenu{position:fixed;top:24px;left:max(24px,calc((100vw - 1160px) / 2 + 32px));z-index:45;transition:top .3s,left .3s}
-html.lane-on .dotmenu{top:15px;left:20px}
-html.lane-on .dotbtn{width:44px;height:44px}
-html.lane-on .lane .progress{left:64px;width:calc(var(--p,0) * (100% - 94.8px - 64px))}
-@media (max-width: 640px){.dotmenu{top:20px;left:20px}html.lane-on .dotmenu{top:15px;left:14px}html.lane-on .lane .progress{left:56px;width:calc(var(--p,0) * (100% - 77.5px - 56px))}}
 
 @media (max-width: 640px){.hdr-resume{display:none !important}}
-.dotbtn{width:48px;height:48px;display:grid;place-items:center;border-radius:16px 20px 14px 18px;border:2px solid #2E2A3B;background:#FFFDF8;cursor:pointer;padding:0;transition:background .2s,transform .2s}
-.dotmenu:hover .dotbtn,.dotmenu:focus-within .dotbtn{background:#2E2A3B}
-.dotmenu:hover .dotbtn circle,.dotmenu:focus-within .dotbtn circle{fill:#FBF7EF}
-.dotpop{position:absolute;left:0;top:100%;padding-top:10px;display:flex;flex-direction:column;min-width:220px;opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .2s,transform .2s,visibility .2s}
-.dotpop::before{content:'';position:absolute;left:0;right:0;top:10px;bottom:0;background:#FFFDF8;border:2px solid #2E2A3B;border-radius:18px 22px 16px 24px;box-shadow:0 14px 30px rgba(46,42,59,.16);z-index:-1}
-.dotmenu:hover .dotpop,.dotmenu:focus-within .dotpop{opacity:1;visibility:visible;transform:none}
-.dotpop a{display:flex;align-items:center;gap:12px;min-height:48px;padding:0 18px;font-weight:600;font-size:16px;color:#2E2A3B;text-decoration:none;border-radius:12px}
-.dotpop a:first-of-type{margin-top:8px}.dotpop a:last-of-type{margin-bottom:8px}
-.dotpop a:hover,.dotpop a:focus-visible{background:#F3EBDA;outline:none}
-.dotpop .dn{font-family:'Host Grotesk',system-ui,sans-serif;font-size:15px;font-weight:600;color:#B0573F;min-width:22px}
-@media (prefers-reduced-motion: reduce){.dotpop{transition:none}}
 
 .wsec{position:relative;max-width:1240px;margin:0 auto;padding:36px 0 72px}
 .whead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;padding:0 40px 22px}
@@ -145,11 +127,32 @@ html.lane-on .lane .progress{left:64px;width:calc(var(--p,0) * (100% - 94.8px - 
 .wcard .wgo{margin-top:14px}
 body{font-family:'Host Grotesk',system-ui,sans-serif}
 button,input,select,textarea{font-family:inherit}
-:has(> .dotbtn){font-family:'Host Grotesk',system-ui,sans-serif}
 .wtop.wshot{height:190px;padding:18px 18px 0;align-items:flex-end}
 .wtop.wshot::before{display:none}
 .wtop.wshot img{position:relative;width:100%;height:172px;object-fit:cover;object-position:left top;border-radius:14px 14px 0 0;box-shadow:0 8px 20px rgba(46,42,59,.15);display:block;background:#fff}
 /* hg-base */ b,strong{font-weight:600} h1,h2,h3,.serif{font-weight:600;letter-spacing:-.02em}
+
+/* name button + left drawer */
+.nameslot{display:block;width:290px;height:48px}
+.namemenu{position:fixed;top:24px;left:max(24px,calc((100vw - 1160px) / 2 + 32px));z-index:45;transition:top .3s,left .3s}
+.namebtn{display:flex;align-items:center;gap:10px;height:48px;padding:0 16px 0 4px;border:2px solid transparent;border-radius:16px 20px 14px 18px;background:transparent;cursor:pointer;color:#2E2A3B;font:600 21px/1 'Host Grotesk',system-ui,sans-serif;transition:background .2s,border-color .2s,padding .2s}
+.namebtn:hover,.namebtn:focus-visible{background:#FFFDF8;border-color:#2E2A3B;outline:none}
+html.lane-on .namemenu{top:15px;left:20px}
+html.lane-on .namebtn{height:44px;padding:0 2px;background:#FFFDF8;border-color:#2E2A3B}
+html.lane-on .namebtn .nm{display:none}
+html.lane-on .lane .progress{left:64px;width:calc(var(--p,0) * (100% - 94.8px - 64px))}
+.drawer-bg{position:fixed;inset:0;z-index:60;background:rgba(46,42,59,.28);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.drawer{position:fixed;top:0;bottom:0;left:0;z-index:61;width:min(320px,86vw);box-sizing:border-box;padding:22px 18px;background:#FFFDF8;border-right:2px solid #2E2A3B;border-radius:0 26px 26px 0;box-shadow:12px 0 40px rgba(46,42,59,.18);display:flex;flex-direction:column;gap:4px;transform:translateX(-105%);transition:transform .3s cubic-bezier(.2,.8,.2,1);visibility:hidden}
+html.drawer-open .drawer{transform:none;visibility:visible}
+html.drawer-open .drawer-bg{opacity:1;visibility:visible}
+.dhead{display:flex;align-items:center;gap:10px;font-weight:600;font-size:17px;margin-bottom:14px}
+.dhead span{flex:1}
+.dclose{width:40px;height:40px;border:2px solid #2E2A3B;border-radius:12px;background:#FFFDF8;cursor:pointer;font-size:17px;color:#2E2A3B}
+.drawer a{display:flex;align-items:center;gap:14px;min-height:52px;padding:0 14px;font-weight:600;font-size:17px;color:#2E2A3B;text-decoration:none;border-radius:14px}
+.drawer a:hover,.drawer a:focus-visible{background:#F3EBDA;outline:none}
+.drawer .dn{font-size:17px;font-weight:600;color:#B0573F;min-width:26px}
+@media (max-width:640px){.namemenu{top:20px;left:16px}.namebtn{font-size:17px}.nameslot{width:230px}html.lane-on .namemenu{top:15px;left:14px}html.lane-on .lane .progress{left:56px;width:calc(var(--p,0) * (100% - 77.5px - 56px))}}
+@media (prefers-reduced-motion: reduce){.drawer,.drawer-bg{transition:none}}
 </style>
 <style>#app{min-height:100vh}</style>
 </head>
@@ -186,23 +189,23 @@ button,input,select,textarea{font-family:inherit}
 <svg aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none"><rect width="100%" height="100%" filter="url(#paper)"></rect></svg>
 
 <div class="frame" aria-hidden="true"></div>
-<div class="dotmenu">
-<button type="button" class="dotbtn" aria-label="Open menu" aria-haspopup="true"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="4" cy="11" r="2.4" fill="#2E2A3B"></circle><circle cx="11" cy="11" r="2.4" fill="#2E2A3B"></circle><circle cx="18" cy="11" r="2.4" fill="#2E2A3B"></circle></svg></button>
-<nav class="dotpop" aria-label="Main">
-<a onClick="{{goWork}}" href="#work"><span class="dn">01</span>Work</a>
-<a onClick="{{goAbout}}" href="#about"><span class="dn">02</span>About</a>
-<a onClick="{{goNotes}}" href="#notes"><span class="dn">03</span>Field notes</a>
-<a onClick="{{goContact}}" href="#contact"><span class="dn">04</span>Work with me</a>
-<a href="assets/Chihchi_Huang_Resume.pdf?v=pm94d" target="_blank" rel="noopener"><span class="dn">&#x2197;</span>Résumé (PDF)</a>
-</nav>
+<div class="namemenu">
+<button type="button" class="namebtn" aria-label="Open menu" aria-controls="drawer" aria-expanded="false"><svg width="40" height="40" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18" fill="#E9B949" filter="url(#wc)" style="opacity: 0.85"></circle><path d="M12 24 C 16 14, 22 30, 26 18 S 32 20, 34 16" fill="none" stroke="#2E2A3B" filter="url(#pc)" style="stroke-width: 2.4; stroke-linecap: round"></path></svg><span class="nm">Chih-Chi (Joan) Huang</span></button>
 </div>
+<div class="drawer-bg" aria-hidden="true"></div>
+<nav id="drawer" class="drawer" aria-label="Main" aria-hidden="true">
+<div class="dhead"><svg width="40" height="40" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18" fill="#E9B949" filter="url(#wc)" style="opacity: 0.85"></circle><path d="M12 24 C 16 14, 22 30, 26 18 S 32 20, 34 16" fill="none" stroke="#2E2A3B" filter="url(#pc)" style="stroke-width: 2.4; stroke-linecap: round"></path></svg><span>Chih-Chi (Joan) Huang</span><button type="button" class="dclose" aria-label="Close menu">&#x2715;</button></div>
+<a href="#top"><span class="dn">00</span>Home</a>
+<a href="#work"><span class="dn">01</span>Work</a>
+<a href="#about"><span class="dn">02</span>About</a>
+<a href="#notes"><span class="dn">03</span>Field notes</a>
+<a href="#contact"><span class="dn">04</span>Work with me</a>
+<a href="assets/Chihchi_Huang_Resume.pdf?v=pm94d" target="_blank" rel="noopener"><span class="dn">&#x2197;</span>R&#xE9;sum&#xE9; (PDF)</a>
+</nav>
 <div style="position: relative; display: flex; flex-direction: column">
 <header style="position: relative; z-index: 30; width: 100%; box-sizing: border-box; max-width: 1160px; margin: 0 auto; padding: 24px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
 <div style="display: flex; align-items: center; gap: 14px; min-width: 0">
-<span class="dotslot" aria-hidden="true"></span>
-<a href="#top" style="text-decoration: none; display: flex; align-items: center; gap: 12px">
-<svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18" fill="#E9B949" filter="url(#wc)" style="opacity: 0.85"></circle><path d="M12 24 C 16 14, 22 30, 26 18 S 32 20, 34 16" fill="none" stroke="#2E2A3B" filter="url(#pc)" style="stroke-width: 2.4; stroke-linecap: round"></path></svg>
-<span style="font-family: 'Host Grotesk',system-ui,sans-serif; font-weight:600; font-size: 21px">Chih-Chi (Joan) Huang</span></a>
+<span class="nameslot" aria-hidden="true"></span>
 </div>
 <a class="hdr-resume" href="assets/Chihchi_Huang_Resume.pdf?v=pm94d" target="_blank" rel="noopener" style="text-decoration: none; border: 2px solid #2E2A3B; border-radius: 22px 18px 24px 16px; padding: 8px 18px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">Résumé</a>
 </header>
@@ -225,7 +228,6 @@ button,input,select,textarea{font-family:inherit}
 <path class="draw" d="M28 400 C 70 330, 120 430, 92 360 S 30 300, 86 296 S 170 350, 130 316 S 76 250, 140 252 S 214 290, 182 246 L 360 70" fill="none" stroke="#2E2A3B" filter="url(#pc)" style="stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round"></path>
 <path class="draw-late" d="M334 66 L 362 68 L 354 96" fill="none" stroke="#2E2A3B" filter="url(#pc)" style="stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round"></path>
 </svg>
-<img class="float" src="assets/joan.jpg" alt="Portrait of Joan Huang, smiling, in a striped shirt" style="position: absolute; left: 95px; top: 86px; width: 220px; height: 262px; object-fit: cover; object-position: center 30%; border-radius: 48% 52% 46% 54% / 55% 48% 52% 45%; border: 5px solid #FBF7EF; box-shadow: 0 10px 26px rgba(46,42,59,0.18)">
 <p style="position: absolute; left: -20px; top: 8px; margin: 0; font-family: 'Host Grotesk',system-ui,sans-serif; font-size: 17px; font-weight:600; color: #5A5468; transform: rotate(-4deg)">mess in, clear flow out</p>
 </div>
 </div>
@@ -325,6 +327,7 @@ button,input,select,textarea{font-family:inherit}
 <p style="margin: 0; font-size: 19px">Different titles, same pattern: find where the work breaks, talk to the people stuck in it, and make it simple. That pattern led me to product management, and to the University of Michigan School of Information.</p>
 </div>
 <div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<img src="assets/joan.jpg" alt="Portrait of Joan Huang, smiling, in a striped shirt" style="width: 190px; height: 226px; object-fit: cover; object-position: center 30%; border-radius: 48% 52% 46% 54% / 55% 48% 52% 45%; border: 5px solid #FBF7EF; box-shadow: 0 10px 26px rgba(46,42,59,0.18); align-self: center; margin-bottom: 10px">
 <p style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5A4790">Education</p>
 <div style="background: #FFFDF8; border-radius: 18px 14px 20px 12px; padding: 14px 18px"><p style="margin: 0; font-weight: 700">University of Michigan, School of Information</p><p style="margin: 0; font-size: 15px; color: #4A4458">Master's, School of Information · Product Management · 2026–2028</p></div>
 <div style="background: #FFFDF8; border-radius: 14px 20px 12px 18px; padding: 14px 18px"><p style="margin: 0; font-weight: 700">National Central University, Taiwan</p><p style="margin: 0; font-size: 15px; color: #4A4458">BBA, Business Administration and Finance (double major) · GPA 3.9, top 5%</p></div>
@@ -510,6 +513,19 @@ return { leashD: leashPaths[active], handleD: leashHandles[active], leashIn: lea
 <script src="assets/morphdom.min.js"></script>
 <script src="assets/dc-lite.js"></script>
 <noscript><p style="font-family:sans-serif;padding:24px">This site needs JavaScript. Contact: chihchi@umich.edu</p></noscript>
+<script>
+(function(){
+  var html=document.documentElement;
+  function setOpen(o){html.classList.toggle('drawer-open',o);var d=document.getElementById('drawer');if(d)d.setAttribute('aria-hidden',o?'false':'true');var b=document.querySelector('.namebtn');if(b)b.setAttribute('aria-expanded',o?'true':'false');if(o){var f=d&&d.querySelector('a');if(f)setTimeout(function(){f.focus()},250)}}
+  document.addEventListener('click',function(e){
+    if(e.target.closest('.namebtn')){setOpen(!html.classList.contains('drawer-open'));return}
+    if(e.target.closest('.dclose')||e.target.closest('.drawer-bg')){setOpen(false);return}
+    var a=e.target.closest('#drawer a');
+    if(a){setOpen(false);var h=a.getAttribute('href');if(h&&h.charAt(0)==='#'){var t=document.querySelector(h);if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'});history.replaceState(null,'',h)}}}
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&html.classList.contains('drawer-open')){setOpen(false);var b=document.querySelector('.namebtn');if(b)b.focus()}});
+})();
+</script>
 <script src="assets/type.js?v=two2"></script>
 </body>
 </html>
