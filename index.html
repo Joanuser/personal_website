@@ -157,6 +157,16 @@ html.drawer-open .drawer-bg{opacity:1;visibility:visible}
 .edurow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media (max-width:700px){.edurow{grid-template-columns:1fr}}
 .tagband{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 12px;padding:26px 0;margin:4px 0 28px;border-top:1.5px dashed rgba(46,42,59,.25);border-bottom:1.5px dashed rgba(46,42,59,.25)}
+
+/* grid of compact work cards */
+.wtrack{display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;overflow:visible !important;scroll-snap-type:none;padding:14px 40px 30px;max-width:1200px;margin:0 auto;box-sizing:border-box}
+.wtrack .wcard{width:auto !important;min-width:0 !important;max-width:none !important;flex:none !important}
+.wtrack .wsec2{border-top:none;padding-top:0}
+@media (max-width:1000px){.wtrack{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.wtrack{grid-template-columns:1fr;padding:12px 20px 26px}}
+.wtrack .wm{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.wtrack .wgo{margin-top:auto}
+p,h1,h2,h3{text-wrap:pretty}
 </style>
 <style>#app{min-height:100vh}</style>
 </head>
@@ -251,19 +261,17 @@ html.drawer-open .drawer-bg{opacity:1;visibility:visible}
 <div class="whead">
 <div>
 <h2 style="margin: 0; font-family: 'Host Grotesk',system-ui,sans-serif; font-weight:600; font-size: 44px">Selected work</h2>
-<p style="margin: 0; font-family: 'Host Grotesk',system-ui,sans-serif; font-size: 19px; color: #5A5468">five messes, five flows · swipe or use the arrows</p>
+<p style="margin: 0; font-family: 'Host Grotesk',system-ui,sans-serif; font-size: 19px; color: #5A5468">five messes, five flows</p>
 </div>
-<div class="warrows"><button type="button" class="warr" aria-label="Previous projects" onClick="{{wkPrev}}">&#x2190;</button><button type="button" class="warr" aria-label="More projects" onClick="{{wkNext}}">&#x2192;</button></div>
+
 </div>
-<div id="wtrack" class="wtrack" role="list" tabindex="0" aria-label="Selected work, scroll sideways">
+<div id="wtrack" class="wtrack" role="list" aria-label="Selected work">
 <a href="orvp.html" class="card wcard" style="--tint: #EFEAF7; --acc: #B7A6DB">
 <div class="wtop wshot"><img src="assets/orvp-card.jpg?v=2" alt="Simulated ORVP tool: funding-call text beside InfoReady fields, each citing its page, with a conflict flagged" loading="lazy"></div>
 <div class="wbody">
 <p class="wk"><span class="wlogo um">M</span><span>U-M Office of the VP for Research · 2026</span></p>
 <h3 class="wt">How do you turn a 30‑page funding call into setup-ready fields?</h3>
-<div class="wsec2"><p class="wlab">Summary</p><p class="ws">Specified a human-in-the-loop AI tool that maps each call into InfoReady and cites its source.</p></div>
-<div class="wsec2"><p class="wlab">Impact</p><p class="wm"><b>97.4%</b><span>field accuracy on 7 real calls</span></p></div>
-<div class="wsec2 wsk"><p class="wlab">Skills</p><div class="wskills"><span>Stakeholder interviews</span><span>PRD writing</span><span>Roadmapping</span><span>AI workflow design</span><span>Accuracy testing</span></div></div>
+<div class="wsec2"><p class="wm"><b>97.4%</b><span>field accuracy on 7 real calls</span></p></div>
 <span class="wgo">Open case study <span aria-hidden="true">&#x2192;</span></span>
 </div>
 </a>
@@ -272,9 +280,7 @@ html.drawer-open .drawer-bg{opacity:1;visibility:visible}
 <div class="wbody">
 <p class="wk"><img class="wlogo img" src="assets/logo-aiforum.png" alt="AI Forum 2026" style="background:#0B1E4A"><span>AI Forum · finalist · 2026</span></p>
 <h3 class="wt">Why do ER patients leave before a doctor sees them?</h3>
-<div class="wsec2"><p class="wlab">Summary</p><p class="ws">Designed and built an ER check-in MVP that spots walk-outs early and shows who is leaving.</p></div>
-<div class="wsec2"><p class="wlab">Impact</p><p class="wm"><b>Finalist</b><span>Healthcare AI Hack the Case, with a live MVP</span></p></div>
-<div class="wsec2 wsk"><p class="wlab">Skills</p><div class="wskills"><span>Product design</span><span>Full-stack prototyping</span><span>Responsible AI</span><span>Healthcare ops</span></div></div>
+<div class="wsec2"><p class="wm"><b>Finalist</b><span>Healthcare AI Hack the Case</span></p></div>
 <span class="wgo">Open case study <span aria-hidden="true">&#x2192;</span></span>
 </div>
 </a>
@@ -283,9 +289,7 @@ html.drawer-open .drawer-bg{opacity:1;visibility:visible}
 <div class="wbody">
 <p class="wk"><img class="wlogo img" src="assets/logo-mhacks.jpg" alt="MHacks logo" style="width:26px;border-radius:7px"><span>MHacks 2026 · U-M hackathon</span></p>
 <h3 class="wt">Why did free food on campus go to waste?</h3>
-<div class="wsec2"><p class="wlab">Summary</p><p class="ws">Found that only 3 of 80 catered events said “free food,” then designed a live map to rescue leftovers in 24 hours.</p></div>
-<div class="wsec2"><p class="wlab">Impact</p><p class="wm"><b>3 → 79</b><span>food events found</span></p></div>
-<div class="wsec2 wsk"><p class="wlab">Skills</p><div class="wskills"><span>User research</span><span>Problem framing</span><span>0 → 1 product</span><span>Figma prototyping</span></div></div>
+<div class="wsec2"><p class="wm"><b>3 → 79</b><span>food events found</span></p></div>
 <span class="wgo">Open case study <span aria-hidden="true">&#x2192;</span></span>
 </div>
 </a>
@@ -294,9 +298,7 @@ html.drawer-open .drawer-bg{opacity:1;visibility:visible}
 <div class="wbody">
 <p class="wk"><img class="wlogo img" src="assets/logo-businesstech.jpg" alt="Michigan Ross Business+Tech"><span>Michigan Ross · 2026</span></p>
 <h3 class="wt">How does a rural patient get medicine after the pharmacy closes?</h3>
-<div class="wsec2"><p class="wlab">Summary</p><p class="ws">Narrowed the user, cut a PIN to one tap, and shipped a three-app MVP in six weeks.</p></div>
-<div class="wsec2"><p class="wlab">Impact</p><p class="wm"><b>3 apps</b><span>working MVP in six weeks</span></p></div>
-<div class="wsec2 wsk"><p class="wlab">Skills</p><div class="wskills"><span>Marketplace design</span><span>MVP scoping</span><span>UX feedback</span><span>Business model</span></div></div>
+<div class="wsec2"><p class="wm"><b>3 apps</b><span>working MVP in six weeks</span></p></div>
 <span class="wgo">Open case study <span aria-hidden="true">&#x2192;</span></span>
 </div>
 </a>
@@ -305,13 +307,10 @@ html.drawer-open .drawer-bg{opacity:1;visibility:visible}
 <div class="wbody">
 <p class="wk"><span class="wlogo um">M</span><span>U-M product course · 2026</span></p>
 <h3 class="wt">Would students pay for a ride when the bus is free?</h3>
-<div class="wsec2"><p class="wlab">Summary</p><p class="ws">Tested willingness to pay and rerouted the product from rescue rides to planned rides.</p></div>
-<div class="wsec2"><p class="wlab">Impact</p><p class="wm"><b>2 → 10</b><span>of 10 riders would pay, once lateness had a cost</span></p></div>
-<div class="wsec2 wsk"><p class="wlab">Skills</p><div class="wskills"><span>Assumption testing</span><span>User interviews</span><span>Willingness-to-pay</span><span>Pivot decisions</span></div></div>
+<div class="wsec2"><p class="wm"><b>2 → 10</b><span>of 10 riders would pay</span></p></div>
 <span class="wgo">Open case study <span aria-hidden="true">&#x2192;</span></span>
 </div>
 </a>
-<span class="wend" aria-hidden="true"></span>
 </div>
 </section>
 
@@ -406,7 +405,7 @@ html.drawer-open .drawer-bg{opacity:1;visibility:visible}
 <ellipse cx="900" cy="250" rx="160" ry="70" fill="#9DBF9E" filter="url(#wc)" style="opacity: 0.4; mix-blend-mode: multiply"></ellipse>
 </svg>
 <div style="position: relative; flex: 999 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
-<h2 style="margin: 0; font-family: 'Host Grotesk',system-ui,sans-serif; font-weight:600; font-size: 44px; line-height: 1.1">Got a messy process? Let's untangle it.</h2>
+<h2 style="margin: 0; font-family: 'Host Grotesk',system-ui,sans-serif; font-weight:600; font-size: 44px; line-height: 1.1">Got a messy process? <span style="white-space: nowrap">Let's untangle&#xA0;it.</span></h2>
 <p style="margin: 0; font-size: 19px">Hiring for a PM role, or need help with process mapping, PRDs or UX flow reviews? Send me a message on LinkedIn. I'd love to hear from you.</p>
 </div>
 <img src="assets/dog-wave.png" alt="The golden retriever puppy waving hello" style="position: relative; flex: 0 0 150px; width: 150px; height: auto; margin: -30px 0 -40px">
@@ -527,6 +526,6 @@ return { leashD: leashPaths[active], handleD: leashHandles[active], leashIn: lea
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&html.classList.contains('drawer-open')){setOpen(false);var b=document.querySelector('.namebtn');if(b)b.focus()}});
 })();
 </script>
-<script src="assets/type.js?v=three1"></script>
+<script src="assets/type.js?v=three2"></script>
 </body>
 </html>

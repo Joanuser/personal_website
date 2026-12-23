@@ -20,7 +20,7 @@
       var w=parseInt(cs.fontWeight,10)||400;
       var size=parseFloat(cs.fontSize)||16;
       e.classList.add(w>=600?'tfb':'tfr');
-      if(!e.closest(KEEP)) e.classList.add(size>=34?'tsL':(size>=20?'tsM':'tsS'));
+      if(!e.closest(KEEP)) e.classList.add(size>=30?'tsL':(size>=20?'tsM':'tsS'));
       e.setAttribute('data-tm','1');
     }
   }
