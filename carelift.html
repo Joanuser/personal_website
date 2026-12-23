@@ -184,6 +184,14 @@ p,h1,h2,h3{text-wrap:pretty}
 
 .did{font-size:17px;line-height:1.55;margin:6px 0 10px;max-width:760px}
 .did b{color:var(--ink)}
+
+/* "What I did" sits on the before/after visual */
+.cmp{position:relative}
+.cmpdid{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:3;width:max-content;max-width:min(560px,78%);box-sizing:border-box;background:#2E2A3B;color:#FBF7EF;border-radius:18px 14px 20px 16px;padding:10px 16px;font-size:17px;line-height:1.45;text-align:center;box-shadow:0 10px 24px rgba(46,42,59,.25)}
+.cmpdid b{color:#F2CF7A;margin-right:4px}
+.cmpdid::before{content:'\2192';display:inline-block;margin-right:8px;color:#F2CF7A;font-weight:600}
+.cmp .side{padding-bottom:110px}
+@media (max-width:700px){.cmp .before{order:1}.cmpdid{order:2;position:static;transform:none;width:auto;max-width:none;border-radius:0;box-shadow:none}.cmp .after{order:3}.cmp .side{padding-bottom:20px}}
 </style>
 </head>
 <body>
@@ -275,11 +283,11 @@ p,h1,h2,h3{text-wrap:pretty}
 <p class="num">DECISION 01</p>
 <h3>Narrowed who it&#x2019;s for</h3>
 <p class="diag">Too broad. Every choice pulled a different way.</p>
-<p class="did"><b>What I did:</b> Pulled five teammates&#x2019; ideas into one user: the patient with the longest drive and the earliest-closing pharmacy.</p>
 <p class="trade"><b>Trade-off:</b> a smaller starting market, but one we could actually design every screen for.</p>
 </div>
 <div>
 <div class="cmp" data-cmp>
+<div class="cmpdid"><b>What I did:</b>Pulled five teammates&#x2019; ideas into one user: the patient with the longest drive and the earliest-closing pharmacy.</div>
 <div class="side before">
 <span class="tag">First plan</span>
 <div class="target wide">
@@ -309,11 +317,11 @@ p,h1,h2,h3{text-wrap:pretty}
 <p class="num">DECISION 02</p>
 <h3>Cut the PIN to one tap</h3>
 <p class="diag">Six digits. One shaky hand.</p>
-<p class="did"><b>What I did:</b> Pushed back on the 6-digit PIN. We shipped one tap to open the box.</p>
 <p class="trade"><b>Trade-off:</b> less security at the door, in exchange for a step Margaret can&#x2019;t get wrong while she&#x2019;s unwell.</p>
 </div>
 <div>
 <div class="cmp" data-cmp>
+<div class="cmpdid"><b>What I did:</b>Pushed back on the 6-digit PIN. We shipped one tap to open the box.</div>
 <div class="side before">
 <span class="tag">First build</span>
 <div class="ph" aria-label="Illustration of the first build: a PIN entry screen">
@@ -343,11 +351,11 @@ p,h1,h2,h3{text-wrap:pretty}
 <p class="num">DECISION 03</p>
 <h3>Made large text a switch, not a rule</h3>
 <p class="diag">Big text for her. But her daughter orders.</p>
-<p class="did"><b>What I did:</b> Made large text a switch anyone can turn on, since a daughter or son often places the order.</p>
 <p class="trade"><b>Trade-off:</b> one more setting to build and test, instead of one simple rule.</p>
 </div>
 <div>
 <div class="cmp" data-cmp>
+<div class="cmpdid"><b>What I did:</b>Made large text a switch anyone can turn on, since a daughter or son often places the order.</div>
 <div class="side before">
 <span class="tag">The idea</span>
 <div class="ph" aria-label="Illustration: every screen in very large text">

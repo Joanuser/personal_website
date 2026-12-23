@@ -195,6 +195,15 @@ p,h1,h2,h3{text-wrap:pretty}
 
 .did{font-size:17px;line-height:1.55;margin:6px 0 10px;max-width:760px}
 .did b{color:var(--ink)}
+
+/* "What I did" sits on the before/after visual */
+.cmp{position:relative}
+.cmpdid{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:3;width:max-content;max-width:min(560px,78%);box-sizing:border-box;background:#2E2A3B;color:#FBF7EF;border-radius:18px 14px 20px 16px;padding:10px 16px;font-size:17px;line-height:1.45;text-align:center;box-shadow:0 10px 24px rgba(46,42,59,.25)}
+.cmpdid b{color:#F2CF7A;margin-right:4px}
+.cmpdid::before{content:'\2192';display:inline-block;margin-right:8px;color:#F2CF7A;font-weight:600}
+.cmp .side{padding-bottom:110px}
+@media (max-width:700px){.cmp .before{order:1}.cmpdid{order:2;position:static;transform:none;width:auto;max-width:none;border-radius:0;box-shadow:none}.cmp .after{order:3}.cmp .side{padding-bottom:20px}}
+.cmp .shot:not(.wide){max-height:330px}
 </style>
 </head>
 <body>
@@ -285,11 +294,11 @@ p,h1,h2,h3{text-wrap:pretty}
 <p class="num">DECISION 01</p>
 <h3>Moved from rescue rides to planned rides</h3>
 <p class="diag">A bad bus isn&#x2019;t enough.</p>
-<p class="did"><b>What I did:</b> Asked 10 riders whether they&#x2019;d pay $1.29 in two cases: a failed bus, or an exam in 20 minutes.</p>
 <p class="trade"><b>Trade-off:</b> a smaller, scheduled market instead of every frustrated rider at the stop.</p>
 </div>
 <div>
 <div class="cmp" data-cmp>
+<div class="cmpdid"><b>What I did:</b>Asked 10 riders whether they&#x2019;d pay $1.29 in two cases: a failed bus, or an exam in 20 minutes.</div>
 <div class="side before">
 <span class="tag">Scenario 1</span>
 <div class="ans">
@@ -318,11 +327,11 @@ p,h1,h2,h3{text-wrap:pretty}
 <p class="num">DECISION 02</p>
 <h3>Built booking around fixed weekly times</h3>
 <p class="diag">Hosts offer times, not pickups.</p>
-<p class="did"><b>What I did:</b> Made riders book their class days once, with a &#xB1;15 min window.</p>
 <p class="trade"><b>Trade-off:</b> less help for a one-off trip, in exchange for rides Hosts will actually commit to.</p>
 </div>
 <div>
 <div class="cmp" data-cmp>
+<div class="cmpdid"><b>What I did:</b>Made riders book their class days once, with a &#xB1;15 min window.</div>
 <div class="side before">
 <span class="tag">Rescue ride</span>
 <div class="ans">
@@ -347,11 +356,11 @@ p,h1,h2,h3{text-wrap:pretty}
 <p class="num">DECISION 03</p>
 <h3>Handed document checks to a partner</h3>
 <p class="diag">Half the Hosts said no.</p>
-<p class="did"><b>What I did:</b> Handed license and insurance checks to a verification partner. OnRoute keeps only the badge.</p>
 <p class="trade"><b>Trade-off:</b> a cost per Host and a vendor to depend on, in exchange for more Hosts and no sensitive files on our side.</p>
 </div>
 <div>
 <div class="cmp" data-cmp>
+<div class="cmpdid"><b>What I did:</b>Handed license and insurance checks to a verification partner. OnRoute keeps only the badge.</div>
 <div class="side before">
 <span class="tag">Upload to us</span>
 <div class="ans">

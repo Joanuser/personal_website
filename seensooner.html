@@ -194,6 +194,15 @@ p,h1,h2,h3{text-wrap:pretty}
 
 .did{font-size:17px;line-height:1.55;margin:6px 0 10px;max-width:760px}
 .did b{color:var(--ink)}
+
+/* "What I did" sits on the before/after visual */
+.cmp{position:relative}
+.cmpdid{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:3;width:max-content;max-width:min(560px,78%);box-sizing:border-box;background:#2E2A3B;color:#FBF7EF;border-radius:18px 14px 20px 16px;padding:10px 16px;font-size:17px;line-height:1.45;text-align:center;box-shadow:0 10px 24px rgba(46,42,59,.25)}
+.cmpdid b{color:#F2CF7A;margin-right:4px}
+.cmpdid::before{content:'\2192';display:inline-block;margin-right:8px;color:#F2CF7A;font-weight:600}
+.cmp .side{padding-bottom:110px}
+@media (max-width:700px){.cmp .before{order:1}.cmpdid{order:2;position:static;transform:none;width:auto;max-width:none;border-radius:0;box-shadow:none}.cmp .after{order:3}.cmp .side{padding-bottom:20px}}
+.cmp .shot:not(.wide){max-height:330px}
 </style>
 </head>
 <body>
@@ -284,11 +293,11 @@ p,h1,h2,h3{text-wrap:pretty}
 <p class="num">DECISION 01</p>
 <h3>Kept the QR code off the tablet</h3>
 <p class="diag">A shortcut that makes a line.</p>
-<p class="did"><b>What I did:</b> Moved the QR code to the counter sign. The tablet only checks people in and prints a slip.</p>
 <p class="trade"><b>Trade-off:</b> one more sign to place well, in exchange for no line at the one device some patients can&#x2019;t skip.</p>
 </div>
 <div>
 <div class="cmp" data-cmp>
+<div class="cmpdid"><b>What I did:</b>Moved the QR code to the counter sign. The tablet only checks people in and prints a slip.</div>
 <div class="side before">
 <span class="tag">QR on the tablet</span>
 <div class="kiosk">
@@ -314,11 +323,11 @@ p,h1,h2,h3{text-wrap:pretty}
 <p class="num">DECISION 02</p>
 <h3>Used GPS to catch patients before they&#x2019;re lost</h3>
 <p class="diag">Gone, and no one knows why.</p>
-<p class="did"><b>What I did:</b> Once a patient is 150 m away, the app asks why they left and adds them to the call-back list.</p>
 <p class="trade"><b>Trade-off:</b> it only works for patients who checked in by phone and allowed location, so the front desk still checks on everyone else in person.</p>
 </div>
 <div>
 <div class="cmp" data-cmp>
+<div class="cmpdid"><b>What I did:</b>Once a patient is 150 m away, the app asks why they left and adds them to the call-back list.</div>
 <div class="side before">
 <span class="tag">Today</span>
 <div class="ans">
@@ -343,11 +352,11 @@ p,h1,h2,h3{text-wrap:pretty}
 <p class="num">DECISION 03</p>
 <h3>Insisted on a dashboard for oversight</h3>
 <p class="diag">An average hides who leaves.</p>
-<p class="did"><b>What I did:</b> Pushed for an oversight dashboard that tracks walk-outs by insurance against a goal.</p>
 <p class="trade"><b>Trade-off:</b> time spent on a screen patients never see, in exchange for an answer to &#x201C;who watches the AI?&#x201D;</p>
 </div>
 <div>
 <div class="cmp" data-cmp>
+<div class="cmpdid"><b>What I did:</b>Pushed for an oversight dashboard that tracks walk-outs by insurance against a goal.</div>
 <div class="side before">
 <span class="tag">Average only</span>
 <div class="ans">

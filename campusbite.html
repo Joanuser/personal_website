@@ -215,6 +215,14 @@ p,h1,h2,h3{text-wrap:pretty}
 
 .did{font-size:17px;line-height:1.55;margin:6px 0 10px;max-width:760px}
 .did b{color:var(--ink)}
+
+/* "What I did" sits on the before/after visual */
+.cmp{position:relative}
+.cmpdid{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:3;width:max-content;max-width:min(560px,78%);box-sizing:border-box;background:#2E2A3B;color:#FBF7EF;border-radius:18px 14px 20px 16px;padding:10px 16px;font-size:17px;line-height:1.45;text-align:center;box-shadow:0 10px 24px rgba(46,42,59,.25)}
+.cmpdid b{color:#F2CF7A;margin-right:4px}
+.cmpdid::before{content:'\2192';display:inline-block;margin-right:8px;color:#F2CF7A;font-weight:600}
+.cmp .side{padding-bottom:110px}
+@media (max-width:700px){.cmp .before{order:1}.cmpdid{order:2;position:static;transform:none;width:auto;max-width:none;border-radius:0;box-shadow:none}.cmp .after{order:3}.cmp .side{padding-bottom:20px}}
 </style>
 </head>
 <body>
@@ -305,11 +313,11 @@ p,h1,h2,h3{text-wrap:pretty}
 <p class="num">DECISION 01</p>
 <h3>Searched the way hosts write</h3>
 <p class="diag">Nobody writes &#x201C;free food.&#x201D;</p>
-<p class="did"><b>What I did:</b> Audited the U-M calendar, then had the scraper search for the words hosts actually use.</p>
 <p class="trade"><b>Trade-off:</b> some false hits, like a paid dinner, so students can report a pin as wrong or gone.</p>
 </div>
 <div>
 <div class="cmp" data-cmp>
+<div class="cmpdid"><b>What I did:</b>Audited the U-M calendar, then had the scraper search for the words hosts actually use.</div>
 <div class="side before">
 <span class="tag">Student&#x2019;s search</span>
 <div class="ans">
@@ -337,11 +345,11 @@ p,h1,h2,h3{text-wrap:pretty}
 <p class="num">DECISION 02</p>
 <h3>Required a photo of the food</h3>
 <p class="diag">No login. Easy pranks.</p>
-<p class="did"><b>What I did:</b> Kept posting login-free, but required a photo of the food on every post.</p>
 <p class="trade"><b>Trade-off:</b> one more step for hosts, in exchange for a map students believe.</p>
 </div>
 <div>
 <div class="cmp" data-cmp>
+<div class="cmpdid"><b>What I did:</b>Kept posting login-free, but required a photo of the food on every post.</div>
 <div class="side before">
 <span class="tag">Text only</span>
 <div class="ans">
@@ -369,11 +377,11 @@ p,h1,h2,h3{text-wrap:pretty}
 <p class="num">DECISION 03</p>
 <h3>Grew a tree instead of a leaderboard</h3>
 <p class="diag">A number you read once.</p>
-<p class="did"><b>What I did:</b> Pushed for a personal tree that grows with every pickup, instead of impact charts.</p>
 <p class="trade"><b>Trade-off:</b> more design work than a chart, in exchange for impact students can feel.</p>
 </div>
 <div>
 <div class="cmp" data-cmp>
+<div class="cmpdid"><b>What I did:</b>Pushed for a personal tree that grows with every pickup, instead of impact charts.</div>
 <div class="side before">
 <span class="tag">First plan</span>
 <div class="ans">
