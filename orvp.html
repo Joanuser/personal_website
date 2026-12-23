@@ -214,6 +214,41 @@ html,body{overflow-x:clip}
 @media (max-width:700px){.cmp{grid-template-columns:1fr}.cmp .after{border-left:none;border-top:3px solid var(--ink)}.cmp .side{min-height:0}}
 /* hg-base */ b,strong{font-weight:600} h1,h2,h3,.serif{font-weight:600;letter-spacing:-.02em}
 p,h1,h2,h3{text-wrap:pretty}
+
+.did{font-size:17px;line-height:1.55;margin:6px 0 10px;max-width:760px}
+.did b{color:var(--ink)}
+
+.st3{position:relative;background:#fff;border:1.5px solid rgba(46,42,59,.15);border-radius:18px;box-shadow:0 22px 44px rgba(46,42,59,.18);overflow:hidden;font-size:14px}
+.st3top{display:flex;align-items:center;gap:6px;padding:10px 12px;background:#F3EEE5;border-bottom:1px solid var(--line)}
+.sd{display:flex;align-items:center;gap:6px;font-weight:600;font-size:13px;color:#9A917F;padding:4px 10px 4px 4px;border-radius:20px;transition:background .3s,color .3s}
+.sd i{font-style:normal;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#E3DBCB;color:#fff;font-size:12px}
+.st3 .simtag{margin-left:auto;background:#2E2A3B;color:#FBF7EF;border-radius:8px;padding:2px 8px;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.st3body{position:relative;height:300px}
+.sp{position:absolute;inset:0;padding:16px 18px;display:flex;flex-direction:column;gap:8px;opacity:0;transform:translateX(16px)}
+.p1{animation:sp1 12s infinite}.p2{animation:sp2 12s infinite}.p3{animation:sp3 12s infinite}
+@keyframes sp1{0%,30%{opacity:1;transform:none}33.3%,100%{opacity:0;transform:translateX(-16px)}}
+@keyframes sp2{0%,33.3%{opacity:0;transform:translateX(16px)}36%,63%{opacity:1;transform:none}66.6%,100%{opacity:0;transform:translateX(-16px)}}
+@keyframes sp3{0%,66.6%{opacity:0;transform:translateX(16px)}69%,97%{opacity:1;transform:none}100%{opacity:0}}
+.s1{animation:sd1 12s infinite}.s2{animation:sd2 12s infinite}.s3{animation:sd3 12s infinite}
+@keyframes sd1{0%,32%{background:#2E2A3B;color:#FBF7EF}33.3%,100%{background:none;color:#9A917F}}
+@keyframes sd2{0%,33%{background:none;color:#9A917F}34%,65%{background:#2E2A3B;color:#FBF7EF}66.6%,100%{background:none;color:#9A917F}}
+@keyframes sd3{0%,66%{background:none;color:#9A917F}67%,99%{background:#2E2A3B;color:#FBF7EF}100%{background:none;color:#9A917F}}
+.pdf{position:relative;width:170px;height:190px;margin:4px auto 0}
+.pdf .pg{position:absolute;inset:0;background:#FFFDF8;border:1.5px solid #D9CFBE;border-radius:8px}
+.pdf .pg:nth-child(1){transform:translate(10px,-8px) rotate(4deg)}.pdf .pg:nth-child(2){transform:translate(5px,-4px) rotate(2deg)}
+.pdf .pg:nth-child(3){display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:10px;text-align:center}
+.pdf b{background:#B0333A;color:#fff;border-radius:6px;padding:4px 10px;font-size:14px}
+.pdf span{font-size:12px;color:#4A4458;word-break:break-all}.pdf em{font-style:normal;font-weight:600;font-size:15px}
+.fl{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 8px;border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;background:#FBFAF7}
+.fl span{grid-column:1/3;font-size:11px;font-weight:600;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.fl b{font-size:14px;font-weight:600}
+.fl em{font-style:normal;font-size:11.5px;font-weight:600;color:#6A5208;background:#F7E3A8;border-radius:6px;padding:1px 6px}
+.fl.warn{border-color:#E59A8C;background:#FDF3F0}.fl.warn em{background:#F4C1B6;color:#8A2A1A}
+.fl.ok b{color:var(--green)}
+.fl button{font:inherit;font-size:12px;font-weight:600;border:none;background:#2E2A3B;color:#FBF7EF;border-radius:8px;padding:3px 10px}
+.st3 .cap{margin-top:auto;font-size:15px;font-weight:600;color:var(--ink);text-align:center}
+@media (prefers-reduced-motion: reduce){.sp,.sd{animation:none !important}.p2{opacity:1;transform:none}.s2{background:#2E2A3B;color:#FBF7EF}}
+@media (max-width:560px){.st3top{gap:4px;padding:8px}.sd{font-size:12px;white-space:nowrap;padding:3px 8px 3px 3px}.sd i{width:18px;height:18px;font-size:11px}.st3 .simtag{display:none}.st3body{height:350px}.st3{max-width:100%}}
 </style>
 </head>
 <body>
@@ -264,23 +299,26 @@ p,h1,h2,h3{text-wrap:pretty}
 </div>
 <div class="hook">
 <svg class="blob" viewBox="0 0 600 400" preserveAspectRatio="none" aria-hidden="true"><path d="M30 60 C 160 10, 420 30, 570 50 C 590 170, 585 300, 560 370 C 400 395, 180 390, 40 372 C 10 260, 12 150, 30 60 Z" fill="#DCD3F0" filter="url(#wc)" style="opacity:.9"></path></svg>
-<div class="sim" aria-label="Looping simulation: the tool reads a made-up funding call and fills each field, pointing to the page it came from.">
-<div class="simbar"><span>horizon-early-career-2027.pdf · 30 pages</span><span class="simtag">Simulation</span></div>
-<div class="simbody">
-<div class="doc"><div class="docscroll">
-<p><i>p. 3</i>Each award provides up to $150,000 over two years.</p>
-<p><i>p. 7</i>Applicants must hold a tenure-track appointment and be within five years of their first faculty position.</p>
-<p><i>p. 12</i>Each institution may submit no more than two applications.</p>
-<p><i>p. 19</i>Proposals are scored on significance, approach, and potential.</p>
-<p><i>p. 28</i>FAQ: Institutions with more than one campus may submit one application per campus.</p>
-<p><i>p. 30</i>Full proposals are due March 3, 2027, at 5:00 p.m. Eastern Time.</p>
-</div></div>
-<div class="fields">
-<p class="fh">InfoReady fields</p>
-<div class="fd f1"><span>Sponsor deadline</span><b>Mar 3, 2027 · 5 p.m. ET</b><em>p. 30</em></div>
-<div class="fd f2"><span>Eligibility</span><b>Tenure-track, within 5 yrs</b><em>p. 7</em></div>
-<div class="fd f3"><span>Award</span><b>Up to $150,000</b><em>p. 3</em></div>
-<div class="fd f4 warn"><span>Institutional limit</span><b>2 or 1 per campus?</b><em>check p. 12 · p. 28</em></div>
+<div class="st3" data-keep-type aria-label="Simulation in three steps: staff upload a 30-page funding call, the AI drafts each InfoReady field with the page it came from and flags a conflict, then staff approve and copy each field into InfoReady.">
+<div class="st3top"><span class="sd s1"><i>1</i>Upload</span><span class="sd s2"><i>2</i>AI drafts</span><span class="sd s3"><i>3</i>Staff approve</span><span class="simtag">Simulation</span></div>
+<div class="st3body">
+<div class="sp p1">
+<div class="pdf"><div class="pg"></div><div class="pg"></div><div class="pg"><b>PDF</b><span>horizon-early-career-2027.pdf</span><em>30 pages</em></div></div>
+<p class="cap">Staff drop in a 30-page funding call.</p>
+</div>
+<div class="sp p2">
+<div class="fl"><span>Sponsor deadline</span><b>Mar 3, 2027 &#xB7; 5 p.m. ET</b><em>p. 30</em></div>
+<div class="fl"><span>Eligibility</span><b>Tenure-track, within 5 yrs</b><em>p. 7</em></div>
+<div class="fl"><span>Award</span><b>Up to $150,000</b><em>p. 3</em></div>
+<div class="fl warn"><span>Institutional limit</span><b>2 per institution, or 1 per campus?</b><em>p. 12 vs p. 28</em></div>
+<p class="cap">The AI drafts every field and cites its page. Conflicts get flagged.</p>
+</div>
+<div class="sp p3">
+<div class="fl ok"><span>Sponsor deadline</span><b>&#x2713; Approved</b><button tabindex="-1">Copy</button></div>
+<div class="fl ok"><span>Eligibility</span><b>&#x2713; Approved</b><button tabindex="-1">Copy</button></div>
+<div class="fl ok"><span>Award</span><b>&#x2713; Approved</b><button tabindex="-1">Copy</button></div>
+<div class="fl ok"><span>Institutional limit</span><b>&#x2713; 1 per campus, decided by staff</b><button tabindex="-1">Copy</button></div>
+<p class="cap">Staff check, decide, and paste each field into InfoReady.</p>
 </div>
 </div>
 </div>
@@ -323,7 +361,7 @@ p,h1,h2,h3{text-wrap:pretty}
 <p class="num">DECISION 01</p>
 <h3>Built beside InfoReady, not inside it</h3>
 <p class="diag">No API. No student builds.</p>
-<p class="why">We planned to build into InfoReady so staff never leave it. IT policy doesn&#x2019;t let students build into university systems, and there&#x2019;s no API. So I asked for hands-on access, logged every field and its limits, and we laid out our output in InfoReady&#x2019;s exact order with one-click copy.</p>
+<p class="did"><b>What I did:</b> Got hands-on access, logged every InfoReady field, and matched its exact order with one-click copy.</p>
 <p class="trade"><b>Trade-off:</b> staff copy between two windows, in exchange for a tool we could ship within IT policy.</p>
 </div>
 <div>
@@ -360,7 +398,7 @@ p,h1,h2,h3{text-wrap:pretty}
 <p class="num">DECISION 02</p>
 <h3>Tied every value to its source</h3>
 <p class="diag">No source, no trust.</p>
-<p class="why">In interviews, staff said they&#x2019;d only trust an answer they could check against the original text in seconds. So every value shows the page it came from and highlights the sentence.</p>
+<p class="did"><b>What I did:</b> Showed the source page for every value, with the sentence highlighted.</p>
 <p class="trade"><b>Trade-off:</b> more work per field for the AI and for us, in exchange for answers staff will actually use.</p>
 </div>
 <div>
@@ -392,7 +430,7 @@ p,h1,h2,h3{text-wrap:pretty}
 <p class="num">DECISION 03</p>
 <h3>Flagged conflicts instead of guessing</h3>
 <p class="diag">Two pages. Two rules.</p>
-<p class="why">Funding calls often state a rule one way in the overview and another in the FAQ. One wrong limit goes out to the whole campus, so when two pages disagree, the tool shows both and asks a person to decide.</p>
+<p class="did"><b>What I did:</b> When two pages disagree, the tool shows both and a person decides.</p>
 <p class="trade"><b>Trade-off:</b> some fields stay blank until a person decides, instead of looking finished.</p>
 </div>
 <div>
